@@ -4,8 +4,14 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.setting.Setting;
+import club.aetherium.api.setting.impl.BooleanSetting;
+import club.aetherium.api.setting.impl.ColorSetting;
+import club.aetherium.api.setting.impl.FloatSetting;
+import club.aetherium.api.setting.impl.IntegerSetting;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.events.Render2D;
+import com.google.common.collect.Sets;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 
 import java.awt.*;
+import java.util.Set;
 
 /**
  * Base module class for all other modules
@@ -35,12 +42,13 @@ public abstract class Module {
     private final boolean hud = this.getClass().getAnnotation(ModuleMetadata.class).hud();
 
     private boolean enabled = true, visible = true;
+    private final Set<Setting<?>> settings;
 
     private Minecraft mc = Minecraft.getMinecraft();
     private ScaledResolution resolution = new ScaledResolution(mc);
 
     public Module() {
-        System.out.println("hello " + this.getClass().getAnnotation(ModuleMetadata.class).name());
+        this.settings = Sets.newLinkedHashSet();
         init();
     }
 
@@ -61,5 +69,25 @@ public abstract class Module {
         });
 
         TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, new Color(255, 255, 255));
+    }
+
+    public void addSetting(Setting<?> setting) {
+        this.settings.add(setting);
+    }
+
+    public BooleanSetting getBooleanSetting(String name) {
+        return (BooleanSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+    public IntegerSetting getIntegerSetting(String name) {
+        return (IntegerSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+    public FloatSetting getFloatSetting(String name) {
+        return (FloatSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+    public ColorSetting getColorSetting(String name) {
+        return (ColorSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 }
