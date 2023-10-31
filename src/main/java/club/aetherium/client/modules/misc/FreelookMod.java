@@ -1,0 +1,97 @@
+package club.aetherium.client.modules.misc;
+
+import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.setting.impl.BooleanSetting;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.KeyPress;
+import club.aetherium.client.events.Tick;
+import com.google.common.eventbus.Subscribe;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.Entity;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.opengl.Display;
+
+/**
+ * @author refactoring
+ * @date 31-10-2023
+ * @project Aetherium_Client
+ */
+@ModuleMetadata(
+        name = "Freelook",
+        description = "Look around yourself without moving your player", category = MetaCategory.MISCELLANEOUS, hud = false)
+public class FreelookMod extends Module {
+    private boolean active;
+    private float cameraYaw;
+    private float cameraPitch;
+    private int previousPerspective;
+    private boolean perspectiveToggled;
+
+
+    @Override
+    public void init() {
+        this.addSetting(new BooleanSetting("Invert Y", true));
+    }
+
+    @Subscribe
+    public void onTick(Tick tick) {
+        if(!this.isEnabled()) return;
+
+        if(AetheriumClient.getInstance().getPerspective().isKeyDown()) {
+            perspectiveToggled = true;
+            if(!active) {
+                active = true;
+                previousPerspective = Minecraft.getMinecraft().gameSettings.thirdPersonView;
+                Minecraft.getMinecraft().gameSettings.thirdPersonView = 3;
+                Entity renderView = Minecraft.getMinecraft().getRenderViewEntity();
+                cameraYaw = renderView.rotationYaw;
+                cameraPitch = renderView.rotationPitch;
+            }
+        }
+        else {
+            perspectiveToggled = false;
+            if(active) {
+                active = false;
+                Minecraft.getMinecraft().gameSettings.thirdPersonView = previousPerspective;
+                Minecraft.getMinecraft().renderGlobal.setDisplayListEntitiesDirty();
+            }
+        }
+    }
+
+
+    public float getCameraYaw() {
+        return perspectiveToggled ? cameraYaw : Minecraft.getMinecraft().thePlayer.rotationYaw;
+    }
+
+    public float getCameraPitch() {
+        return perspectiveToggled ? cameraPitch : Minecraft.getMinecraft().thePlayer.rotationPitch;
+    }
+
+    public boolean overrideMouse() {
+        if (Minecraft.getMinecraft().inGameHasFocus && Display.isActive()) {
+            if (!perspectiveToggled) {
+                return true;
+            }
+
+            Minecraft.getMinecraft().mouseHelper.mouseXYChange();
+            float f1 = Minecraft.getMinecraft().gameSettings.mouseSensitivity * 0.6F + 0.2F;
+            float f2 = f1 * f1 * f1 * 8.0F;
+            float f3 = (float) Minecraft.getMinecraft().mouseHelper.deltaX * f2;
+            float f4 = (float) Minecraft.getMinecraft().mouseHelper.deltaY * f2;
+
+            cameraYaw += f3 * 0.15F;
+
+            if (getBooleanSetting("Invert Y").getValue()) {
+                cameraPitch += f4 * 0.15F;
+            } else {
+                cameraPitch -= f4 * 0.15F;
+            }
+
+            if (cameraPitch > 90) cameraPitch = 90;
+            if (cameraPitch < -90) cameraPitch = -90;
+        }
+        return false;
+    }
+}

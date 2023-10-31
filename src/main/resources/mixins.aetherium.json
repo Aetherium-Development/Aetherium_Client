@@ -4,8 +4,10 @@
   "verbose": true,
   "package": "club.aetherium.client.mixin.impl",
   "mixins": [
+    "EntityRendererMixin",
     "GuiIngameMixin",
     "GuiMainMenuMixin",
+    "IEntityRendererMixin",
     "MinecraftMixin"
   ]
 }

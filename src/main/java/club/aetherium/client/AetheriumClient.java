@@ -3,6 +3,7 @@ package club.aetherium.client;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
+import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.impl.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
@@ -17,6 +18,8 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
+import java.awt.event.KeyEvent;
+
 @Getter public final class AetheriumClient {
     @Getter private static AetheriumClient instance;
 
@@ -26,6 +29,7 @@ import org.lwjgl.opengl.Display;
 
     // Keybindings
     private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
+    private KeyBinding perspective = new KeyBinding("Perspective", Keyboard.KEY_F, "Aetherium Client");
 
     /**
      * Starts the client.
@@ -53,6 +57,12 @@ import org.lwjgl.opengl.Display;
 
     @Subscribe
     public void onTick(Tick tick) {
+        int k = Keyboard.getEventKey() == 0 ? Keyboard.getEventCharacter() + 256 : Keyboard.getEventKey();
+
+        if (Keyboard.getEventKeyState()) {
+            eventManager.post(new KeyPress(k));
+        }
+
         if(modMenu.isPressed()) {
             Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
         }
