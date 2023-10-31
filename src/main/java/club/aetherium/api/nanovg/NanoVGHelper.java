@@ -55,15 +55,20 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void drawRoundedRect(float x, float y, float w, float h, float r, Color color) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgFill(vg);
+    }
+
     public void initFont(ResourceLocation font) throws IOException {
         ByteBuffer buff = BufferUtil.getResourceBytes(font, 1024);
         NanoVG.nvgCreateFontMem(vg, font.getResourcePath(), buff, 0);
         fonts.put(font.getResourcePath(), buff);
     }
 
-    public void drawString(ResourceLocation font, String text, float x, float y, float size, Color color) {
-        NanoVG.nvgFillColor(vg, color(color));
-
+    public void drawString(ResourceLocation font, String text, float x, float y, float size, int alignment, Color color) {
         if(!fonts.containsKey(font.getResourcePath())) {
             try {
                 initFont(font);
@@ -71,11 +76,10 @@ public class NanoVGHelper {
                 throw new RuntimeException(e);
             }
         }
-
+        NanoVG.nvgTextAlign(vg, alignment);
         NanoVG.nvgFontFace(vg, font.getResourcePath());
         NanoVG.nvgFontSize(vg, size);
+        NanoVG.nvgFillColor(vg, color(color));
         NanoVG.nvgText(vg, x, y, text);
-        NanoVG.nvgStrokeColor(vg, color(color));
-        NanoVG.nvgStroke(vg);
     }
 }

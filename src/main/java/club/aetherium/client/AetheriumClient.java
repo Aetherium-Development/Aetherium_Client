@@ -2,11 +2,18 @@ package club.aetherium.client;
 
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.theme.ThemeManager;
+import club.aetherium.api.util.impl.general.KeyBindingRegistry;
+import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.impl.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import com.google.common.eventbus.EventBus;
+import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
@@ -16,6 +23,9 @@ import org.lwjgl.opengl.Display;
     private ModuleManager moduleManager;
     private ThemeManager themeManager;
     private EventBus eventManager;
+
+    // Keybindings
+    private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
 
     /**
      * Starts the client.
@@ -37,6 +47,15 @@ import org.lwjgl.opengl.Display;
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
+
+        KeyBindingRegistry.register(this.modMenu);
+    }
+
+    @Subscribe
+    public void onTick(Tick tick) {
+        if(modMenu.isPressed()) {
+            Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
+        }
     }
 
     /**
@@ -45,8 +64,9 @@ import org.lwjgl.opengl.Display;
      * @see MinecraftMixin
      */
     public void stop() {
-        Logger.info("Shutting Down.");
+        Logger.info("Shutting down...");
     }
+
 
     /**
      * Returns the client version.

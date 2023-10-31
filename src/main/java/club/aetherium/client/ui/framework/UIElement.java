@@ -1,4 +1,4 @@
-package club.aetherium.client.ui;
+package club.aetherium.client.ui.framework;
 
 import lombok.Getter;
 import lombok.Setter;

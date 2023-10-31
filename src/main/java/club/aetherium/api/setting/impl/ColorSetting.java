@@ -10,7 +10,6 @@ import java.awt.*;
  * @project Aetherium_Client
  */
 public class ColorSetting extends Setting<Color> {
-
     public ColorSetting(String name, Color value) {
         super(name, value);
     }

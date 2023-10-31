@@ -1,6 +1,6 @@
 package club.aetherium.client.mixin.impl;
 
-import club.aetherium.client.ui.menu.MainMenu;
+import club.aetherium.client.ui.screen.MainMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import org.spongepowered.asm.mixin.Mixin;

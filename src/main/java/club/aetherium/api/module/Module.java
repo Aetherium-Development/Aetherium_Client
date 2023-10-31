@@ -34,6 +34,8 @@ public abstract class Module {
      * The bounding of the module
      */
     private final Bounding bounding = new Bounding(10, 10, 100, 50);
+    private float offsetX, offsetY;
+
 
     // Metadata of the Module
     private final MetaCategory category = this.getClass().getAnnotation(ModuleMetadata.class).category();

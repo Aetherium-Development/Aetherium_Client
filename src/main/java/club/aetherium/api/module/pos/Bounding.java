@@ -3,6 +3,8 @@ package club.aetherium.api.module.pos;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.awt.*;
+
 /**
  * Bounding of an element
  *
@@ -13,11 +15,19 @@ import lombok.Setter;
 @Getter @Setter
 public class Bounding {
     private float x, y, w, h;
+    private Rectangle bounds;
 
     public Bounding(float x, float y, float w, float h) {
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
+
+        this.bounds = new Rectangle((int) x, (int) y, (int) w, (int) h);
+    }
+
+    public boolean contains(float x, float y) {
+        this.bounds = new Rectangle((int) x, (int) y, (int) w, (int) h);
+        return bounds.contains(x, y);
     }
 }

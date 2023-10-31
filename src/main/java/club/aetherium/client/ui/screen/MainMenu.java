@@ -1,9 +1,15 @@
-package club.aetherium.client.ui.menu;
+package club.aetherium.client.ui.screen;
 
-import club.aetherium.client.ui.UIScreen;
-import club.aetherium.client.ui.component.button.LargeButton;
+import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.framework.element.BasicButton;
 import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiSelectWorld;
+import org.lwjgl.nanovg.NanoVG;
+import org.lwjgl.opengl.Display;
+
+import java.awt.*;
 
 
 /**
@@ -13,8 +19,8 @@ import net.minecraft.client.gui.GuiSelectWorld;
  */
 public class MainMenu extends UIScreen {
 
-    private final LargeButton singleplayer = new LargeButton("Singleplayer");
-    private final LargeButton multiplayer = new LargeButton("Multiplayer");
+    private final BasicButton singleplayer = new BasicButton("Singleplayer");
+    private final BasicButton multiplayer = new BasicButton("Multiplayer");
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
@@ -23,13 +29,13 @@ public class MainMenu extends UIScreen {
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
 
-        this.mc.fontRendererObj.drawString("(C) Aetherium Development 2023 | Not affiliated with Mojang Studios.", 3, this.height - 12, -1);
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
     }
 
     @Override
     public void initGui() {
-        this.singleplayer.setX(this.width / 2 - 100).setY(this.height / 2 - 15).setWidth(200).setHeight(17);
-        this.multiplayer.setX(this.width / 2 - 100).setY(this.height / 2 + 15).setWidth(200).setHeight(17);
+        this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
+        this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
     }
 
     @Override

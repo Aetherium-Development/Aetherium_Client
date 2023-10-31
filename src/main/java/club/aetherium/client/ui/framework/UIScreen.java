@@ -1,6 +1,7 @@
-package club.aetherium.client.ui;
+package club.aetherium.client.ui.framework;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.platform.Platform;
 import net.minecraft.client.gui.GuiScreen;
 
 /**
@@ -18,7 +19,6 @@ public abstract class UIScreen extends GuiScreen {
      *
      * @param mouseX The mouse X position.
      * @param mouseY The mouse Y position.
-     * @author frosty
      */
     public abstract void renderUI(long vg, float mouseX, float mouseY);
 
@@ -28,7 +28,6 @@ public abstract class UIScreen extends GuiScreen {
      * @param mouseX The mouse X position.
      * @param mouseY The mouse Y position.
      * @param button The mouse button pressed. (Left or right)
-     * @author frosty
      */
     public abstract void mousePressed(float mouseX, float mouseY, int button);
 
@@ -37,26 +36,23 @@ public abstract class UIScreen extends GuiScreen {
      *
      * @param mouseX The mouse X position.
      * @param mouseY The mouse Y position.
-     * @author frosty
      */
     public abstract void mouseReleased(float mouseX, float mouseY);
 
-    /*
-     * Methods below are just calling our abstract methods.
-     */
+    // call abstract methods
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         super.drawScreen(mouseX, mouseY, partialTicks);
-        NanoVGHelper.getInstance().render((vg) -> this.renderUI(vg, mouseX, mouseY));
+        NanoVGHelper.getInstance().render((vg) -> this.renderUI(vg, Platform.getMouse().getX(), Platform.getMouse().getY()));
     }
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) {
-        this.mousePressed(mouseX, mouseY, mouseButton);
+        this.mousePressed(Platform.getMouse().getX(), Platform.getMouse().getY(), mouseButton);
     }
 
     @Override
     protected void mouseReleased(int mouseX, int mouseY, int state) {
-        this.mouseReleased(mouseX, mouseY);
+        this.mouseReleased(Platform.getMouse().getX(), Platform.getMouse().getY());
     }
 }

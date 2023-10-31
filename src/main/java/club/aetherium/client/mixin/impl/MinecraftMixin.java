@@ -2,6 +2,7 @@ package club.aetherium.client.mixin.impl;
 
 import club.aetherium.bridge189.bridge.MinecraftBridge;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Tick;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.Display;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,4 +33,10 @@ public class MinecraftMixin implements MinecraftBridge {
     public void setTitle(String title) {
         Display.setTitle(title);
     }
+
+    @Inject(method = "runTick", at = @At("RETURN"))
+    public void runTick$RETURN(CallbackInfo ci) {
+        AetheriumClient.getInstance().getEventManager().post(new Tick());
+    }
 }
+
