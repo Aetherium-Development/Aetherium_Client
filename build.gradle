@@ -49,7 +49,9 @@ repositories {
 
 configurations {
     embed
+    impl
     compile.extendsFrom(embed)
+    implementation.extendsFrom(impl)
 }
 
 configurations {
@@ -83,8 +85,7 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok:1.18.20'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'
     compile('org.spongepowered:mixin:0.7.11-SNAPSHOT')
-    implementation fileTree(dir: "libs", include: ['*.jar'])
-
+    impl fileTree(dir: "libs", include: ['*.jar'])
 }
 
 mixin {
@@ -120,6 +121,12 @@ jar {
     )
 
     configurations.embed.each { dep ->
+        from(project.zipTree(dep)) {
+            exclude 'META-INF', 'META-INF/**'
+        }
+    }
+
+    configurations.impl.each { dep ->
         from(project.zipTree(dep)) {
             exclude 'META-INF', 'META-INF/**'
         }
