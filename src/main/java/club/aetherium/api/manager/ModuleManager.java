@@ -1,0 +1,46 @@
+package club.aetherium.api.manager;
+
+import club.aetherium.api.event.EventManager;
+import club.aetherium.api.module.Module;
+import club.aetherium.client.modules.hud.TestModule;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.stream.Collectors;
+
+/**
+ * @author refactoring
+ * @date 30-10-2023
+ * @project Aetherium_Client
+ */
+public class ModuleManager {
+    private final HashMap<String, Module> moduleNameMap = new HashMap<>();
+    private final HashMap<Class<? extends Module>, Module> moduleClassMap = new HashMap<>();
+
+    public ModuleManager() {
+        addModule(new TestModule());
+
+        moduleClassMap.values().forEach(EventManager::register);
+    }
+
+    private void addModule(Module module) {
+        moduleNameMap.put(module.getName(), module);
+        moduleClassMap.put(module.getClass(), module);
+    }
+
+    public ArrayList<Module> getEnabledModules() {
+        return moduleNameMap.values().stream().filter(Module::isEnabled).collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    public ArrayList<Module> getModules() {
+        return new ArrayList<>(moduleNameMap.values());
+    }
+
+    public Module getModule(String name) {
+        return moduleNameMap.get(name);
+    }
+
+    public <T extends Module> T getModule(Class<T> clazz) {
+        return (T) moduleClassMap.get(clazz);
+    }
+}

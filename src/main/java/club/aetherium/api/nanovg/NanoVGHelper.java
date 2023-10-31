@@ -1,0 +1,81 @@
+package club.aetherium.api.nanovg;
+
+import club.aetherium.api.util.io.BufferUtil;
+import lombok.Getter;
+import net.minecraft.util.ResourceLocation;
+import org.lwjgl.nanovg.NVGColor;
+import org.lwjgl.nanovg.NanoVG;
+
+import java.awt.*;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.function.LongConsumer;
+
+import static org.lwjgl.nanovg.NanoVGGL2.nvgCreate;
+
+/**
+ * Helper class for performing NanoVG functions
+ * ex. for drawing shapes, images, text, etc.
+ *
+ * @author refactoring
+ * @date 30-10-2023
+ * @project Aetherium_Client
+ */
+@Getter
+public class NanoVGHelper {
+    private long vg = 0;
+    @Getter private static final NanoVGHelper instance = new NanoVGHelper();
+    private final HashMap<String, ByteBuffer> fonts = new HashMap<>();
+
+    public void create(int flags) {
+        vg = nvgCreate(flags);
+
+        if(vg == 0) {
+            throw new RuntimeException("Failed to create NanoVG context");
+        }
+    }
+
+    public void render(LongConsumer consumer) {
+        NanoVGWrapper.startFrame();
+        consumer.accept(vg);
+        NanoVGWrapper.endFrame();
+    }
+
+    public NVGColor color(Color col) {
+        NVGColor color = NVGColor.calloc();
+        NanoVG.nvgRGBA((byte)col.getRed(), (byte)col.getGreen(), (byte)col.getBlue(), (byte)col.getAlpha(), color);
+        return color;
+    }
+
+    public void drawRect(float x, float y, float w, float h, Color color) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRect(vg, x, y, w, h);
+        NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgFill(vg);
+    }
+
+    public void initFont(ResourceLocation font) throws IOException {
+        ByteBuffer buff = BufferUtil.getResourceBytes(font, 1024);
+        NanoVG.nvgCreateFontMem(vg, font.getResourcePath(), buff, 0);
+        fonts.put(font.getResourcePath(), buff);
+    }
+
+    public void drawString(ResourceLocation font, String text, float x, float y, float size, Color color) {
+        NanoVG.nvgFillColor(vg, color(color));
+
+        if(!fonts.containsKey(font.getResourcePath())) {
+            try {
+                initFont(font);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        NanoVG.nvgFontFace(vg, font.getResourcePath());
+        NanoVG.nvgFontSize(vg, size);
+        NanoVG.nvgText(vg, x, y, text);
+        NanoVG.nvgStrokeColor(vg, color(color));
+        NanoVG.nvgStroke(vg);
+    }
+}

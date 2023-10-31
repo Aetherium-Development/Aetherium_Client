@@ -1,0 +1,23 @@
+package club.aetherium.api.module.pos;
+
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * Bounding of an element
+ *
+ * @author refactoring
+ * @date 30-10-2023
+ * @project Aetherium_Client
+ */
+@Getter @Setter
+public class Bounding {
+    private float x, y, w, h;
+
+    public Bounding(float x, float y, float w, float h) {
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
+    }
+}
