@@ -1,6 +1,6 @@
 package club.aetherium.api.nanovg;
 
-import club.aetherium.api.util.io.BufferUtil;
+import club.aetherium.api.util.impl.io.BufferUtil;
 import lombok.Getter;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;

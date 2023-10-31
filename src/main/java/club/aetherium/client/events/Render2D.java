@@ -7,6 +7,4 @@ import club.aetherium.api.event.Event;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
-public class Render2D extends Event {
-
-}
+public class Render2D extends Event { }

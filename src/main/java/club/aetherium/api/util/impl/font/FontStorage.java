@@ -1,4 +1,4 @@
-package club.aetherium.api.util.font;
+package club.aetherium.api.util.impl.font;
 
 import net.minecraft.util.ResourceLocation;
 

@@ -1,7 +1,6 @@
-package club.aetherium.api.util.render;
+package club.aetherium.api.util.impl.render;
 
 import club.aetherium.api.util.Utility;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 
@@ -68,10 +67,10 @@ public class TextRenderer implements Utility {
         GlStateManager.color(1, 1, 1, 1);
     }
 
-    private static void drawChroma(String string, int x, int y, boolean shadow) {
-        int xTmp = x;
+    private static void drawChroma(String string, float x, float y, boolean shadow) {
+        float xTmp = x;
         for (char textChar : string.toCharArray()) {
-            long l = System.currentTimeMillis() - (xTmp * 10 - y * 10);
+            long l = (long) (System.currentTimeMillis() - ((xTmp * 10 - y * 10)));
             int i = Color.HSBtoRGB(l % (int) 2000.0F / 2000.0F, 0.8F, 0.8F);
             String tmp = String.valueOf(textChar);
             mc.fontRendererObj.drawString(tmp, xTmp, y, i, shadow);

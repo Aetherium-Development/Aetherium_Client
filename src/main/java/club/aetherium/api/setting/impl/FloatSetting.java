@@ -1,0 +1,19 @@
+package club.aetherium.api.setting.impl;
+
+import club.aetherium.api.setting.Setting;
+import lombok.Getter;
+
+/**
+ * @author refactoring
+ * @date 30-10-2023
+ * @project Aetherium_Client
+ */
+@Getter
+public class FloatSetting extends Setting<Float> {
+    private final float min, max;
+    public FloatSetting(String name, Float value, int min, int max) {
+        super(name, value);
+        this.min = min;
+        this.max = max;
+    }
+}

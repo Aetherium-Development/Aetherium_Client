@@ -1,4 +1,4 @@
-package club.aetherium.api.util;
+package club.aetherium.api.util.impl.render;
 
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;

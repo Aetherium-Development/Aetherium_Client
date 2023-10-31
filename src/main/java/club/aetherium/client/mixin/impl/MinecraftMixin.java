@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @project Aetherium_Client
  */
 @Mixin(Minecraft.class)
-public class MixinMinecraft implements MinecraftBridge {
+public class MinecraftMixin implements MinecraftBridge {
     @Inject(method = "startGame", at = @At("RETURN"))
     public void startGame$HEAD(CallbackInfo ci) {
         new AetheriumClient().start();

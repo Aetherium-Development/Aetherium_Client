@@ -1,4 +1,4 @@
-package club.aetherium.api.util;
+package club.aetherium.api.util.impl.io;
 
 public class Logger {
     /**

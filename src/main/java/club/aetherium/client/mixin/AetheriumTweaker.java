@@ -1,7 +1,7 @@
 package club.aetherium.client.mixin;
 
 
-import club.aetherium.api.util.Logger;
+import club.aetherium.api.util.impl.io.Logger;
 import me.djtheredstoner.lwjgl.plugin.ClassTransformer;
 import net.minecraft.launchwrapper.ITweaker;
 import net.minecraft.launchwrapper.Launch;

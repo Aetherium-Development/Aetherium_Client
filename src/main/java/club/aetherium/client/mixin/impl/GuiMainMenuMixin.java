@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @project Aetherium_Client
  */
 @Mixin(GuiMainMenu.class)
-public class MixinGuiMainMenu {
+public class GuiMainMenuMixin {
 
     @Inject(method = "initGui", at = @At("HEAD"))
     public void injectInitGui(CallbackInfo ci) {

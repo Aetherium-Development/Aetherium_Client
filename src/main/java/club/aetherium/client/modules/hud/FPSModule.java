@@ -1,8 +1,8 @@
 package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import net.minecraft.client.Minecraft;
 
 /**
  * A test module. for testing.
@@ -11,12 +11,10 @@ import club.aetherium.api.module.meta.ModuleMetadata;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "Test Module", description = "Test module, used for testing.")
-public class TestModule extends Module {
+@ModuleMetadata(name = "FPS", description = "Display your FPS on the screen")
+public class FPSModule extends Module {
     @Override
     public String getText() {
-        return "Hello, world!";
+        return Minecraft.getDebugFPS() + " FPS";
     }
-
-    public void test() {}
 }

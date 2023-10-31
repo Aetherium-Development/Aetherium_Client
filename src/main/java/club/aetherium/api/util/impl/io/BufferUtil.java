@@ -1,4 +1,4 @@
-package club.aetherium.api.util.io;
+package club.aetherium.api.util.impl.io;
 
 import club.aetherium.api.util.Utility;
 import net.minecraft.util.ResourceLocation;

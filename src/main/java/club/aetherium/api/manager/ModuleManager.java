@@ -1,8 +1,8 @@
 package club.aetherium.api.manager;
 
-import club.aetherium.api.event.EventManager;
 import club.aetherium.api.module.Module;
-import club.aetherium.client.modules.hud.TestModule;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.modules.hud.FPSModule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,9 +18,11 @@ public class ModuleManager {
     private final HashMap<Class<? extends Module>, Module> moduleClassMap = new HashMap<>();
 
     public ModuleManager() {
-        addModule(new TestModule());
+        addModule(new FPSModule());
 
-        moduleClassMap.values().forEach(EventManager::register);
+        moduleClassMap.values().forEach(m -> {
+            AetheriumClient.getInstance().getEventManager().register(m);
+        });
     }
 
     private void addModule(Module module) {
