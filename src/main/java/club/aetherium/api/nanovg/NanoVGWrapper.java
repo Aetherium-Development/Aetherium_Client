@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11;
  * @project Aetherium_Client
  */
 public class NanoVGWrapper {
-    @Getter private static long vg = NanoVGHelper.getInstance().getVg();
+    @Getter private static final long vg = NanoVGHelper.getInstance().getVg();
 
     public static void startFrame() {
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);

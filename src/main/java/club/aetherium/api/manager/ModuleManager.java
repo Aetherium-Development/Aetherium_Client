@@ -42,6 +42,7 @@ public class ModuleManager {
         return moduleNameMap.get(name);
     }
 
+    @SuppressWarnings("unchecked")
     public <T extends Module> T getModule(Class<T> clazz) {
         return (T) moduleClassMap.get(clazz);
     }

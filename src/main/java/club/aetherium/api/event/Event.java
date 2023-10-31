@@ -6,5 +6,5 @@ package club.aetherium.api.event;
  * @project Aetherium_Client
  */
 public abstract class Event {
-    private boolean canceled = false;
+    private final boolean canceled = false;
 }
