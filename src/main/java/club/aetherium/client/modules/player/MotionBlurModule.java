@@ -2,7 +2,6 @@ package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.setting.config.NumberSetting;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -14,7 +13,7 @@ import org.lwjgl.opengl.GL11;
  */
 
 @ModuleMetadata(name = "Motion Blur", description = "Makes camera movement smooth")
-public class MotionBlur extends Module {
+public class MotionBlurModule extends Module {
 
     public static float value;
 

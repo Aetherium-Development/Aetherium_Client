@@ -12,6 +12,8 @@ import club.aetherium.client.modules.hud.DayCounterModule;
 import club.aetherium.client.modules.hud.ReachDisplayModule;
 import club.aetherium.client.modules.hud.ServerIPModule;
 import club.aetherium.client.modules.misc.FreelookMod;
+import club.aetherium.client.modules.player.FullbrightModule;
+import club.aetherium.client.modules.player.MotionBlurModule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,6 +32,8 @@ public class ModuleManager {
     public ModuleManager() {
         addModule(new FPSModule());
         addModule(new PingModule());
+        addModule(new MotionBlurModule());
+        addModule(new FullbrightModule());
         addModule(new FreelookMod());
         addModule(new CPSModule());
         addModule(new ClockModule());

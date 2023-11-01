@@ -5,6 +5,13 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
+/**
+ * Fullbright Module
+ *
+ * @author zslddd
+ * @date 02-11-2023
+ * @project Aetherium_Client
+ */
 
 
 @ModuleMetadata(name = "Fullbright", description = "Makes everything bright")
