@@ -2,7 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Aetherium_Client.iml" filepath="$PROJECT_DIR$/.idea/modules/Aetherium_Client.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/Aetherium_Client.api.iml" filepath="$PROJECT_DIR$/.idea/modules/Aetherium_Client.api.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/Aetherium_Client.main.iml" filepath="$PROJECT_DIR$/.idea/modules/Aetherium_Client.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/Aetherium_Client.test.iml" filepath="$PROJECT_DIR$/.idea/modules/Aetherium_Client.test.iml" />
