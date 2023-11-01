@@ -5,6 +5,8 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
+
+
 @ModuleMetadata(name = "Fullbright", description = "Makes everything bright")
 public class FullbrightModule extends Module {
     private float previousGamma = 0;
