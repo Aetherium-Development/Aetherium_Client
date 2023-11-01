@@ -1,4 +1,4 @@
-package club.aetherium.api.setting.impl;
+package club.aetherium.api.setting.config;
 
 import club.aetherium.api.setting.Setting;
 import lombok.Getter;

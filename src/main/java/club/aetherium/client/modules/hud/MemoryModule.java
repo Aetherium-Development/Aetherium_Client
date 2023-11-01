@@ -3,6 +3,8 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.client.events.Tick;
+import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -46,8 +48,8 @@ public class MemoryModule extends Module {
         return "Memory Usage: " + String.format("%.2f", usedMemoryPercentage) + "%";
     }
 
-    @Override
-    public void onUpdate() {
-        displayAsPercentage = displayPercentage.isEnabled();
+    @Subscribe
+    public void onTick(Tick tick) {
+        displayAsPercentage = getBooleanSetting("Display as Percentage").getValue();
     }
 }

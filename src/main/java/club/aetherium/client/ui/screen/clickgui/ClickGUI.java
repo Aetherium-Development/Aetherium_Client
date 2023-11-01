@@ -80,6 +80,8 @@ public class ClickGUI extends UIScreen {
         blurAnimation.setAnimation(25F, 15);
         scaleAnimation.setAnimation(1, 15);
 
+        NanoVGHelper.getInstance().scissor(window.getX(), window.getY(), window.getWidth(), window.getHeight());
+
         NanoVGHelper.getInstance().drawRoundedRect(window.getX(), window.getY(), window.getWidth(), window.getHeight(), 15,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 230));
         NanoVGHelper.getInstance().drawVariedRoundedRect(window.getX() + 60, window.getY(), window.getWidth() - 60, window.getHeight(), 0, 15, 15, 0,
@@ -110,6 +112,8 @@ public class ClickGUI extends UIScreen {
         NanoVGHelper.getInstance().drawRect(window.getX() + 60, window.getY() + 55, window.getWidth() - 60, 2, Color.DARK_GRAY);
 
         currentPage.getScreen().renderUI(vg, mouseX, mouseY);
+
+        NanoVGHelper.getInstance().clearScissors();
 
         NanoVG.nvgRestore(vg);
         NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), 1);

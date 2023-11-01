@@ -3,15 +3,12 @@ package club.aetherium.client.modules.misc;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.setting.impl.BooleanSetting;
+import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
-import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
 /**

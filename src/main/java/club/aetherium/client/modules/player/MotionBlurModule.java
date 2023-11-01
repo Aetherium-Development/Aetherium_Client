@@ -2,7 +2,7 @@ package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.setting.config.NumberSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -14,13 +14,13 @@ import org.lwjgl.opengl.GL11;
  */
 
 @ModuleMetadata(name = "Motion Blur", description = "Makes camera movement smooth")
-public class MotionBlur extends Module {
+public class MotionBlurModule extends Module {
 
     public static float value;
 
     @Override
     public void init() {
-        addNumberSetting(new NumberSetting("Blur Strength", 6.0F, 1F, 10F));
+        addSetting(new FloatSetting("Blur Strength", 1F, 1, 1));
     }
 
     public void createAccumulation() {
@@ -33,7 +33,7 @@ public class MotionBlur extends Module {
     }
 
     public float getMultiplier() {
-        return getNumberSetting("Blur Strength").getValue() * 10;
+        return getFloatSetting("Blur Strength").getValue() * 10;
     }
 
     public float getAccumulationValue() {

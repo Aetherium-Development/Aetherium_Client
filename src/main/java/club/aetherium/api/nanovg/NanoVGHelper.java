@@ -1,6 +1,7 @@
 package club.aetherium.api.nanovg;
 
 import club.aetherium.api.nanovg.asset.NanoVGAssetLoader;
+import club.aetherium.api.nanovg.scissor.Scissor;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.io.IOUtil;
 import lombok.Getter;
@@ -12,6 +13,7 @@ import org.lwjgl.nanovg.NanoVG;
 import java.awt.*;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.function.LongConsumer;
 
@@ -29,7 +31,11 @@ import static org.lwjgl.nanovg.NanoVGGL2.nvgCreate;
 public class NanoVGHelper {
     private long vg = 0;
     @Getter private static final NanoVGHelper instance = new NanoVGHelper();
+
     private final HashMap<String, ByteBuffer> fonts = new HashMap<>();
+
+    private final ArrayList<ArrayList<Scissor>> previousScissors = new ArrayList<>();
+    private ArrayList<Scissor> scissors = new ArrayList<>();
 
     public void create(int flags) {
         vg = nvgCreate(flags);
@@ -123,5 +129,79 @@ public class NanoVGHelper {
         NanoVG.nvgFontSize(vg, size);
         NanoVG.nvgFillColor(vg, color(color));
         NanoVG.nvgText(vg, x, y, text);
+    }
+
+
+    /**
+     * Adds and applies a scissor rectangle to the list of scissor rectangles.
+     *
+     * @param x      The x coordinate of the scissor rectangle.
+     * @param y      The y coordinate of the scissor rectangle.
+     * @param width  The width of the scissor rectangle.
+     * @param height The height of the scissor rectangle.
+     * @return The scissor rectangle.
+     */
+    public Scissor scissor(float x, float y, float width, float height) {
+        Scissor scissor = new Scissor(x, y, width, height);
+        if (scissors.contains(scissor)) return scissor;
+        scissors.add(scissor);
+        applyScissors();
+        return scissor;
+    }
+
+    /**
+     * Resets the scissor rectangle provided.
+     *
+     * @param scissor The scissor rectangle to reset.
+     */
+    public void resetScissor(Scissor scissor) {
+        if (scissors.contains(scissor)) {
+            scissors.remove(scissor);
+            applyScissors();
+        }
+    }
+
+    /**
+     * Clear all scissor rectangles.
+     */
+    public void clearScissors() {
+        scissors.clear();
+        NanoVG.nvgResetScissor(vg);
+    }
+
+    /**
+     * Save the current scissors
+     */
+    public void save() {
+        previousScissors.add(new ArrayList<>(scissors));
+    }
+
+    /**
+     * Restore the scissors from the last save
+     */
+    public void restore() {
+        scissors = previousScissors.remove(0);
+        applyScissors();
+    }
+
+    private void applyScissors() {
+        NanoVG.nvgResetScissor(vg);
+        if (scissors.size() == 0) return;
+        Scissor finalScissor = getFinalScissor(scissors);
+        NanoVG.nvgScissor(vg, finalScissor.x, finalScissor.y, finalScissor.width, finalScissor.height);
+    }
+
+    private Scissor getFinalScissor(ArrayList<Scissor> scissors) {
+        Scissor finalScissor = new Scissor(scissors.get(0));
+        for (int i = 1; i < scissors.size(); i++) {
+            Scissor scissor = scissors.get(i);
+            float rightX = Math.min(scissor.x + scissor.width, finalScissor.x + finalScissor.width);
+            float rightY = Math.min(scissor.y + scissor.height, finalScissor.y + finalScissor.height);
+            finalScissor.x = Math.max(finalScissor.x, scissor.x);
+            finalScissor.y = Math.max(finalScissor.y, scissor.y);
+            finalScissor.width = rightX - finalScissor.x;
+            finalScissor.height = rightY - finalScissor.y;
+        }
+        return finalScissor;
     }
 }
