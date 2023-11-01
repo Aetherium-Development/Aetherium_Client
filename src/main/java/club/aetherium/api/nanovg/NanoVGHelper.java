@@ -1,6 +1,7 @@
 package club.aetherium.api.nanovg;
 
-import club.aetherium.api.util.impl.io.BufferUtil;
+import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.io.IOUtil;
 import lombok.Getter;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
@@ -62,8 +63,15 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void drawVariedRoundedRect(float x, float y, float w, float h, float r1, float r2, float r3, float r4, Color color) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRectVarying(vg, x, y, w, h, r1, r2, r3, r4);
+        NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgFill(vg);
+    }
+
     public void initFont(ResourceLocation font) throws IOException {
-        ByteBuffer buff = BufferUtil.getResourceBytes(font, 1024);
+        ByteBuffer buff = IOUtil.getResourceBytes(font, 1024);
         NanoVG.nvgCreateFontMem(vg, font.getResourcePath(), buff, 0);
         fonts.put(font.getResourcePath(), buff);
     }
@@ -78,6 +86,21 @@ public class NanoVGHelper {
         }
         NanoVG.nvgTextAlign(vg, alignment);
         NanoVG.nvgFontFace(vg, font.getResourcePath());
+        NanoVG.nvgFontSize(vg, size);
+        NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgText(vg, x, y, text);
+    }
+
+    public void drawIcon(String text, float x, float y, float size, Color color) {
+        if(!fonts.containsKey(FontStorage.LINE_AWESOME.getResourcePath())) {
+            try {
+                initFont(FontStorage.LINE_AWESOME);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        NanoVG.nvgTextAlign(vg, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE);
+        NanoVG.nvgFontFace(vg, FontStorage.LINE_AWESOME.getResourcePath());
         NanoVG.nvgFontSize(vg, size);
         NanoVG.nvgFillColor(vg, color(color));
         NanoVG.nvgText(vg, x, y, text);

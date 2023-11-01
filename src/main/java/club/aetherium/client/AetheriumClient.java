@@ -8,6 +8,7 @@ import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.impl.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
@@ -31,6 +32,9 @@ import java.awt.event.KeyEvent;
     private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
     private KeyBinding perspective = new KeyBinding("Perspective", Keyboard.KEY_F, "Aetherium Client");
 
+    // Screens
+    private ClickGUI clickGUI;
+
     /**
      * Starts the client.
      *
@@ -46,8 +50,10 @@ import java.awt.event.KeyEvent;
 
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
+
         this.moduleManager = new ModuleManager();
         this.themeManager = new ThemeManager();
+        this.clickGUI = new ClickGUI();
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
@@ -64,7 +70,7 @@ import java.awt.event.KeyEvent;
         }
 
         if(modMenu.isPressed()) {
-            Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
+            Minecraft.getMinecraft().displayGuiScreen(clickGUI);
         }
     }
 

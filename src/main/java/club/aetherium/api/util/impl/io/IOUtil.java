@@ -5,8 +5,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.system.MemoryUtil;
 
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
@@ -16,7 +15,7 @@ import java.nio.channels.ReadableByteChannel;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
-public class BufferUtil implements Utility {
+public class IOUtil implements Utility {
     public static ByteBuffer getResourceBytes(ResourceLocation resource, int bufferSize) throws IOException {
         ByteBuffer buffer;
         InputStream source = mc.getResourceManager().getResource(resource).getInputStream();
@@ -41,5 +40,36 @@ public class BufferUtil implements Utility {
 
         buffer.flip();
         return MemoryUtil.memSlice(buffer);
+    }
+
+    public static String readFile(File file) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(fileInputStream));
+            String line;
+            while ((line = bufferedReader.readLine()) != null)
+                stringBuilder.append(line).append('\n');
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return stringBuilder.toString();
+    }
+
+    public static String readInputStream(InputStream inputStream) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+            String line;
+            while ((line = bufferedReader.readLine()) != null)
+                stringBuilder.append(line).append('\n');
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return stringBuilder.toString();
     }
 }

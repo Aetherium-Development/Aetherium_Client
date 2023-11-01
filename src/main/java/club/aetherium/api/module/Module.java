@@ -63,6 +63,8 @@ public abstract class Module {
 
     @Subscribe
     public void onModuleRender(Render2D event) {
+        if(getText().equals("0")) return;
+
         bounding.setW(170);
         bounding.setH(45);
 

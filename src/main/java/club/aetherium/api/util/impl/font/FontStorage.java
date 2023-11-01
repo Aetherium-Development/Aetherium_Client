@@ -10,4 +10,5 @@ import net.minecraft.util.ResourceLocation;
  */
 public class FontStorage implements Utility {
     public static final ResourceLocation REGULAR  = new ResourceLocation("aetherium/fonts/Outfit-Regular.ttf");
+    public static final ResourceLocation LINE_AWESOME  = new ResourceLocation("aetherium/fonts/solid.ttf");
 }

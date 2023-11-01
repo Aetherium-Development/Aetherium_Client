@@ -70,11 +70,14 @@ dependencies {
         exclude module: 'commons-io'
     }
     embed 'org.jetbrains.kotlin:kotlin-stdlib:1.5.10'
-    implementation project(":Bridge189")
-    implementation("com.github.heni123321:LegacyLauncher:ac106bbe00") {
+    impl 'com.github.zhogoshi:java-animations:4.0'
+    impl project(":Bridge189")
+    impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false
     }
-    implementation("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
+    impl("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
+    impl 'com.github.zhogoshi:java-animations:4.0'
+
 
     compileOnly 'org.projectlombok:lombok:1.18.20'
     annotationProcessor 'org.projectlombok:lombok:1.18.20'
