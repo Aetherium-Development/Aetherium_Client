@@ -46,7 +46,7 @@ public abstract class Module {
     private boolean enabled = true, visible = true;
     private final Set<Setting<?>> settings;
 
-    private Minecraft mc = Minecraft.getMinecraft();
+    public Minecraft mc = Minecraft.getMinecraft();
     private ScaledResolution resolution = new ScaledResolution(mc);
 
     public Module() {
