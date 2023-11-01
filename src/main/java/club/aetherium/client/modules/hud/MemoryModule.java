@@ -16,12 +16,11 @@ import net.minecraft.client.Minecraft;
 @ModuleMetadata(name = "Memory", description = "Shows memory usage on the screen")
 public class MemoryModule extends Module {
     private Minecraft mc = Minecraft.getMinecraft();
-    private boolean displayAsPercentage = false;
-    private BooleanSetting displayPercentage = new BooleanSetting("Display as Percentage", false);
+    private boolean displayAsPercentage = true;
 
     @Override
     public void init() {
-        addSetting(displayPercentage);
+        addSetting(new BooleanSetting("Display as Percentage", true));
     }
 
     @Override
