@@ -14,6 +14,6 @@ public class PingModule extends Module {
     private Minecraft mc = Minecraft.getMinecraft();
 
     public String getText() {
-        return ((this.mc.getNetHandler() != null && this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()) != null) ? String.valueOf(this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()).getResponseTime()) : -1) + "ms";
+        return ((this.mc.getNetHandler() != null && this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()) != null) ? String.valueOf(this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()).getResponseTime()) : -1) + " ms";
     }
 }
