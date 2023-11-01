@@ -4,6 +4,8 @@ import club.aetherium.api.module.Module;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.FPSModule;
 import club.aetherium.client.modules.hud.PingModule;
+import club.aetherium.client.modules.hud.CPSModule;
+import club.aetherium.client.modules.hud.ClockModule;
 import club.aetherium.client.modules.misc.FreelookMod;
 
 import java.util.ArrayList;
@@ -23,6 +25,8 @@ public class ModuleManager {
         addModule(new FPSModule());
         addModule(new PingModule());
         addModule(new FreelookMod());
+        addModule(new CPSModule());
+        addModule(new ClockModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
