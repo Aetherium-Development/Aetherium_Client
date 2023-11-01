@@ -1,6 +1,8 @@
 package club.aetherium.client.ui.screen.clickgui.page;
 
 import club.aetherium.api.util.impl.font.IconHelper;
+import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.screen.clickgui.page.screen.SettingsScreen;
 import lombok.Getter;
 
 /**
@@ -10,13 +12,14 @@ import lombok.Getter;
  */
 @Getter
 public enum Page {
-    HOME(IconHelper.home),
-    SETTINGS(IconHelper.cog),
-    THEMES(IconHelper.paint_brush);
+    SETTINGS(new SettingsScreen(), IconHelper.cog),
+    THEMES(new SettingsScreen(), IconHelper.paint_brush);
 
-    Page(String name) {
+    Page(UIScreen screen, String name) {
+        this.screen = screen;
         this.icon = name;
     }
 
     private final String icon;
+    private final UIScreen screen;
 }

@@ -23,6 +23,7 @@ import org.lwjgl.nanovg.NanoVG;
 import ru.hogoshi.Animation;
 import ru.hogoshi.util.Easings;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 /**
@@ -34,7 +35,7 @@ import java.util.ArrayList;
 public class ClickGUI extends UIScreen {
     private Window window;
     private final ArrayList<PageSelectorElement> pageSelectorElements = new ArrayList<>();
-    private Page currentPage = Page.HOME;
+    private Page currentPage = Page.SETTINGS;
 
     private SimpleAnimation pageElementAnimation = new SimpleAnimation(0);
 
@@ -105,6 +106,10 @@ public class ClickGUI extends UIScreen {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.renderElement(mouseX, mouseY));
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "A", window.getX() + 60 / 2, window.getY() + 60 / 2, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, currentPage.name(), window.getX() + 75, window.getY() + 55 / 2 + 3.5F, 23, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawRect(window.getX() + 60, window.getY() + 55, window.getWidth() - 60, 2, Color.DARK_GRAY);
+
+        currentPage.getScreen().renderUI(vg, mouseX, mouseY);
 
         NanoVG.nvgRestore(vg);
         NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), 1);
@@ -113,10 +118,12 @@ public class ClickGUI extends UIScreen {
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseClicked(mouseX, mouseY, button));
+        currentPage.getScreen().mousePressed(mouseX, mouseY, button);
     }
 
     @Override
     public void mouseReleased(float mouseX, float mouseY) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseReleased(mouseX, mouseY));
+        currentPage.getScreen().mouseReleased(mouseX, mouseY);
     }
 }

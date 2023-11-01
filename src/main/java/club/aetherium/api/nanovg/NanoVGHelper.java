@@ -1,10 +1,12 @@
 package club.aetherium.api.nanovg;
 
+import club.aetherium.api.nanovg.asset.NanoVGAssetLoader;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.io.IOUtil;
 import lombok.Getter;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
+import org.lwjgl.nanovg.NVGPaint;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
@@ -61,6 +63,23 @@ public class NanoVGHelper {
         NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
         NanoVG.nvgFillColor(vg, color(color));
         NanoVG.nvgFill(vg);
+    }
+
+    public void drawImage(ResourceLocation path, float x, float y, float w, float h, float r) {
+        try {
+            if (NanoVGAssetLoader.loadImageAsset(path) != -1) {
+                NVGPaint imagePaint = NVGPaint.calloc();
+                int image = NanoVGAssetLoader.loadImageAsset(path);
+                NanoVG.nvgBeginPath(vg);
+                NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
+                NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+                NanoVG.nvgFillPaint(vg, imagePaint);
+                NanoVG.nvgFill(vg);
+                imagePaint.free();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void drawVariedRoundedRect(float x, float y, float w, float h, float r1, float r2, float r3, float r4, Color color) {
