@@ -7,6 +7,10 @@ import club.aetherium.client.modules.hud.PingModule;
 import club.aetherium.client.modules.hud.CPSModule;
 import club.aetherium.client.modules.hud.ClockModule;
 import club.aetherium.client.modules.hud.XYZMod;
+import club.aetherium.client.modules.hud.MemoryModule;
+import club.aetherium.client.modules.hud.DayCounterModule;
+import club.aetherium.client.modules.hud.ReachDisplayModule;
+import club.aetherium.client.modules.hud.ServerIPModule;
 import club.aetherium.client.modules.misc.FreelookMod;
 
 import java.util.ArrayList;
@@ -18,6 +22,7 @@ import java.util.stream.Collectors;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
+
 public class ModuleManager {
     private final HashMap<String, Module> moduleNameMap = new HashMap<>();
     private final HashMap<Class<? extends Module>, Module> moduleClassMap = new HashMap<>();
@@ -29,6 +34,10 @@ public class ModuleManager {
         addModule(new CPSModule());
         addModule(new ClockModule());
         addModule(new XYZMod());
+        addModule(new MemoryModule());
+        addModule(new DayCounterModule());
+        addModule(new ReachDisplayModule());
+        addModule(new ServerIPModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
