@@ -1,9 +1,12 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.element;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.platform.Platform;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
+import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import net.minecraft.util.ResourceLocation;
@@ -35,11 +38,25 @@ public class ModuleElement extends UIElement {
         NanoVGHelper.getInstance().drawRoundedRect(x + 13, y + 11, 48, 48, 10, Color.GRAY);
         NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, parent.getName(), x + 75, y + 17 - 2, 23, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, parent.getDescription(), x + 75, y + 40 - 2, 20, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
+        Bounding bounding = new Bounding(x + getWidth() - 180, y + 18, 120, 34);
+
+        if(parent.isEnabled()) {
+            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 190));
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Enabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        } else {
+            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Disabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        }
     }
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
+        Bounding bounding = new Bounding(x + getWidth() - 180, y + 18, 120, 34);
 
+        if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
+            parent.setEnabled(!parent.isEnabled());
+        }
     }
 
     @Override
