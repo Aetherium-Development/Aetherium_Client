@@ -5,10 +5,7 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.Setting;
-import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.api.setting.config.IntegerSetting;
+import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.events.Render2D;
@@ -53,7 +50,10 @@ public abstract class Module {
 
     public Module() {
         this.settings = Sets.newLinkedHashSet();
-        this.addSetting(new BooleanSetting("Static width", false));
+        if(hud) {
+            this.addSetting(new SeperatorSetting("Module settings"));
+            this.addSetting(new BooleanSetting("Background", true));
+        }
         init();
     }
 
@@ -71,6 +71,7 @@ public abstract class Module {
     public void onModuleRender(Render2D event) {
         if (!enabled) return;
         if (!visible) return;
+        if (!hud) return;
         if (getText().equals("0")) return;
 
         bounding.setW(170);
@@ -80,9 +81,11 @@ public abstract class Module {
             bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText()) + 15);
         }
 
-        NanoVGHelper.getInstance().render((vg) -> {
-            NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), new Color(0, 0, 0, 120));
-        });
+        if(getBooleanSetting("Background").getValue()) {
+            NanoVGHelper.getInstance().render((vg) -> {
+                NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), new Color(0, 0, 0, 120));
+            });
+        }
 
         TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, new Color(255, 255, 255));
     }

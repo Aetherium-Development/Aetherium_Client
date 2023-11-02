@@ -11,7 +11,7 @@ import lombok.Getter;
 @Getter
 public class FloatSetting extends Setting<Float> {
     private final float min, max;
-    public FloatSetting(String name, Float value, int min, int max) {
+    public FloatSetting(String name, Float value, float min, float max) {
         super(name, value);
         this.min = min;
         this.max = max;
