@@ -7,6 +7,7 @@ import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.events.Render2D;
 import com.google.common.collect.Sets;
@@ -15,6 +16,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
+import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
 import java.util.Set;
@@ -50,13 +52,13 @@ public abstract class Module {
 
     public Module() {
         this.settings = Sets.newLinkedHashSet();
-        if(hud) {
-            this.addSetting(new SeperatorSetting("General Settings"));
-            this.addSetting(new BooleanSetting("Background", true));
-            this.addSetting(new SeperatorSetting("Colors"));
-            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
-            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
-        }
+//        if(hud) {
+//            this.addSetting(new SeperatorSetting("General Settings"));
+//            this.addSetting(new BooleanSetting("Background", true));
+//            this.addSetting(new SeperatorSetting("Colors"));
+//            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
+//            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
+//        }
         init();
     }
 
@@ -80,17 +82,30 @@ public abstract class Module {
         bounding.setW(170);
         bounding.setH(45);
 
-        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText())) {
-            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText()) + 15);
+//        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText())) {
+//            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText()) + 15);
+//        }
+
+        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
+            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
         }
 
-        if(getBooleanSetting("Background").getValue()) {
+
+//        if(getBooleanSetting("Background").getValue()) {
             NanoVGHelper.getInstance().render((vg) -> {
-                NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), getColorSetting("Background Color").getValue());
+                NanoVGHelper.getInstance().drawRoundedGradient(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10,
+                        ColorUtil.getClientColor(3, 200), ColorUtil.getClientColor(600, 200));
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, new Color(255, 255, 255));
             });
-        }
+//        }
 
-        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, getColorSetting("Foreground Color").getValue());
+//        if(getBooleanSetting("Background").getValue()) {
+//            NanoVGHelper.getInstance().render((vg) -> {
+//                NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), getColorSetting("Background Color").getValue());
+//            });
+//        }
+//
+//        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, getColorSetting("Foreground Color").getValue());
     }
 
     public void addSetting(Setting<?> setting) {

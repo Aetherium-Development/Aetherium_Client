@@ -71,6 +71,27 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void drawRoundedGradient(float x, float y, float w, float h, float r, Color lC, Color rC) {
+        NanoVG.nvgBeginPath(vg);
+        NVGPaint paint = NVGPaint.calloc();
+        NanoVG.nvgLinearGradient(vg, x, y, x + w, y + h, color(lC), color(rC), paint);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgFillPaint(vg, paint);
+        NanoVG.nvgFill(vg);
+    }
+
+    public void drawDropShadow(float x, float y, float width, float height, float radius, float blur, float spread, int alpha) {
+        try (NVGPaint paint = NVGPaint.calloc()) {
+            NanoVG.nvgBoxGradient(vg, x - spread, y - spread, width + spread * 2, height + spread * 2, radius, blur, color(new Color(0, 0, 0, alpha)), color(new Color(0x00000000, true)), paint);
+            NanoVG.nvgBeginPath(vg);
+            NanoVG.nvgRect(vg, x - 50, y - 50, width + 100, height + 100);
+            NanoVG.nvgRoundedRect(vg, x, y, width, height, radius);
+            NanoVG.nvgPathWinding(vg, NanoVG.NVG_HOLE);
+            NanoVG.nvgFillPaint(vg, paint);
+            NanoVG.nvgFill(vg);
+        }
+    }
+
     public float getStringWidth(ResourceLocation font, float size, String text) {
         float[] floats = new float[4];
         NanoVG.nvgFontFace(vg, font.getResourcePath());
