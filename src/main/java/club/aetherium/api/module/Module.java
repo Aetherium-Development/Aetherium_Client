@@ -51,8 +51,11 @@ public abstract class Module {
     public Module() {
         this.settings = Sets.newLinkedHashSet();
         if(hud) {
-            this.addSetting(new SeperatorSetting("Module settings"));
+            this.addSetting(new SeperatorSetting("General Settings"));
             this.addSetting(new BooleanSetting("Background", true));
+            this.addSetting(new SeperatorSetting("Colors"));
+            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
+            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
         }
         init();
     }
@@ -83,11 +86,11 @@ public abstract class Module {
 
         if(getBooleanSetting("Background").getValue()) {
             NanoVGHelper.getInstance().render((vg) -> {
-                NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), new Color(0, 0, 0, 120));
+                NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), getColorSetting("Background Color").getValue());
             });
         }
 
-        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, new Color(255, 255, 255));
+        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, getColorSetting("Foreground Color").getValue());
     }
 
     public void addSetting(Setting<?> setting) {
