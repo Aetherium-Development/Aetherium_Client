@@ -9,6 +9,7 @@ import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.IntegerSetting;
+import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.events.Render2D;
 import com.google.common.collect.Sets;
@@ -28,7 +29,8 @@ import java.util.Set;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
-@Getter @Setter
+@Getter
+@Setter
 public abstract class Module {
     /**
      * The bounding of the module
@@ -57,19 +59,26 @@ public abstract class Module {
     /**
      * Initialize the module
      */
-    public void init() {}
+    public void init() {
+    }
 
-    public String getText() { return "0"; }
+    public String getText() {
+        return "0";
+    }
 
     @Subscribe
     public void onModuleRender(Render2D event) {
-        if(getText().equals("0")) return;
+        if (getText().equals("0")) return;
 
         bounding.setW(170);
         bounding.setH(45);
 
+        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText())) {
+            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText()) + 15);
+        }
+
         NanoVGHelper.getInstance().render((vg) -> {
-            NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), new Color(0, 0, 0,120));
+            NanoVGHelper.getInstance().drawRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), new Color(0, 0, 0, 120));
         });
 
         TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, new Color(255, 255, 255));

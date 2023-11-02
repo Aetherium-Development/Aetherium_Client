@@ -21,6 +21,6 @@ public class XYZMod extends Module{
     }
 
     private String getXYZString() {
-        return String.format("X: %.3f Y: %.3f Z: %.3f", mc.getRenderViewEntity().posX, mc.getRenderViewEntity().posY, mc.getRenderViewEntity().posZ);
+        return String.format("X: %.0f Y: %.0f Z: %.0f", mc.getRenderViewEntity().posX, mc.getRenderViewEntity().posY, mc.getRenderViewEntity().posZ);
     }
 }

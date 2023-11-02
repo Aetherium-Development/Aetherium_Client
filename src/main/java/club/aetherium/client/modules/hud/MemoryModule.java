@@ -37,7 +37,7 @@ public class MemoryModule extends Module {
         int usedMemoryMB = (int) ((totalMemory - freeMemory) / (1024 * 1024));
         int maxMemoryMB = (int) (maxMemory / (1024 * 1024));
 
-        return "Memory: " + usedMemoryMB + "MB / " + maxMemoryMB + "MB";
+        return "Mem: " + usedMemoryMB + "MB / " + maxMemoryMB + "MB";
     }
 
     private String getMemoryUsagePercentage() {
@@ -45,7 +45,7 @@ public class MemoryModule extends Module {
         long freeMemory = Runtime.getRuntime().freeMemory();
         double usedMemoryPercentage = ((double) (totalMemory - freeMemory) / totalMemory) * 100.0;
 
-        return "Memory Usage: " + String.format("%.2f", usedMemoryPercentage) + "%";
+        return "Mem: " + String.format("%.0f", usedMemoryPercentage) + "%";
     }
 
     @Subscribe

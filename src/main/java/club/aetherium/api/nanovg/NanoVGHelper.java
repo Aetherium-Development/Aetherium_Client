@@ -71,6 +71,13 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public float getStringWidth(ResourceLocation font, float size, String text) {
+        float[] floats = new float[4];
+        NanoVG.nvgFontFace(vg, font.getResourcePath());
+        NanoVG.nvgFontSize(vg, size);
+        return NanoVG.nvgTextBounds(vg, 0, 0, text, floats);
+    }
+
     public void drawImage(ResourceLocation path, float x, float y, float w, float h, float r) {
         try {
             if (NanoVGAssetLoader.loadImageAsset(path) != -1) {
