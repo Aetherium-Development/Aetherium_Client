@@ -53,6 +53,7 @@ public abstract class Module {
 
     public Module() {
         this.settings = Sets.newLinkedHashSet();
+        this.addSetting(new BooleanSetting("Static width", false));
         init();
     }
 

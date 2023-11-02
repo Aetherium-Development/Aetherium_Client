@@ -9,6 +9,8 @@ import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
+import club.aetherium.client.ui.screen.clickgui.page.Page;
+import club.aetherium.client.ui.screen.clickgui.page.screen.SettingsScreen;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 
@@ -48,14 +50,22 @@ public class ModuleElement extends UIElement {
             NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Disabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         }
+
+        Bounding bounding1 = new Bounding(x + getWidth() - 50, y + 18,  34, 34);
+        NanoVGHelper.getInstance().drawRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
     }
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
         Bounding bounding = new Bounding(x + getWidth() - 180, y + 18, 120, 34);
+        Bounding bounding1 = new Bounding(x + getWidth() - 110, y + 18,  34, 34);
 
         if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
             parent.setEnabled(!parent.isEnabled());
+        }
+
+        if(PositionUtil.isRectHovered(bounding1.getX(), bounding1.getY(), bounding1.getW(), bounding1.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
+            ((SettingsScreen)Page.SETTINGS.getScreen()).setSelectedModule(parent);
         }
     }
 
