@@ -5,6 +5,7 @@ import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.platform.Platform;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
@@ -52,13 +53,14 @@ public class ModuleElement extends UIElement {
         }
 
         Bounding bounding1 = new Bounding(x + getWidth() - 50, y + 18,  34, 34);
-        NanoVGHelper.getInstance().drawRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
+        NanoVGHelper.getInstance().drawRoundedRect(bounding1.getX(), bounding1.getY(), bounding1.getW(), bounding1.getH(), 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
+        NanoVGHelper.getInstance().drawIcon(IconHelper.cog, bounding1.getX() + bounding1.getW() / 2, bounding1.getY() + bounding.getH() / 2, 27, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
     }
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
         Bounding bounding = new Bounding(x + getWidth() - 180, y + 18, 120, 34);
-        Bounding bounding1 = new Bounding(x + getWidth() - 110, y + 18,  34, 34);
+        Bounding bounding1 = new Bounding(x + getWidth() - 50, y + 18,  34, 34);
 
         if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
             parent.setEnabled(!parent.isEnabled());

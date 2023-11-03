@@ -1,16 +1,26 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.font.IconHelper;
+import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.screen.element.ModuleElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.SettingElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.impl.BooleanSettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.impl.ColorSettingElement;
 import lombok.Setter;
 import org.lwjgl.input.Mouse;
+import org.lwjgl.nanovg.NanoVG;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -40,15 +50,29 @@ public class SettingsScreen extends UIScreen {
         settingElements.clear();
 
         if(selectedModule != null) {
+            AtomicInteger multiplier = new AtomicInteger(0);
+            final Setting<?>[] settingElement = {null};
+
             selectedModule.getSettings().forEach(s -> {
                 if(s instanceof BooleanSetting) {
-                    settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F), window.getWidth() - 105));
+                    settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+                } else if(s instanceof ColorSetting) {
+                    settingElements.add(new ColorSettingElement((ColorSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 }
+
+                settingElement[0] = s;
             });
 
             settingElements.forEach(el -> {
                 el.renderElement(mouseX, mouseY);
             });
+
+            NanoVGHelper.getInstance().clearScissors();
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, selectedModule.getName(), window.getX() + window.getWidth() - 45, window.getY() + 55 / 2 + 3.5F, 23, NanoVG.NVG_ALIGN_RIGHT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawIcon(IconHelper.times, window.getX() + window.getWidth() - 25, window.getY() + 55 / 2 + 3.5F, 23, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
         } else {
             AtomicInteger multiplier = new AtomicInteger(0);
 
@@ -88,6 +112,12 @@ public class SettingsScreen extends UIScreen {
             settingElements.forEach(el -> {
                 el.mouseClicked(mouseX, mouseY, button);
             });
+
+            Bounding bounding = new Bounding(window.getX() + window.getWidth() - 30, window.getY() + 55 / 2, 32, 32);
+
+            if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
+                ((SettingsScreen)Page.SETTINGS.getScreen()).setSelectedModule(null);
+            }
         } else {
             moduleElements.forEach(el -> {
                 el.mouseClicked(mouseX, mouseY, button);

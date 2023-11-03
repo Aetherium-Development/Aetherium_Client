@@ -16,6 +16,7 @@ public class Ref {
 
     private MinecraftBridge minecraft;
 
+    public void setMinecraft(MinecraftBridge minecraft) { this.minecraft = minecraft; }
     public MinecraftBridge getMinecraft() {
         return minecraft;
     }

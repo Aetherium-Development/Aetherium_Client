@@ -3,13 +3,13 @@ package club.aetherium.client;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
+import club.aetherium.bridge189.Ref;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.impl.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
-import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
@@ -17,9 +17,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
-import org.lwjgl.opengl.Display;
-
-import java.awt.event.KeyEvent;
 
 @Getter public final class AetheriumClient {
     @Getter private static AetheriumClient instance;
@@ -46,7 +43,7 @@ import java.awt.event.KeyEvent;
 
         eventManager.register(instance);
 
-        Display.setTitle("Aetherium Client (v" + this.getVersion() + ")");
+        Ref.getInstance().getMinecraft().aetherium_Client$setTitle("Aetherium Client (v" + this.getVersion() + ")");
 
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);

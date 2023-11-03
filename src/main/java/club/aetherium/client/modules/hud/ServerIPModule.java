@@ -27,7 +27,7 @@ public class ServerIPModule extends Module {
         if (serverData != null) {
             return serverData.serverIP;
         } else {
-            return "Not connected to a server";
+            return "Singleplayer";
         }
     }
 }

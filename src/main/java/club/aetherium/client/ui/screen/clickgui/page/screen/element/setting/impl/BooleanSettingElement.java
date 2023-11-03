@@ -26,6 +26,7 @@ public class BooleanSettingElement extends SettingElement<BooleanSetting> {
     @Override
     public void renderElement(float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getParent().getName(), getX(), getY() + getHeight() / 2, 22, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
         NanoVGHelper.getInstance().drawRoundedRect(getX() + getWidth() - 50, getY(), 55, getHeight(), 15, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 230));
 
         if(getParent().getValue()) {
