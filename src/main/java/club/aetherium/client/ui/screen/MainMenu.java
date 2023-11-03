@@ -6,6 +6,7 @@ import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiSelectWorld;
+import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
@@ -24,7 +25,7 @@ public class MainMenu extends UIScreen {
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
-        this.drawDefaultBackground();
+        NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
 
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
