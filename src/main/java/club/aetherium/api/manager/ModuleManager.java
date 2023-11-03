@@ -2,15 +2,7 @@ package club.aetherium.api.manager;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.modules.hud.FPSModule;
-import club.aetherium.client.modules.hud.PingModule;
-import club.aetherium.client.modules.hud.CPSModule;
-import club.aetherium.client.modules.hud.ClockModule;
-import club.aetherium.client.modules.hud.XYZMod;
-import club.aetherium.client.modules.hud.MemoryModule;
-import club.aetherium.client.modules.hud.DayCounterModule;
-import club.aetherium.client.modules.hud.ReachDisplayModule;
-import club.aetherium.client.modules.hud.ServerIPModule;
+import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.misc.FreelookMod;
 import club.aetherium.client.modules.player.MotionBlurModule;
 
@@ -40,6 +32,8 @@ public class ModuleManager {
         addModule(new DayCounterModule());
         addModule(new ReachDisplayModule());
         addModule(new ServerIPModule());
+        addModule(new ToggleSprintModule());
+        addModule(new ToggleSneakModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
