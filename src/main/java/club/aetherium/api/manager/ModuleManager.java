@@ -27,7 +27,7 @@ public class ModuleManager {
         addModule(new FreelookMod());
         addModule(new CPSModule());
         addModule(new ClockModule());
-        addModule(new XYZMod());
+        addModule(new CoordinatesModule());
         addModule(new MemoryModule());
         addModule(new DayCounterModule());
         addModule(new ReachDisplayModule());

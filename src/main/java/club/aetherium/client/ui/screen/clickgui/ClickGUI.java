@@ -41,13 +41,15 @@ public class ClickGUI extends UIScreen {
 
     private SimpleAnimation blurAnimation = new SimpleAnimation(0);
     private SimpleAnimation scaleAnimation = new SimpleAnimation(0);
+    private SimpleAnimation opacityAnimation = new SimpleAnimation(0);
 
     @Override
     public void initGui() {
         window = new Window(900, 500);
 
         blurAnimation = new SimpleAnimation(5);
-        scaleAnimation = new SimpleAnimation(0.5F);
+        scaleAnimation = new SimpleAnimation(0.7F);
+        opacityAnimation = new SimpleAnimation(0F);
 
         int multiplier = 0;
 
@@ -70,7 +72,7 @@ public class ClickGUI extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         BlurShader.renderBlur(blurAnimation.getValue());
 
-        NanoVG.nvgGlobalAlpha(vg, scaleAnimation.getValue());
+        NanoVG.nvgGlobalAlpha(vg, opacityAnimation.getValue());
         NanoVG.nvgSave(vg);
         float centerX = window.getX() + window.getWidth() / 2;
         float centerY = window.getY() + window.getHeight() / 2;
@@ -79,6 +81,7 @@ public class ClickGUI extends UIScreen {
         NanoVG.nvgTranslate(vg, -centerX, -centerY);
         blurAnimation.setAnimation(25F, 15);
         scaleAnimation.setAnimation(1, 15);
+        opacityAnimation.setAnimation(1, 15);
 
         NanoVGHelper.getInstance().drawRoundedRect(window.getX(), window.getY(), window.getWidth(), window.getHeight(), 15,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
