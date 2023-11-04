@@ -11,4 +11,18 @@ import lombok.Setter;
 @Setter
 public class ThemesScreen extends UIScreen {
 
+    @Override
+    public void renderUI(long vg, float mouseX, float mouseY) {
+
+    }
+
+    @Override
+    public void mousePressed(float mouseX, float mouseY, int button) {
+
+    }
+
+    @Override
+    public void mouseReleased(float mouseX, float mouseY) {
+
+    }
 }
