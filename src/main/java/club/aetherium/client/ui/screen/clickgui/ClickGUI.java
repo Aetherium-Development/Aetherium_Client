@@ -84,9 +84,9 @@ public class ClickGUI extends UIScreen {
         opacityAnimation.setAnimation(1, 15);
 
         NanoVGHelper.getInstance().drawRoundedRect(window.getX(), window.getY(), window.getWidth(), window.getHeight(), 15,
-                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
+                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 255));
         NanoVGHelper.getInstance().drawVariedRoundedRect(window.getX() + 60, window.getY(), window.getWidth() - 60, window.getHeight(), 0, 15, 15, 0,
-                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 100));
+                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 100));
 
 
         pageSelectorElements.forEach(el -> {
@@ -126,6 +126,10 @@ public class ClickGUI extends UIScreen {
     public void mousePressed(float mouseX, float mouseY, int button) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseClicked(mouseX, mouseY, button));
         currentPage.getScreen().mousePressed(mouseX, mouseY, button);
+        Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
+        if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
+            Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
+        }
     }
 
     @Override
