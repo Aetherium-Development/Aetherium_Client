@@ -1,9 +1,10 @@
 package club.aetherium.client;
 
 import club.aetherium.api.manager.ModuleManager;
+import club.aetherium.api.config.ConfigManager;
+import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
-import club.aetherium.bridge189.Ref;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.impl.MinecraftMixin;
@@ -17,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
+import org.lwjgl.opengl.Display;
 
 @Getter public final class AetheriumClient {
     @Getter private static AetheriumClient instance;
@@ -24,6 +26,7 @@ import org.lwjgl.nanovg.NanoVGGL2;
     private ModuleManager moduleManager;
     private ThemeManager themeManager;
     private EventBus eventManager;
+    private ConfigManager configManager;
 
     // Keybindings
     private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
@@ -31,6 +34,8 @@ import org.lwjgl.nanovg.NanoVGGL2;
 
     // Screens
     private ClickGUI clickGUI;
+
+    private AetherSettings settings;
 
     /**
      * Starts the client.
@@ -40,10 +45,11 @@ import org.lwjgl.nanovg.NanoVGGL2;
     public void start() {
         instance = this;
         eventManager = new EventBus();
+        settings = new AetherSettings();
 
         eventManager.register(instance);
 
-        Ref.getInstance().getMinecraft().aetherium_Client$setTitle("Aetherium Client (v" + this.getVersion() + ")");
+        Display.setTitle("Aetherium Client (v" + this.getVersion() + ")");
 
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
@@ -51,11 +57,16 @@ import org.lwjgl.nanovg.NanoVGGL2;
         this.moduleManager = new ModuleManager();
         this.themeManager = new ThemeManager();
         this.clickGUI = new ClickGUI();
+        this.configManager = new ConfigManager();
+
+        configManager.load();
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
 
         KeyBindingRegistry.register(this.modMenu);
+
+        Runtime.getRuntime().addShutdownHook(new Thread(configManager::saveConfig));
     }
 
     @Subscribe

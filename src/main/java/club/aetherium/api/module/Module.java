@@ -19,6 +19,7 @@ import net.minecraft.client.gui.ScaledResolution;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
+import java.util.HashMap;
 import java.util.Set;
 
 /**
@@ -45,7 +46,9 @@ public abstract class Module {
     private final boolean hud = this.getClass().getAnnotation(ModuleMetadata.class).hud();
 
     private boolean enabled = true, visible = true;
+
     private final Set<Setting<?>> settings;
+    private final HashMap<String, Setting<?>> settingsMap = new HashMap<>();
 
     public Minecraft mc = Minecraft.getMinecraft();
     private ScaledResolution resolution = new ScaledResolution(mc);
@@ -113,6 +116,7 @@ public abstract class Module {
     }
 
     public void addSetting(Setting<?> setting) {
+        this.settingsMap.put(setting.getName(), setting);
         this.settings.add(setting);
     }
 

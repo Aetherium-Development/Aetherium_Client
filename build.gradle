@@ -71,7 +71,6 @@ dependencies {
     }
     embed 'org.jetbrains.kotlin:kotlin-stdlib:1.5.10'
     impl 'com.github.zhogoshi:java-animations:4.0'
-    impl project(":Bridge189")
     impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false
     }
@@ -106,12 +105,6 @@ processResources {
 }
 
 jar {
-    dependsOn configurations.compile
-    from {
-        configurations.embed.collect {
-            it.isDirectory() ? it : zipTree(it)
-        }
-    }
     exclude 'META-INF/*.RSA', 'META-INF/*.SF', 'META-INF/*.DSA'
 }
 
@@ -122,16 +115,13 @@ jar {
             "TweakOrder": 0,
             "Manifest-Version": 1.0
     )
+}
 
-    configurations.embed.each { dep ->
-        from(project.zipTree(dep)) {
-            exclude 'META-INF', 'META-INF/**'
-        }
-    }
-
-    configurations.impl.each { dep ->
-        from(project.zipTree(dep)) {
-            exclude 'META-INF', 'META-INF/**'
-        }
-    }
+task copyDependencies(type: Copy) {
+    from configurations.impl
+    into 'dependencies'
+    from configurations.embed
+    into 'dependencies'
+    from configurations.embed
+    into 'dependencies'
 }
