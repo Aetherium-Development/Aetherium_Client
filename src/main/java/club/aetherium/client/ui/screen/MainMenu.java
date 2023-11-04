@@ -12,7 +12,6 @@ import org.lwjgl.opengl.Display;
 
 import java.awt.*;
 
-
 /**
  * @author refactoring
  * @date 30-10-2023
@@ -22,6 +21,7 @@ public class MainMenu extends UIScreen {
 
     private final BasicButton singleplayer = new BasicButton("Singleplayer");
     private final BasicButton multiplayer = new BasicButton("Multiplayer");
+    private final BasicButton close = new BasicButton("Close Game");
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
@@ -29,6 +29,7 @@ public class MainMenu extends UIScreen {
 
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
+        this.close.renderElement(mouseX, mouseY);
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
     }
@@ -37,14 +38,19 @@ public class MainMenu extends UIScreen {
     public void initGui() {
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
+        this.close.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
     }
 
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {
         if (this.singleplayer.mouseInside(mouseX, mouseY)) { 
             this.mc.displayGuiScreen(new GuiSelectWorld(this.mc.currentScreen));
-        } else if (this.multiplayer.mouseInside(mouseX, mouseY)) {
+        }
+        if (this.multiplayer.mouseInside(mouseX, mouseY)) {
             this.mc.displayGuiScreen(new GuiMultiplayer(this.mc.currentScreen));
+        }
+        if (this.close.mouseInside(mouseX, mouseY)) {
+            this.mc.shutdown();
         }
     }
 
