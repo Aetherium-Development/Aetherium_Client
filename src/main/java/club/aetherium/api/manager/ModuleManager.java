@@ -39,6 +39,7 @@ public class ModuleManager {
         addModule(new NoPumpkinModule());
         addModule(new KeystrokesModule());
         addModule(new AutoGGModule());
+        addModule(new SaturationLevelModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
