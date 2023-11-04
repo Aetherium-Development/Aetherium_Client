@@ -1,5 +1,6 @@
 package club.aetherium.client.mixin.impl;
 
+import club.aetherium.bridge189.Ref;
 import club.aetherium.bridge189.bridge.MinecraftBridge;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
@@ -21,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MinecraftMixin implements MinecraftBridge {
     @Inject(method = "startGame", at = @At("RETURN"))
     public void startGame$HEAD(CallbackInfo ci) {
+        Ref.getInstance().setMinecraft(this);
         new AetheriumClient().start();
     }
 
@@ -30,9 +32,8 @@ public class MinecraftMixin implements MinecraftBridge {
     }
 
     @Override
-    public void setTitle(String title) {
-        Display.setTitle(title);
-    }
+    public void aetherium_Client$setTitle(String title) {
+        Display.setTitle(title); }
 
     @Inject(method = "runTick", at = @At("RETURN"))
     public void runTick$RETURN(CallbackInfo ci) {

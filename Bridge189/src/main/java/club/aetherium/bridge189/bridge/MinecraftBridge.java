@@ -6,5 +6,5 @@ package club.aetherium.bridge189.bridge;
  * @project Aetherium_Client
  */
 public interface MinecraftBridge {
-    void setTitle(String title);
+    void aetherium_Client$setTitle(String title);
 }

@@ -3,7 +3,9 @@ package club.aetherium.api.nanovg;
 import club.aetherium.api.nanovg.asset.NanoVGAssetLoader;
 import club.aetherium.api.nanovg.scissor.Scissor;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.io.IOUtil;
+import club.aetherium.client.AetheriumClient;
 import lombok.Getter;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
@@ -90,6 +92,22 @@ public class NanoVGHelper {
             NanoVG.nvgFillPaint(vg, paint);
             NanoVG.nvgFill(vg);
         }
+    }
+
+    public void drawHSBBox(float x, float y, float w, float h, float r, Color c) {
+        drawRoundedGradient(x, y, w, h, r, Color.WHITE, c);
+        NVGPaint paint = NVGPaint.calloc();
+        NanoVG.nvgLinearGradient(vg, x, y, x, y + h, color(new Color(0, 0, 0, 0)), color(Color.BLACK), paint);
+        NanoVG.nvgFillPaint(vg, paint);
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgFill(vg);
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgStrokeColor(vg, color(
+                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 190)));
+        NanoVG.nvgStrokeWidth(vg, 2.0F);
+        NanoVG.nvgStroke(vg);
     }
 
     public float getStringWidth(ResourceLocation font, float size, String text) {
