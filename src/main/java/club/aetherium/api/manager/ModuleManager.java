@@ -36,6 +36,7 @@ public class ModuleManager {
         addModule(new ToggleSprintModule());
         addModule(new ToggleSneakModule());
         addModule(new NoPumpkinModule());
+        addModule(new KeystrokesModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
