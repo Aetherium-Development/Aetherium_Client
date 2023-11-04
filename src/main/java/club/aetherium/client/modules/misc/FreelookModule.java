@@ -18,8 +18,8 @@ import org.lwjgl.opengl.Display;
  */
 @ModuleMetadata(
         name = "Freelook",
-        description = "Look around yourself without moving your player", category = MetaCategory.MISCELLANEOUS, hud = false)
-public class FreelookMod extends Module {
+        description = "Look around yourself without moving your player", category = MetaCategory.PLAYER, hud = false)
+public class FreelookModule extends Module {
     private boolean active;
     private float cameraYaw;
     private float cameraPitch;

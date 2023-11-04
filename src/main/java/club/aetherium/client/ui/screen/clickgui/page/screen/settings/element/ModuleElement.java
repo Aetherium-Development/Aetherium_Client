@@ -1,4 +1,4 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen.element;
+package club.aetherium.client.ui.screen.clickgui.page.screen.settings.element;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.pos.Bounding;
@@ -11,7 +11,7 @@ import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
-import club.aetherium.client.ui.screen.clickgui.page.screen.SettingsScreen;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.SettingsScreen;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 

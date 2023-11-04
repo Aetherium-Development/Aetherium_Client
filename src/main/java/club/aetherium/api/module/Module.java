@@ -115,6 +115,18 @@ public abstract class Module {
 //        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, getColorSetting("Foreground Color").getValue());
     }
 
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+        if(enabled) {
+            onEnable();
+        } else {
+            onDisable();
+        }
+    }
+
+    public void onEnable() {}
+    public void onDisable() {}
+
     public void addSetting(Setting<?> setting) {
         this.settingsMap.put(setting.getName(), setting);
         this.settings.add(setting);

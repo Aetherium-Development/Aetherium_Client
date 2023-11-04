@@ -1,7 +1,7 @@
 package club.aetherium.client.mixin.impl;
 
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.modules.misc.FreelookMod;
+import club.aetherium.client.modules.misc.FreelookModule;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;
@@ -45,7 +45,7 @@ public abstract class EntityRendererMixin {
     @Overwrite
     private void orientCamera (float partialTicks) {
         Entity entity = mc.getRenderViewEntity();
-        FreelookMod freelookMod = AetheriumClient.getInstance().getModuleManager().getModule(FreelookMod.class);
+        FreelookModule freelookModule = AetheriumClient.getInstance().getModuleManager().getModule(FreelookModule.class);
 
         float f = entity.getEyeHeight();
         double d0 = entity.prevPosX + (entity.posX - entity.prevPosX) * partialTicks;
@@ -74,8 +74,8 @@ public abstract class EntityRendererMixin {
                 GlStateManager.translate(0.0f, 0.0f, (float) (-d4));
             } else {
 
-                float f2 = freelookMod.getCameraYaw();
-                float f3 = freelookMod.getCameraPitch();
+                float f2 = freelookModule.getCameraYaw();
+                float f3 = freelookModule.getCameraPitch();
 
                 if (mc.gameSettings.thirdPersonView == 2) {
                     f3 += 180.0f;
@@ -102,11 +102,11 @@ public abstract class EntityRendererMixin {
                     GlStateManager.rotate(180.0f, 0.0f, 1.0f, 0.0f);
                 }
 
-                GlStateManager.rotate(freelookMod.getCameraPitch() - f3, 1.0f, 0.0f, 0.0f);
-                GlStateManager.rotate(freelookMod.getCameraYaw() - f2, 0.0f, 1.0f, 0.0f);
+                GlStateManager.rotate(freelookModule.getCameraPitch() - f3, 1.0f, 0.0f, 0.0f);
+                GlStateManager.rotate(freelookModule.getCameraYaw() - f2, 0.0f, 1.0f, 0.0f);
                 GlStateManager.translate(0.0f, 0.0f, (float) (-d4));
-                GlStateManager.rotate(f2 - freelookMod.getCameraYaw(), 0.0f, 1.0f, 0.0f);
-                GlStateManager.rotate(f3 - freelookMod.getCameraPitch(), 1.0f, 0.0f, 0.0f);
+                GlStateManager.rotate(f2 - freelookModule.getCameraYaw(), 0.0f, 1.0f, 0.0f);
+                GlStateManager.rotate(f3 - freelookModule.getCameraPitch(), 1.0f, 0.0f, 0.0f);
             }
         } else {
             GlStateManager.translate(0.0f, 0.0f, -0.1f);
@@ -122,8 +122,8 @@ public abstract class EntityRendererMixin {
             }
 
             GlStateManager.rotate(roll, 0.0f, 0.0f, 1.0f);
-            GlStateManager.rotate(freelookMod.getCameraPitch(), 1.0f, 0.0f, 0.0f);
-            GlStateManager.rotate(freelookMod.getCameraYaw() + 180.0f, 0.0f, 1.0f, 0.0f);
+            GlStateManager.rotate(freelookModule.getCameraPitch(), 1.0f, 0.0f, 0.0f);
+            GlStateManager.rotate(freelookModule.getCameraYaw() + 180.0f, 0.0f, 1.0f, 0.0f);
         }
 
         GlStateManager.translate(0.0f, -f, 0.0f);
@@ -136,11 +136,11 @@ public abstract class EntityRendererMixin {
 
     @Inject(method = "updateCameraAndRender", at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/profiler/Profiler;startSection(Ljava/lang/String;)V", args = "ldc=mouse"))
     private void updateCameraAndRender(float partialTicks, long nanoTime, CallbackInfo ci) {
-        AetheriumClient.getInstance().getModuleManager().getModule(FreelookMod.class).overrideMouse();
+        AetheriumClient.getInstance().getModuleManager().getModule(FreelookModule.class).overrideMouse();
     }
 
     @Inject(method = "setupCameraTransform", at = @At("HEAD"), cancellable = true)
     private void setupCameraTransform(CallbackInfo ci) {
-        AetheriumClient.getInstance().getModuleManager().getModule(FreelookMod.class).overrideMouse();
+        AetheriumClient.getInstance().getModuleManager().getModule(FreelookModule.class).overrideMouse();
     }
 }

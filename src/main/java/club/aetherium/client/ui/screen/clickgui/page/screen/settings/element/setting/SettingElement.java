@@ -1,4 +1,4 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen.element.setting;
+package club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting;
 
 import club.aetherium.api.setting.Setting;
 import club.aetherium.client.ui.framework.UIElement;
