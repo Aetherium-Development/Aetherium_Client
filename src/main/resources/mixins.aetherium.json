@@ -3,6 +3,7 @@
   "compatibilityLevel": "JAVA_8",
   "verbose": true,
   "package": "club.aetherium.client.mixin.impl",
+  "refmap": "mixins.aetherium.refmap.json",
   "mixins": [
     "EntityRendererMixin",
     "GuiIngameMixin",

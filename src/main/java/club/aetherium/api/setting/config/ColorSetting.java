@@ -28,6 +28,8 @@ public class ColorSetting extends Setting<Color> {
     private SimpleAnimation openAnim = new SimpleAnimation(0);
     private SimpleAnimation openAnimAlpha = new SimpleAnimation(0);
 
+    private boolean chroma;
+
     public ColorSetting(String name, Color value) {
         super(name, value);
     }

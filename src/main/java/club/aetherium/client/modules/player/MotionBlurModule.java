@@ -20,7 +20,7 @@ public class MotionBlurModule extends Module {
 
     @Override
     public void init() {
-        addSetting(new FloatSetting("Blur Strength", 1F, 1, 1));
+        addSetting(new FloatSetting("Blur Strength", 1F, 1, 10));
     }
 
     public void createAccumulation() {

@@ -1,4 +1,4 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen;
+package club.aetherium.client.ui.screen.clickgui.page.screen.settings;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.pos.Bounding;
@@ -15,11 +15,11 @@ import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
-import club.aetherium.client.ui.screen.clickgui.page.screen.element.ModuleElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.SettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.impl.BooleanSettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.impl.ColorSettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.element.setting.impl.FloatSettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.ModuleElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.SettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.impl.BooleanSettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.impl.ColorSettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.impl.FloatSettingElement;
 import lombok.Setter;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
