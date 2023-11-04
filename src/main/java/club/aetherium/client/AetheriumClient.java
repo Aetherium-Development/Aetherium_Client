@@ -54,8 +54,8 @@ import org.lwjgl.opengl.Display;
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
 
-        this.moduleManager = new ModuleManager();
         this.themeManager = new ThemeManager();
+        this.moduleManager = new ModuleManager();
         this.clickGUI = new ClickGUI();
         this.configManager = new ConfigManager();
 

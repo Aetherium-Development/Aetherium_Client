@@ -2,8 +2,15 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.util.impl.general.ColorUtil;
+import club.aetherium.api.util.impl.render.TextRenderer;
+import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Render2D;
 import com.google.common.eventbus.Subscribe;
+import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -27,24 +34,41 @@ import java.awt.*;
  */
 
 @ModuleMetadata(name = "Keystrokes", description = "Display keystrokes on the screen")
-
 public class KeystrokesModule extends Module {
+    private ColorSetting pressedBg;
+    private ColorSetting idleBg;
+    private ColorSetting pressedText;
+    private ColorSetting idleText;
+
+    @Override
+    public void init() {
+        pressedBg = new ColorSetting("Pressed Background Color", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
+        idleBg = new ColorSetting("Idle Background Color", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        pressedText = new ColorSetting("Pressed Text Color", Color.WHITE);
+        idleText = new ColorSetting("Idle Text Color", Color.BLACK);
+        addSetting(pressedBg);
+        addSetting(idleBg);
+        addSetting(pressedText);
+        addSetting(idleText);
+    }
 
     private static enum KeystrokesMode {
         WASD(
-                new Key("W", Keyboard.KEY_W, 21, 1, 18, 18),
-                new Key("A", Keyboard.KEY_A, 1, 21, 18, 18),
-                new Key("S", Keyboard.KEY_S, 21, 21, 18, 18),
-                new Key("D", Keyboard.KEY_D, 41, 21, 18, 18)
+                new Key("W", Keyboard.KEY_W, 42 * 1.4F, 2 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("A", Keyboard.KEY_A, 2 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("S", Keyboard.KEY_S, 42 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F)
         ),
         WASD_MOUSE(
-                new Key("W", Keyboard.KEY_W, 21, 1, 18, 18),
-                new Key("A", Keyboard.KEY_A, 1, 21, 18, 18),
-                new Key("S", Keyboard.KEY_S, 21, 21, 18, 18),
-                new Key("D", Keyboard.KEY_D, 41, 21, 18, 18),
-                new Key("LMB", -100, 1, 41, 28, 18),
-                new Key("RMB", -101, 31, 41, 28, 18)
+                new Key("W", Keyboard.KEY_W, 42 * 1.4F, 2 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("A", Keyboard.KEY_A, 2 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("S", Keyboard.KEY_S, 42 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("LMB", -100, 2 * 1.4F, 82 * 1.4F, (112 / 2) * 1.4F, 36 * 1.4F),
+                new Key("RMB", -101, 62 * 1.4F, 82 * 1.4F, (112 / 2) * 1.4F, 36 * 1.4F)
         );
+
+
 
         private final Key[] keys;
         private int width = 0;
@@ -52,19 +76,26 @@ public class KeystrokesModule extends Module {
 
         private KeystrokesMode(Key... keysIn) {
             this.keys = keysIn;
+        }
 
+        public float getTotalWidth() {
+            float maxX = 0;
             for (Key key : keys) {
-                this.width = Math.max(this.width, key.getX() + key.getWidth());
-                this.height = Math.max(this.height, key.getY() + key.getHeight());
+                if (key.x + key.width > maxX) {
+                    maxX = key.x + key.width;
+                }
             }
+            return maxX;
         }
 
-        public int getHeight() {
-            return height;
-        }
-
-        public int getWidth() {
-            return width;
+        public float getTotalHeight() {
+            float maxY = 0;
+            for (Key key : keys) {
+                if (key.y + key.height > maxY) {
+                    maxY = key.y + key.height;
+                }
+            }
+            return maxY;
         }
 
         public Key[] getKeys() {
@@ -73,57 +104,45 @@ public class KeystrokesModule extends Module {
     }
 
     private static class Key {
+        @Getter
         private final String name;
+        private final SimpleAnimation animation[] = {
+                new SimpleAnimation(0),
+                new SimpleAnimation(0),
+                new SimpleAnimation(0)};
+        private final SimpleAnimation animations[] = {
+                new SimpleAnimation(0),
+                new SimpleAnimation(0),
+                new SimpleAnimation(0)};
         private final int keyCode;
-        private final int x;
-        private final int y;
-        private final int width;
-        private final int height;
-        private final int textColor;
-        private final int keyColor;
+        @Getter
+        private final float x;
+        @Getter
+        private final float y;
+        @Getter
+        private final float width;
+        @Getter
+        private final float height;
+        @Getter
+        private final Color textColor;
+        @Getter
+        private final Color keyColor;
 
-        public Key(String name, int keyCode, int x, int y, int width, int height) {
+        public Key(String name, int keyCode, float x, float y, float width, float height) {
             this.name = name;
             this.keyCode = keyCode;
             this.x = x;
             this.y = y;
             this.width = width;
             this.height = height;
-            this.textColor = new Color(255, 255, 255, 102).getRGB();
-            this.keyColor = new Color(0, 0, 0, 102).getRGB();
+            this.textColor = new Color(0, 0, 0, 255);
+            this.keyColor = new Color(0, 0, 0, 102);
         }
 
         public boolean isDown() {
             return keyCode >= 0 ? Keyboard.isKeyDown(keyCode) : (keyCode == -100 ? Mouse.isButtonDown(0) : (keyCode == -101 ? Mouse.isButtonDown(1) : false));
         }
 
-        public int getHeight() {
-            return height;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public int getWidth() {
-            return width;
-        }
-
-        public int getX() {
-            return x;
-        }
-
-        public int getY() {
-            return y;
-        }
-
-        public int getTextColor() {
-            return textColor;
-        }
-
-        public int getKeyColor() {
-            return keyColor;
-        }
     }
 
     private KeystrokesMode mode = KeystrokesMode.WASD_MOUSE;
@@ -134,30 +153,47 @@ public class KeystrokesModule extends Module {
 
     @Subscribe
     public void onRender2D(Render2D event) {
-        GL11.glPushMatrix();
-
         Minecraft mc = Minecraft.getMinecraft();
+
+        getBounding().setW(mode.getTotalWidth());
+        getBounding().setH(mode.getTotalHeight());
 
         for (Key key : mode.getKeys()) {
             String keyName = key.getName();
-            int textWidth = mc.fontRendererObj.getStringWidth(keyName);
 
-            mc.ingameGUI.drawRect(
+            NanoVGHelper.getInstance().drawRoundedRect(
                     (int) (getBounding().getX() + key.getX()),
                     (int) (getBounding().getY() + key.getY()),
-                    (int) (getBounding().getX() + key.getX() + key.getWidth()),
-                    (int) (getBounding().getY() + key.getY() + key.getHeight()),
-                    key.isDown() ? new Color(255, 255, 255, 102).getRGB() : new Color(0, 0, 0, 102).getRGB()
+                    (int) (key.getWidth()),
+                    (int) (key.getHeight()),
+                    0,
+                    new Color((int)key.animation[0].getValue(), (int)key.animation[1].getValue(), (int)key.animation[2].getValue(), 120)
             );
 
-            mc.fontRendererObj.drawString(
+            TextRenderer.drawString(
                     keyName,
-                    (int) (getBounding().getX() + key.getX() + key.getWidth() / 2 - textWidth / 2),
-                    (int) (getBounding().getY() + key.getY() + key.getHeight() / 2 - 4),
-                    key.isDown() ? key.getTextColor() : Color.WHITE.getRGB()
+                    (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
+                    (int) (getBounding().getY() + key.getY() + key.getHeight() / 2),
+                    22,
+                    key.isDown() ? Color.BLACK : Color.WHITE
             );
-        }
 
-        GL11.glPopMatrix();
+
+            if(key.isDown()) {
+                key.animation[0].setAnimation(new Color(255, 255, 255).getRed(), 20);
+                key.animation[1].setAnimation(new Color(255, 255, 255).getBlue(), 20);
+                key.animation[2].setAnimation(new Color(255, 255, 255).getGreen(), 20);
+                key.animations[0].setAnimation(0, 20);
+                key.animations[1].setAnimation(0, 20);
+                key.animations[2].setAnimation(0, 20);
+            } else {
+                key.animation[0].setAnimation(0, 20);
+                key.animation[1].setAnimation(0, 20);
+                key.animation[2].setAnimation(0, 20);
+                key.animations[0].setAnimation(new Color(255, 255, 255).getRed(), 20);
+                key.animations[1].setAnimation(new Color(255, 255, 255).getBlue(), 20);
+                key.animations[2].setAnimation(new Color(255, 255, 255).getGreen(), 20);
+            }
+        }
     }
 }

@@ -89,6 +89,8 @@ public class SpotifyDisplayModule extends Module {
         getBounding().setW(350);
         getBounding().setH(100);
 
+        if(!spotify.isConnected()) return;
+
         NanoVGHelper.getInstance().drawRoundedRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
 
         if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
