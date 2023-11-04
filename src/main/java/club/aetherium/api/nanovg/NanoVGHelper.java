@@ -13,6 +13,7 @@ import org.lwjgl.nanovg.NVGPaint;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -122,6 +123,23 @@ public class NanoVGHelper {
             if (NanoVGAssetLoader.loadImageAsset(path) != -1) {
                 NVGPaint imagePaint = NVGPaint.calloc();
                 int image = NanoVGAssetLoader.loadImageAsset(path);
+                NanoVG.nvgBeginPath(vg);
+                NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
+                NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+                NanoVG.nvgFillPaint(vg, imagePaint);
+                NanoVG.nvgFill(vg);
+                imagePaint.free();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void drawImage(BufferedImage path, String id, float x, float y, float w, float h, float r) {
+        try {
+            if (NanoVGAssetLoader.loadBufferedImage(path, id) != -1) {
+                NVGPaint imagePaint = NVGPaint.calloc();
+                int image = NanoVGAssetLoader.loadBufferedImage(path, id);
                 NanoVG.nvgBeginPath(vg);
                 NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
                 NanoVG.nvgRoundedRect(vg, x, y, w, h, r);

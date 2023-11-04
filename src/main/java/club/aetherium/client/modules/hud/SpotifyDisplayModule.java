@@ -1,0 +1,112 @@
+package club.aetherium.client.modules.hud;
+
+import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Render2D;
+import com.google.common.eventbus.Subscribe;
+import de.labystudio.spotifyapi.SpotifyAPI;
+import de.labystudio.spotifyapi.SpotifyAPIFactory;
+import de.labystudio.spotifyapi.SpotifyListener;
+import de.labystudio.spotifyapi.model.Track;
+import de.labystudio.spotifyapi.open.OpenSpotifyAPI;
+import lombok.Setter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureUtil;
+import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.util.ResourceLocation;
+import org.lwjgl.nanovg.NanoVG;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.logging.LogManager;
+
+/**
+ * @author refactoring
+ * @date 04-11-2023
+ * @project Aetherium_Client
+ */
+@Setter
+@ModuleMetadata(name = "Spotify Display", description = "Display what you're playing on Spotify.")
+public class SpotifyDisplayModule extends Module {
+    private ResourceLocation im;
+    private BufferedImage image;
+    private SpotifyAPI spotify = SpotifyAPIFactory.create();
+    private String previous = "";
+    private Track track;
+
+    public SpotifyDisplayModule() {
+        spotify.registerListener(new SpotifyListener() {
+            @Override
+            public void onConnect() {
+
+            }
+
+            @Override
+            public void onTrackChanged(Track track) {
+                setTrack(track);
+                new Thread(() -> {
+                    try {
+                        System.out.println("Downloading " + track.getName());
+                        setImage(spotify.getOpenAPI().requestImage(track));
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }).start();
+            }
+
+            @Override
+            public void onPositionChanged(int position) {
+
+            }
+
+            @Override
+            public void onPlayBackChanged(boolean isPlaying) {
+
+            }
+
+            @Override
+            public void onSync() {
+
+            }
+
+            @Override
+            public void onDisconnect(Exception exception) {
+
+            }
+        });
+        spotify.initialize();
+    }
+
+    @Subscribe
+    public void onRender2D(Render2D event) {
+        getBounding().setW(350);
+        getBounding().setH(100);
+
+        NanoVGHelper.getInstance().drawRoundedRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
+
+        if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
+            previous = spotify.getTrack().getName();
+            try {
+                image = spotify.getOpenAPI().requestImage(spotify.getTrack());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        if(image != null) {
+            NanoVGHelper.getInstance().drawImage(image, track.getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 10);
+        }
+
+        if(spotify.hasTrack()) {
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 12, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 10, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+        }
+    }
+}
