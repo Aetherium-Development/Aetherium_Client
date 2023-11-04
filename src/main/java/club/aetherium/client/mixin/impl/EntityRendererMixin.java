@@ -138,4 +138,9 @@ public abstract class EntityRendererMixin {
     private void updateCameraAndRender(float partialTicks, long nanoTime, CallbackInfo ci) {
         AetheriumClient.getInstance().getModuleManager().getModule(FreelookMod.class).overrideMouse();
     }
+
+    @Inject(method = "setupCameraTransform", at = @At("HEAD"), cancellable = true)
+    private void setupCameraTransform(CallbackInfo ci) {
+        AetheriumClient.getInstance().getModuleManager().getModule(FreelookMod.class).overrideMouse();
+    }
 }
