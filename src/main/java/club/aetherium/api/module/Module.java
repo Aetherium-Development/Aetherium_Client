@@ -9,6 +9,7 @@ import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Render2D;
 import com.google.common.collect.Sets;
 import com.google.common.eventbus.Subscribe;
@@ -101,7 +102,7 @@ public abstract class Module {
 //        if(getBooleanSetting("Background").getValue()) {
             NanoVGHelper.getInstance().render((vg) -> {
                 NanoVGHelper.getInstance().drawRoundedGradient(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10,
-                        ColorUtil.getClientColor(3, 255), ColorUtil.getClientColor(600, 255));
+                        AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
                 NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, new Color(255, 255, 255));
             });
 //        }

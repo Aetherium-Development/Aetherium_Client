@@ -156,7 +156,7 @@ public class KeystrokesModule extends Module {
                     key.getWidth(),
                     key.getHeight(),
                     10,
-                    ColorUtil.getClientColor(3, 255), ColorUtil.getClientColor(600, 255)
+                    AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2()
             );
 
             NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), key.animation[2].getValue());
