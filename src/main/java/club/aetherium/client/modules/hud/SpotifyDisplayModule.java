@@ -85,10 +85,23 @@ public class SpotifyDisplayModule extends Module {
 
     @Subscribe
     public void onRender2D(Render2D event) {
-        getBounding().setW(350);
-        getBounding().setH(100);
-
+        if(!this.isEnabled()) return;
         if(!spotify.isConnected()) return;
+
+
+        if(spotify.hasTrack()) {
+            if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 17, spotify.getTrack().getArtist().toUpperCase()) + 30 > (getBounding().getW() - 110)) {
+                getBounding().setW(110 + NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 17, spotify.getTrack().getArtist().toUpperCase()) + 20);
+            } else {
+                getBounding().setW(350);
+            }
+
+            if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, spotify.getTrack().getName()) > (getBounding().getW() - 110)) {
+                getBounding().setW(110 + NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, spotify.getTrack().getName()) + 20);
+            } else {
+                getBounding().setW(350);
+            }
+        }
 
         NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
 
