@@ -4,11 +4,8 @@ import club.aetherium.api.module.Module;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.misc.FreelookModule;
-import club.aetherium.client.modules.player.MotionBlurModule;
-import club.aetherium.client.modules.player.NoPumpkinModule;
+import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
-import club.aetherium.client.modules.player.TimeChangerModule;
-import club.aetherium.client.modules.player.OldAnimationsModule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,6 +42,7 @@ public class ModuleManager {
         addModule(new SaturationLevelModule());
         addModule(new TimeChangerModule());
         addModule(new OldAnimationsModule());
+        addModule(new HitColorModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
