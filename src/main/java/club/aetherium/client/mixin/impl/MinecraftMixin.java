@@ -3,11 +3,18 @@ package club.aetherium.client.mixin.impl;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.DefaultResourcePack;
+import net.minecraft.util.ResourceLocation;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.io.IOException;
+import java.io.InputStream;
 
 
 /**
@@ -31,5 +38,27 @@ public class MinecraftMixin {
     public void runTick$RETURN(CallbackInfo ci) {
         AetheriumClient.getInstance().getEventManager().post(new Tick());
     }
+
+    @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;
+
+    @ModifyVariable(
+            method = "setWindowIcon()V",
+            at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/client/resources/DefaultResourcePack;getInputStreamAssets(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;"),
+            index = 2
+    )
+    private InputStream inputStream(InputStream inputStream) throws IOException {
+        return mcDefaultResourcePack.getInputStream(new ResourceLocation("aetherium/icons/window/aetherium16.png"));
+    }
+
+    @ModifyVariable(
+            method = "setWindowIcon()V",
+            at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/client/resources/DefaultResourcePack;getInputStreamAssets(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;"),
+            index = 3
+    )
+    private InputStream inputStream1(InputStream inputStream1) throws IOException {
+        return mcDefaultResourcePack.getInputStream(new ResourceLocation("aetherium/icons/window/aetherium32.png"));
+    }
+
+
 }
 

@@ -1,5 +1,5 @@
-/build/
-/run/
-/.gradle/
-/.idea/
-/Bridge189/build/
+/build/*
+/run/*
+/.gradle/*
+/.idea/*
+/Bridge189/build/*
