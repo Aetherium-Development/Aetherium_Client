@@ -41,7 +41,6 @@ public class ModuleManager {
         addModule(new AutoGGModule());
         addModule(new SaturationLevelModule());
         addModule(new TimeChangerModule());
-        addModule(new OldAnimationsModule());
         addModule(new HitColorModule());
 
         moduleClassMap.values().forEach(m -> {

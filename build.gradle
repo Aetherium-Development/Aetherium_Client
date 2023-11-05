@@ -75,7 +75,6 @@ dependencies {
         transitive = false
     }
     impl("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
-    impl 'com.github.zhogoshi:java-animations:4.0'
 
 
     compileOnly 'org.projectlombok:lombok:1.18.20'
@@ -88,6 +87,7 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'
     compile('org.spongepowered:mixin:0.7.11-SNAPSHOT')
     impl fileTree(dir: "libs", include: ['*.jar'])
+    impl 'com.github.CuteNyami:DiscordIPC-Buttons:main'
     impl 'com.github.LabyStudio:java-spotify-api:+:all'
 }
 

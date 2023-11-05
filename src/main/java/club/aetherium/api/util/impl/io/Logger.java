@@ -7,6 +7,6 @@ public class Logger {
      * @param message The object to print
      */
     public static void info(Object message) {
-        System.out.println("[LOG] [Aetherium AetheriumClient] " + message);
+        System.out.println("[LOG] [Aetherium Client] " + message);
     }
 }
