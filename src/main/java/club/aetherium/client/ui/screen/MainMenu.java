@@ -2,6 +2,7 @@ package club.aetherium.client.ui.screen;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import net.minecraft.client.gui.GuiMultiplayer;
@@ -31,7 +32,8 @@ public class MainMenu extends UIScreen {
         this.multiplayer.renderElement(mouseX, mouseY);
         this.close.renderElement(mouseX, mouseY);
 
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client 1.8.9 | v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
     }
 
     @Override

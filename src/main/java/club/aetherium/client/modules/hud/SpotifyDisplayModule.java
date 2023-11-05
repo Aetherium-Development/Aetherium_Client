@@ -107,8 +107,10 @@ public class SpotifyDisplayModule extends Module {
         }
 
         if(spotify.hasTrack()) {
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 12, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
-            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 10, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 8, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 14, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+        } else {
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Nothing Playing", getBounding().getX() + 85, (getBounding().getY() + getBounding().getH() / 2), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
         }
     }
 }

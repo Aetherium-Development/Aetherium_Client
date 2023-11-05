@@ -97,7 +97,7 @@ import org.lwjgl.opengl.Display;
      *
      * @return The version
      */
-    public String getVersion() {
+    public static String getVersion() {
         return "1.0.0";
     }
 }
