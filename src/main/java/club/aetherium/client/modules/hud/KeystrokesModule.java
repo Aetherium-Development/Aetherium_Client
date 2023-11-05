@@ -3,7 +3,9 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
@@ -14,6 +16,7 @@ import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
+import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
@@ -28,21 +31,10 @@ import java.awt.*;
 
 @ModuleMetadata(name = "Keystrokes", description = "Display keystrokes on the screen")
 public class KeystrokesModule extends Module {
-    private ColorSetting pressedBg;
-    private ColorSetting idleBg;
-    private ColorSetting pressedText;
-    private ColorSetting idleText;
 
     @Override
     public void init() {
-        pressedBg = new ColorSetting("Pressed Background Color", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
-        idleBg = new ColorSetting("Idle Background Color", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
-        pressedText = new ColorSetting("Pressed Text Color", Color.WHITE);
-        idleText = new ColorSetting("Idle Text Color", Color.BLACK);
-        addSetting(pressedBg);
-        addSetting(idleBg);
-        addSetting(pressedText);
-        addSetting(idleText);
+        addSetting(new ColorSetting("Pressed Overlay", new Color(255, 255, 255)));
     }
 
     private static enum KeystrokesMode {
@@ -154,38 +146,51 @@ public class KeystrokesModule extends Module {
         for (Key key : mode.getKeys()) {
             String keyName = key.getName();
 
-            NanoVGHelper.getInstance().drawRoundedRect(
-                    (int) (getBounding().getX() + key.getX()),
-                    (int) (getBounding().getY() + key.getY()),
-                    (int) (key.getWidth()),
-                    (int) (key.getHeight()),
-                    0,
-                    new Color((int)key.animation[0].getValue(), (int)key.animation[1].getValue(), (int)key.animation[2].getValue(), 120)
+            float centerX = getBounding().getX() + key.getX() + key.getWidth() / 2;
+            float centerY = getBounding().getY() + key.getY() + key.getHeight() / 2;
+
+
+            NanoVGHelper.getInstance().drawRoundedGradient(
+                    getBounding().getX() + key.getX() - 0.5F,
+                    getBounding().getY() + key.getY() - 0.5F,
+                    key.getWidth(),
+                    key.getHeight(),
+                    10,
+                    ColorUtil.getClientColor(3, 255), ColorUtil.getClientColor(600, 255)
             );
 
-            TextRenderer.drawString(
+            NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), key.animation[2].getValue());
+
+            NanoVGHelper.getInstance().drawRoundedRect(
+                    (int) (centerX - key.animation[0].getValue() / 2),
+                    (int) (centerY - key.animation[1].getValue() / 2),
+                    (int) (key.animation[0].getValue()),
+                    (int) (key.animation[1].getValue()),
+                    10,
+                    ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
+            );
+
+            NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), 1);
+
+            NanoVGHelper.getInstance().drawString(
+                    FontStorage.REGULAR,
                     keyName,
                     (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
-                    (int) (getBounding().getY() + key.getY() + key.getHeight() / 2),
-                    22,
-                    key.isDown() ? Color.BLACK : Color.WHITE
+                    (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
+                    25,
+                    NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
+                    Color.WHITE
             );
 
 
             if(key.isDown()) {
-                key.animation[0].setAnimation(new Color(255, 255, 255).getRed(), 20);
-                key.animation[1].setAnimation(new Color(255, 255, 255).getBlue(), 20);
-                key.animation[2].setAnimation(new Color(255, 255, 255).getGreen(), 20);
-                key.animations[0].setAnimation(0, 20);
-                key.animations[1].setAnimation(0, 20);
-                key.animations[2].setAnimation(0, 20);
+                key.animation[0].setAnimation(key.getWidth(), 28);
+                key.animation[1].setAnimation(key.getHeight(), 28);
+                key.animation[2].setAnimation(1, 28);
             } else {
-                key.animation[0].setAnimation(0, 20);
-                key.animation[1].setAnimation(0, 20);
-                key.animation[2].setAnimation(0, 20);
-                key.animations[0].setAnimation(new Color(255, 255, 255).getRed(), 20);
-                key.animations[1].setAnimation(new Color(255, 255, 255).getBlue(), 20);
-                key.animations[2].setAnimation(new Color(255, 255, 255).getGreen(), 20);
+                key.animation[0].setAnimation(0, 28);
+                key.animation[1].setAnimation(0, 28);
+                key.animation[2].setAnimation(0, 28);
             }
         }
     }

@@ -101,7 +101,7 @@ public abstract class Module {
 //        if(getBooleanSetting("Background").getValue()) {
             NanoVGHelper.getInstance().render((vg) -> {
                 NanoVGHelper.getInstance().drawRoundedGradient(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10,
-                        ColorUtil.getClientColor(3, 200), ColorUtil.getClientColor(600, 200));
+                        ColorUtil.getClientColor(3, 255), ColorUtil.getClientColor(600, 255));
                 NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, new Color(255, 255, 255));
             });
 //        }
