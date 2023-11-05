@@ -98,6 +98,6 @@ import org.lwjgl.opengl.Display;
      * @return The version
      */
     public static String getVersion() {
-        return "1.0.0";
+        return "2023.3.a";
     }
 }
