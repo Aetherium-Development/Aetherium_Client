@@ -7,6 +7,7 @@ import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import club.aetherium.client.modules.player.NoPumpkinModule;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
+import club.aetherium.client.modules.player.TimeChangerModule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,6 +42,7 @@ public class ModuleManager {
         addModule(new KeystrokesModule());
         addModule(new AutoGGModule());
         addModule(new SaturationLevelModule());
+        addModule(new TimeChangerModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);

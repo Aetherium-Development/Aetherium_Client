@@ -9,6 +9,7 @@
     "GuiIngameMixin",
     "GuiMainMenuMixin",
     "IEntityRendererMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "WorldInfoMixin"
   ]
 }
