@@ -4,6 +4,7 @@ import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.config.ConfigManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.theme.ThemeManager;
+import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
@@ -27,6 +28,7 @@ import org.lwjgl.opengl.Display;
     private ThemeManager themeManager;
     private EventBus eventManager;
     private ConfigManager configManager;
+    private DiscordIPC discordIPC;
 
     // Keybindings
     private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
@@ -58,8 +60,11 @@ import org.lwjgl.opengl.Display;
         this.moduleManager = new ModuleManager();
         this.clickGUI = new ClickGUI();
         this.configManager = new ConfigManager();
+        this.discordIPC = new DiscordIPC();
+
 
         configManager.load();
+        discordIPC.connect();
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);

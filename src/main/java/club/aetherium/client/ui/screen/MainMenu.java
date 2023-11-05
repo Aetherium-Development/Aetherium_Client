@@ -22,7 +22,7 @@ public class MainMenu extends UIScreen {
 
     private final BasicButton singleplayer = new BasicButton("Singleplayer");
     private final BasicButton multiplayer = new BasicButton("Multiplayer");
-    private final BasicButton close = new BasicButton("Close Game");
+    private final BasicButton close = new BasicButton("Close");
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {

@@ -26,13 +26,6 @@ import java.awt.*;
  * @project Aetherium_Client
  */
 
-/**
- * good luck translating this shit, its basically just me doing no work and ur doing most of the work
- *
- *
- * im still getting credits, right?
- */
-
 @ModuleMetadata(name = "Keystrokes", description = "Display keystrokes on the screen")
 public class KeystrokesModule extends Module {
     private ColorSetting pressedBg;
