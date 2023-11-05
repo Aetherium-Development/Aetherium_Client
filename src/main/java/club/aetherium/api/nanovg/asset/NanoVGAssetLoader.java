@@ -49,7 +49,6 @@ public class NanoVGAssetLoader {
 
     public static int loadBufferedImage(BufferedImage im, String id) throws IOException {
         if(!bufferedResources.containsKey(id)) {
-            Logger.info("Loading image: " + id);
 
             int[] width = {0};
             int[] height = {0};
@@ -68,7 +67,6 @@ public class NanoVGAssetLoader {
             return asset;
         }
 
-        System.out.println("loading " + id + " from " + bufferedResources.get(id));
 
         return bufferedResources.get(id);
     }
