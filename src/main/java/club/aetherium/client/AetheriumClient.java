@@ -21,6 +21,10 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
+/**
+ * @author refactoring
+ * @date 01/11/2023
+ */
 @Getter public final class AetheriumClient {
     @Getter private static AetheriumClient instance;
 

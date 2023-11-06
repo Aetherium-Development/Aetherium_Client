@@ -6,8 +6,13 @@ import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.screen.clickgui.ClickGUI;
+import club.aetherium.client.ui.screen.hudeditor.util.SnapUtil;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.input.Keyboard;
 
 import java.awt.*;
+import java.io.IOException;
 
 /**
  * @author refactoring
@@ -30,6 +35,15 @@ public class HudEditor extends UIScreen {
             dragging.getBounding().setX(mouseX - dragging.getOffsetX());
             dragging.getBounding().setY(mouseY - dragging.getOffsetY());
         }
+
+        for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
+            if(dragging != null && dragging != module) {
+                snap(module);
+            }
+        }
+    }
+
+    public void snap(Module m) {
     }
 
     /**
@@ -49,6 +63,13 @@ public class HudEditor extends UIScreen {
                     dragging.setOffsetY(mouseY - dragging.getBounding().getY());
                 }
             }
+        }
+    }
+
+    @Override
+    protected void keyTyped(char typedChar, int keyCode) throws IOException {
+        if(keyCode == Keyboard.KEY_ESCAPE) {
+            Minecraft.getMinecraft().displayGuiScreen(AetheriumClient.getInstance().getClickGUI());
         }
     }
 
