@@ -42,6 +42,7 @@ public class ModuleManager {
         addModule(new SaturationLevelModule());
         addModule(new TimeChangerModule());
         addModule(new HitColorModule());
+        addModule(new FullbrightModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);

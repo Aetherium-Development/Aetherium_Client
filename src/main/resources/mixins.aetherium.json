@@ -8,10 +8,11 @@
     "EntityRendererMixin",
     "GuiIngameMixin",
     "GuiMainMenuMixin",
+    "GuiNewChatMixin",
     "IEntityRendererMixin",
-    "MinecraftMixin",
-    "WorldInfoMixin",
     "ItemRendererMixin",
-    "RendererLivingEntityMixin"
+    "MinecraftMixin",
+    "RendererLivingEntityMixin",
+    "WorldInfoMixin"
   ]
 }

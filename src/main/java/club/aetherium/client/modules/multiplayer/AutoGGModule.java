@@ -7,6 +7,8 @@ import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * AutoGG Module
@@ -24,35 +26,15 @@ public class AutoGGModule extends Module {
 
     @Subscribe
     public void onChat(PlayerEvent.Chat ev) {
+        Pattern pattern = Pattern.compile("((((1st(( killer)|( place))?)|((the )?winn((ers?)|(ing team)))|((the )?last ((person)|(team)) standing))( #1)?(( is)|( are)|(:)|( -)) .+)|(.+ ((((is)|(are)) (((the)? winners?)))|(((have )|(has ))?won( the ((game)|(duel)))?))))\\.?!?", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(ev.getMessage().getUnformattedText());
+
         if (this.isEnabled()) {
-            if (System.currentTimeMillis() > lastTrigger + 1000L && Arrays.asList(getHypixelTrigger().split("\n")).stream().anyMatch(trigger -> ev.getMessage().getUnformattedText().contains(trigger))) {
+            if (System.currentTimeMillis() > lastTrigger + 1000L && matcher.find()) {
                 Minecraft.getMinecraft().thePlayer.sendChatMessage("gg");
                 Minecraft.getMinecraft().ingameGUI.getChatGUI().addToSentMessages("gg");
                 lastTrigger = System.currentTimeMillis();
             }
         }
     }
-
-    public static String getHypixelTrigger()
-    {
-        return "1st Killer - \n" +
-                "1st Place - \n" +
-                "Winner: \n" +
-                "WINNER!\n" +
-                " - Damage Dealt - \n" +
-                "Winning Team -\n" +
-                "1st - \n" +
-                "Winners: \n" +
-                "Winner: \n" +
-                "Winning Team: \n" +
-                " won the game!\n" +
-                "Top Seeker: \n" +
-                "1st Place: \n" +
-                "Last team standing!\n" +
-                "Winner #1 (\n" +
-                "Top Survivors\n" +
-                "Winners - \n" +
-                "Sumo Duel - \n";
-    }
-
 }
