@@ -27,22 +27,22 @@ public class FloatSettingElement extends SettingElement<FloatSetting> {
         if(getParent().isDragging()) {
             getParent().setValue(ColorSettingElement.mapValueToRange((mouseX - (getX() +
                     NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) +
-                    47)), 0, getWidth() -
-                    NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 47, getParent().getMin(), getParent().getMax()));
+                    100)), 0, getWidth() -
+                    NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 100, getParent().getMin(), getParent().getMax()));
         }
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getParent().getName() + (String.format(" %.1f", getParent().getValue())), getX(), getY() + 35 / 2, 22, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         getParent().getAnimation1().setAnimation(ColorSettingElement.mapValueToRange(getParent().getValue(), getParent().getMin(), getParent().getMax(), 0, getWidth() -
-                NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 47), 20);
+                NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 100), 20);
 
         NanoVGHelper.getInstance().drawRoundedRect(getX() +
                 NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) +
-                47, getY() + 10, getWidth() -
-                NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 47, getHeight(), 5, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+                100, getY() + 10, getWidth() -
+                NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) - 100, getHeight(), 5, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
         NanoVGHelper.getInstance().drawRoundedRect(getX() +
                 NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 22, getParent().getName()) +
-                47, getY() + 10, getParent().getAnimation1().getValue(), getHeight(), 5, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
+                100, getY() + 10, getParent().getAnimation1().getValue(), getHeight(), 5, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
     }
 
     @Override

@@ -111,11 +111,12 @@ public class ClickGUI extends UIScreen {
             WindowUtil.setX(mouseX - WindowUtil.getOX());
             WindowUtil.setY(mouseY - WindowUtil.getOY());
         }
-
+        // +-
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.renderElement(mouseX, mouseY));
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "A", window.getX() + 60 / 2, window.getY() + 60 / 2, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, currentPage.name(), window.getX() + 75, window.getY() + 55 / 2 + 3.5F, 23, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-        NanoVGHelper.getInstance().drawRect(window.getX() + 60, window.getY() + 55, window.getWidth() - 60, 2, Color.DARK_GRAY);
+        NanoVGHelper.getInstance().drawRect(window.getX(), window.getY() + 55, window.getWidth(), 2, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 180));
+        NanoVGHelper.getInstance().drawRect(window.getX() + 60, window.getY() + 58, 2, window.getHeight() - 60, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 180));
         NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
 
         currentPage.getScreen().renderUI(vg, mouseX, mouseY);
