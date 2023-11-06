@@ -45,7 +45,7 @@ public class MainMenu extends UIScreen {
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
-        this.close.setX(5).setY(5).setWidth(50).setHeight(50);
+        this.close.setX(Display.getWidth() - 55).setY(5).setWidth(50).setHeight(50);
     }
 
     @Override
