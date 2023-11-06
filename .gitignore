@@ -3,3 +3,5 @@
 /.gradle/*
 /.idea/*
 /Bridge189/build/*
+/.idea/
+/.gradle/
