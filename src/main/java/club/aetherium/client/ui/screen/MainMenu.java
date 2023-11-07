@@ -15,7 +15,7 @@ import org.lwjgl.opengl.Display;
 import java.awt.*;
 
 /**
- * @author refactoring
+ * @author zsld & refactoring (tee hee hee)
  * @date 30-10-2023
  * @project Aetherium_Client
  */
