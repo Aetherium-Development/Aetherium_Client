@@ -22,8 +22,8 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
     public ColorSettingElement(ColorSetting parent, float x, float y, float w) {
         super(parent);
         // animations
-        getParent().getHueY().setAnimation(getParent().getHuey(), 20);
-        getParent().getSaturationY().setAnimation(getParent().getAlphay(), 20);
+        getParent().getHueY().setAnimation(getParent().getHueyf(), 20);
+        getParent().getSaturationY().setAnimation(getParent().getAlphayf(), 20);
 
         if(getParent().isOpen()) {
             getParent().getOpenAnim().setAnimation(210, 20);
@@ -82,7 +82,7 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
 
         if(getParent().isDraggingHue() && getParent().isOpen()) {
             float diffHY = Platform.getMouse().getY() - (getY() + 40);
-            getParent().setHuey(Math.min(170, Math.max(0, diffHY)));
+            getParent().setHueyf(Math.min(170, Math.max(0, diffHY)));
             float hue = mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
             getParent().setHue(hue / 256.0f);
             getParent().setValue(Color.getHSBColor(hue / 256.0f, getParent().getSaturationAnim().getValue(), getParent().getBrightnessAnim().getValue()));
@@ -121,7 +121,7 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
 
         if(getParent().isDraggingAlpha() && getParent().isOpen()) {
             float diffHY = Platform.getMouse().getY() - (getY() + 40);
-            getParent().setAlphay(Math.min(170, Math.max(0, diffHY)));
+            getParent().setAlphayf(Math.min(170, Math.max(0, diffHY)));
             float hue = mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
             getParent().setAlpha(hue);
         }

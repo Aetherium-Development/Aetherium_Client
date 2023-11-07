@@ -24,7 +24,7 @@ public class ColorSetting extends Setting<Color> {
 
     private SimpleAnimation hueAnim = new SimpleAnimation(0), saturationAnim = new SimpleAnimation(0), brightnessAnim = new SimpleAnimation(0);
     private SimpleAnimation hueY = new SimpleAnimation(0), saturationY = new SimpleAnimation(0), brightnessY = new SimpleAnimation(0);
-    private float huey, alphay;
+    private float hueyf, alphayf;
 
     private SimpleAnimation hsbX = new SimpleAnimation(0), hsbY = new SimpleAnimation(0);
 
