@@ -14,6 +14,7 @@ import de.labystudio.spotifyapi.SpotifyListener;
 import de.labystudio.spotifyapi.model.Track;
 import de.labystudio.spotifyapi.open.OpenSpotifyAPI;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.texture.TextureUtil;
@@ -85,9 +86,9 @@ public class SpotifyDisplayModule extends Module {
 
     @Subscribe
     public void onRender2D(Render2D event) {
+        getBounding().setH(100);
         if(!this.isEnabled()) return;
         if(!spotify.isConnected()) return;
-
 
         if(spotify.hasTrack()) {
             if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 17, spotify.getTrack().getArtist().toUpperCase()) + 30 > (getBounding().getW() - 110)) {
@@ -103,7 +104,8 @@ public class SpotifyDisplayModule extends Module {
             }
         }
 
-        NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+
+        NanoVGHelper.getInstance().drawRoundedRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
 
         if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
             previous = spotify.getTrack().getName();
