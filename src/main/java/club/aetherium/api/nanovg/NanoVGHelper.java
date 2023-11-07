@@ -83,6 +83,16 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void upToDownGradient(float x, float y, float w, float h, float r, Color lC, Color rC) {
+        NanoVG.nvgBeginPath(vg);
+        NVGPaint paint = NVGPaint.calloc();
+        NanoVG.nvgLinearGradient(vg, x, y, x, y + h, color(lC), color(rC), paint);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgFillPaint(vg, paint);
+        NanoVG.nvgFill(vg);
+    }
+
+
     public void drawDropShadow(float x, float y, float width, float height, float radius, float blur, float spread, int alpha) {
         try (NVGPaint paint = NVGPaint.calloc()) {
             NanoVG.nvgBoxGradient(vg, x - spread, y - spread, width + spread * 2, height + spread * 2, radius, blur, color(new Color(0, 0, 0, alpha)), color(new Color(0x00000000, true)), paint);
@@ -107,6 +117,14 @@ public class NanoVGHelper {
         NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
         NanoVG.nvgStrokeColor(vg, color(
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 190)));
+        NanoVG.nvgStrokeWidth(vg, 2.0F);
+        NanoVG.nvgStroke(vg);
+    }
+
+    public void drawStrokedRound(float x, float y, float w, float h, float r, Color c) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgStrokeColor(vg, color(c));
         NanoVG.nvgStrokeWidth(vg, 2.0F);
         NanoVG.nvgStroke(vg);
     }

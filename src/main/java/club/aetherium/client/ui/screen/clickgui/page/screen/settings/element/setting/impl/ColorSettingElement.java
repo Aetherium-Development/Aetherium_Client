@@ -21,6 +21,9 @@ import java.awt.*;
 public class ColorSettingElement extends SettingElement<ColorSetting> {
     public ColorSettingElement(ColorSetting parent, float x, float y, float w) {
         super(parent);
+        // animations
+        getParent().getHueY().setAnimation(getParent().getHuey(), 20);
+        getParent().getSaturationY().setAnimation(getParent().getAlphay(), 20);
 
         if(getParent().isOpen()) {
             getParent().getOpenAnim().setAnimation(210, 20);
@@ -46,6 +49,7 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
         NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), getParent().getOpenAnimAlpha().getValue());
         renderHSBPane();
         renderHuePane();
+        renderAlphaPane();
         NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), 1);
     }
 
@@ -62,18 +66,23 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
         if(PositionUtil.isRectHovered(getX() + 300, getY() + 40, 40, 170, mouseX, mouseY)) {
             getParent().setDraggingHue(true);
         }
+
+        if(PositionUtil.isRectHovered(getX() + 300 + 60, getY() + 40, 40, 170, mouseX, mouseY)) {
+            getParent().setDraggingAlpha(true);
+        }
     }
 
     public void renderHuePane() {
         getParent().getHueAnim().setAnimation(getParent().getHue(), 10);
 
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/hueSlider.png"), getX() + 300, getY() + 40, 40, 170, 10);
-        NanoVGHelper.getInstance().drawRoundedRect(getX() + 311, getY() + 32 + getParent().getHueY().getValue(), 15, 15, 10, Color.WHITE);
-        NanoVGHelper.getInstance().drawRoundedRect(getX() + 313.5F, getY() + 34.5F + getParent().getHueY().getValue(), 10, 10, 10, Color.getHSBColor(getParent().getHueAnim().getValue(), 1, 1));
+        NanoVGHelper.getInstance().drawRoundedRect(getX() + 311.5F, getY() + 32 + getParent().getHueY().getValue(), 15, 15, 10, Color.WHITE);
+        NanoVGHelper.getInstance().drawRoundedRect(getX() + 314F, getY() + 34.5F + getParent().getHueY().getValue(), 10, 10, 10, Color.getHSBColor(getParent().getHueAnim().getValue(), 1, 1));
+        NanoVGHelper.getInstance().drawStrokedRound(getX() + 300, getY() + 40, 40, 170, 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
 
         if(getParent().isDraggingHue() && getParent().isOpen()) {
             float diffHY = Platform.getMouse().getY() - (getY() + 40);
-            getParent().getHueY().setAnimation(Math.min(170, Math.max(0, diffHY)), 440);
+            getParent().setHuey(Math.min(170, Math.max(0, diffHY)));
             float hue = mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
             getParent().setHue(hue / 256.0f);
             getParent().setValue(Color.getHSBColor(hue / 256.0f, getParent().getSaturationAnim().getValue(), getParent().getBrightnessAnim().getValue()));
@@ -98,6 +107,23 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
             getParent().setValue(Color.getHSBColor(getParent().getHueAnim().getValue(), scaledSaturation / 256.0f, scaledValue / 256.0f));
             getParent().setHsbX1(Math.min(280 - 7.5F, Math.max(-7.5F, diffX)));
             getParent().setHsbY1(Math.min(170 - 7.5F, Math.max(-7.5F, diffY)));
+        }
+    }
+
+    public void renderAlphaPane() {
+        getParent().getHueAnim().setAnimation(getParent().getHue(), 10);
+
+        NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/alpha.png"), getX() + 300+ 60, getY() + 40, 40, 170, 10);
+        NanoVGHelper.getInstance().upToDownGradient(getX() + 311.5F + 60, getY() + 32 + getParent().getSaturationY().getValue(), 15, 15, 10, new Color(0, 0, 0, 0), getParent().getValue());
+        NanoVGHelper.getInstance().drawRoundedRect(getX() + 311.5F + 60, getY() + 32 + getParent().getSaturationY().getValue(), 15, 15, 10, Color.WHITE);
+        NanoVGHelper.getInstance().drawStrokedRound(getX() + 300 + 60, getY() + 40, 40, 170, 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
+//        NanoVGHelper.getInstance().drawRoundedRect(getX() + 314F + 60, getY() + 34.5F + getParent().getSaturationY().getValue(), 10, 10, 10, Color.getHSBColor(getParent().getHueAnim().getValue(), 1, 1));
+
+        if(getParent().isDraggingAlpha() && getParent().isOpen()) {
+            float diffHY = Platform.getMouse().getY() - (getY() + 40);
+            getParent().setAlphay(Math.min(170, Math.max(0, diffHY)));
+            float hue = mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
+            getParent().setAlpha(hue);
         }
     }
 
