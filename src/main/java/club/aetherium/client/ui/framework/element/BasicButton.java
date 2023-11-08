@@ -6,6 +6,7 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import lombok.AllArgsConstructor;
+import lombok.Setter;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
@@ -16,10 +17,9 @@ import java.awt.*;
  * @date 30-10-2023
  * @project Aetherium_Client
  */
-@AllArgsConstructor
+@AllArgsConstructor @Setter
 public class BasicButton extends UIElement {
-
-    private final String text;
+    private String text;
 
     @Override
     public void renderElement(float mouseX, float mouseY) {

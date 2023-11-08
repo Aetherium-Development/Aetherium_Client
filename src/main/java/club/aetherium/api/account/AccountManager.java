@@ -1,6 +1,7 @@
 package club.aetherium.api.account;
 
 import club.aetherium.api.util.impl.general.AccountUtil;
+import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.io.Logger;
 import com.google.gson.*;
 import lombok.Getter;
@@ -39,6 +40,7 @@ public class AccountManager {
      * @param account The account to add.
      */
     public void createAccount(Account account) {
+        setPrevious(account);
         this.getAccounts().add(account);
     }
 
@@ -74,9 +76,18 @@ public class AccountManager {
             return;
         }
 
+
         try {
             JsonObject json = new JsonParser().parse(new FileReader(this.accountsFile)).getAsJsonObject();
             this.fromJson(json);
+
+            if(previous != null) {
+                if (previous.getRefreshToken().equals("CRACKED")) {
+                    SessionChanger.getInstance().setUserOffline(previous.getUsername());
+                } else {
+                    SessionChanger.getInstance().setUserMicrosoft(previous.getRefreshToken(), previous.getUsername());
+                }
+            }
         }
         catch (IOException ex) {
             ex.printStackTrace();

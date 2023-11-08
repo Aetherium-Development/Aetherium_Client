@@ -1,4 +1,4 @@
-package club.aetherium.client.mixin.impl;
+package club.aetherium.client.mixin;
 
 import net.minecraft.client.renderer.EntityRenderer;
 import org.spongepowered.asm.mixin.Mixin;

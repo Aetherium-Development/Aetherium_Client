@@ -3,6 +3,7 @@ package club.aetherium.client.ui.screen.account.element;
 import club.aetherium.api.account.Account;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.HeadRenderUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
@@ -34,7 +35,16 @@ public class AccountEntryElement extends UIElement {
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
-
+        if(mouseInside(mouseX, mouseY)) {
+            if (parent.getRefreshToken().equals("CRACKED")) {
+                SessionChanger.getInstance().setUserOffline(parent.getUsername());
+                AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
+            } else {
+                String newRefreshToken = SessionChanger.getInstance().setUserMicrosoft(parent.getRefreshToken(), parent.getUsername());
+                parent.setRefreshToken(newRefreshToken);
+                AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
+            }
+        }
     }
 
     @Override

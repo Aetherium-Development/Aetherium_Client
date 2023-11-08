@@ -31,7 +31,7 @@ compileJava.options.encoding = 'UTF-8'
 
 minecraft {
     version = "1.8.9"
-    tweakClass = "club.aetherium.client.mixin.AetheriumTweaker"
+    tweakClass = "club.aetherium.client.launch.AetheriumTweaker"
     runDir = "run"
     mappings = "stable_20"
     makeObfSourceJar = false
@@ -71,6 +71,7 @@ dependencies {
     }
     embed 'org.jetbrains.kotlin:kotlin-stdlib:1.5.10'
     impl 'com.github.zhogoshi:java-animations:4.0'
+    impl 'com.github.Litarvan:OpenAuth:v1.1.6'
     impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false
     }
@@ -110,7 +111,7 @@ jar {
 jar {
     manifest.attributes(
             "MixinConfigs": 'mixins.aetherium.json',
-            "TweakClass": "club.aetherium.client.mixin.AetheriumTweaker",
+            "TweakClass": "club.aetherium.client.launch.AetheriumTweaker",
             "TweakOrder": 0,
             "Manifest-Version": 1.0
     )

@@ -1,4 +1,4 @@
-package club.aetherium.client.mixin.impl;
+package club.aetherium.client.mixin;
 
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.client.AetheriumClient;

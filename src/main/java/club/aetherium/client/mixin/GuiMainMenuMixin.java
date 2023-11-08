@@ -1,4 +1,4 @@
-package club.aetherium.client.mixin.impl;
+package club.aetherium.client.mixin;
 
 import club.aetherium.client.ui.screen.MainMenu;
 import net.minecraft.client.Minecraft;

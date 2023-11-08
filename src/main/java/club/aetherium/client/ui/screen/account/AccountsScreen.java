@@ -2,13 +2,19 @@ package club.aetherium.client.ui.screen.account;
 
 import club.aetherium.api.account.Account;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.element.AccountEntryElement;
+import club.aetherium.client.ui.screen.account.element.IconButtonElement;
+import fr.litarvan.openauth.microsoft.MicrosoftAuthResult;
+import fr.litarvan.openauth.microsoft.MicrosoftAuthenticationException;
+import fr.litarvan.openauth.microsoft.MicrosoftAuthenticator;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Session;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
@@ -21,43 +27,69 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class AccountsScreen extends UIScreen {
     private final ArrayList<UIElement> accountElements = new ArrayList<UIElement>();
-    private BasicButton button = new BasicButton("Test");
+    private BasicButton button = new BasicButton("+");
+    private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
     private CustomWindow customWindow;
+    private AccountScreenType type = AccountScreenType.SELECT;
+
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
         accountElements.clear();
         customWindow = new CustomWindow(700, 450);
-        button.setX((int)customWindow.getX() + 20);
-        button.setY((int)customWindow.getY() + 20);
-        button.setWidth(220);
+        button.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 60);
+        button.setY((int)customWindow.getY() + 30);
+        button.setWidth(40);
         button.setHeight(40);
+        iconButtonElement.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 120);
+        iconButtonElement.setY((int)customWindow.getY() + 30);
+        iconButtonElement.setWidth(40);
+        iconButtonElement.setHeight(40);
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
 
-        AtomicInteger multiplier = new AtomicInteger();
+        switch (type) {
+            case SELECT:
+                AtomicInteger multiplier = new AtomicInteger();
 
-        AetheriumClient.getInstance().getAccountManager().getAccounts().forEach(account -> {
-            accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
-            multiplier.getAndIncrement();
-        });
+                AetheriumClient.getInstance().getAccountManager().getAccounts().forEach(account -> {
+                    accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
+                    multiplier.getAndIncrement();
+                });
 
 
-        accountElements.forEach(account -> {
-            account.renderElement(mouseX, mouseY);
-        });
-
-        button.renderElement(mouseX, mouseY);
+                accountElements.forEach(account -> {
+                    account.renderElement(mouseX, mouseY);
+                });
+                button.setText("+");
+                button.renderElement(mouseX, mouseY);
+                iconButtonElement.renderElement(mouseX, mouseY);
+        }
     }
 
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {
-        accountElements.forEach(account -> {
-            account.mouseClicked(mouseX, mouseY, button);
-        });
+        switch (type) {
+            case SELECT:
+                accountElements.forEach(account -> {
+                    account.mouseClicked(mouseX, mouseY, button);
+                });
 
-        if(this.button.mouseInside(mouseX, mouseY)) {
-            AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
+                if(this.button.mouseInside(mouseX, mouseY)) {
+                    AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
+                }
+                if(iconButtonElement.mouseInside(mouseX, mouseY)) {
+                    MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
+                    try {
+                        MicrosoftAuthResult result = authenticator.loginWithWebview();
+                        Session session = new Session(result.getProfile().getName(), result.getProfile().getId(), result.getAccessToken(), "legacy");
+                        Account account = new Account(result.getProfile().getName(), result.getRefreshToken());
+                        AetheriumClient.getInstance().getAccountManager().createAccount(account);
+                        SessionChanger.getInstance().setSession(session);
+                    } catch (MicrosoftAuthenticationException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
         }
     }
 

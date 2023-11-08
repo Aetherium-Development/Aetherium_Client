@@ -9,7 +9,7 @@ import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
-import club.aetherium.client.mixin.impl.MinecraftMixin;
+import club.aetherium.client.mixin.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;

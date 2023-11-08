@@ -1,4 +1,4 @@
-package club.aetherium.client.mixin;
+package club.aetherium.client.launch;
 
 
 import club.aetherium.api.util.impl.io.Logger;

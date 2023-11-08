@@ -2,7 +2,7 @@
   "required": true,
   "compatibilityLevel": "JAVA_8",
   "verbose": true,
-  "package": "club.aetherium.client.mixin.impl",
+  "package": "club.aetherium.client.mixin",
   "refmap": "mixins.aetherium.refmap.json",
   "mixins": [
     "EntityRendererMixin",
@@ -10,6 +10,7 @@
     "GuiMainMenuMixin",
     "GuiNewChatMixin",
     "IEntityRendererMixin",
+    "IMinecraftMixin",
     "ItemRendererMixin",
     "MinecraftMixin",
     "RendererLivingEntityMixin",
