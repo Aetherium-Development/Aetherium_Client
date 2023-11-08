@@ -1,7 +1,9 @@
 package club.aetherium.socket;
 
+import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
+import club.aetherium.socket.packet.impl.clientbound.LoginPacket;
 import club.aetherium.socket.packet.impl.serverbound.LoginResultPacket;
 import club.aetherium.socket.packet.impl.serverbound.PublicKeyPacket;
 
@@ -26,6 +28,8 @@ public class SocketClient {
 
     public void connect() throws Exception {
         socket = new Socket("127.0.0.1", 2382);
+        inputStream = new ObjectInputStream(socket.getInputStream());
+        outputStream = new ObjectOutputStream(socket.getOutputStream());
         listen();
         exchange();
     }
@@ -45,6 +49,7 @@ public class SocketClient {
                         if(((LoginResultPacket) packet).isSuccess()) {
                             this.loggedIn = true;
                         }
+                        System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
                     }
 
                 }
@@ -79,4 +84,9 @@ public class SocketClient {
     public boolean isLoggedIn() {
         return loggedIn;
     }
+
+    public PublicKey getOutPublicKey() {
+        return outPublicKey;
+    }
+
 }

@@ -1,6 +1,8 @@
 package club.aetherium.socket.packet;
 
-public class AetheriumPacket {
+import java.io.Serializable;
+
+public class AetheriumPacket implements Serializable {
     private PacketDirection direction;
 
     public AetheriumPacket(PacketDirection direction){
