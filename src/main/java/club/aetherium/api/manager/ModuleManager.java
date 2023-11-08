@@ -44,6 +44,8 @@ public class ModuleManager {
         addModule(new HitColorModule());
         addModule(new FullbrightModule());
         addModule(new BlockOutlineModule());
+        addModule(new PotionCounterModule());
+        addModule(new SpeedometerModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);
