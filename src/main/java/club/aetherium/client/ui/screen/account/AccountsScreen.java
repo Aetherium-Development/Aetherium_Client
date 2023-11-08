@@ -5,6 +5,7 @@ import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.notification.NotificationType;
+import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
@@ -20,6 +21,7 @@ import fr.litarvan.openauth.microsoft.MicrosoftAuthenticator;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Session;
 import org.lwjgl.input.Mouse;
+import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
@@ -49,11 +51,15 @@ public class AccountsScreen extends UIScreen {
         button.setY((int)customWindow.getY() + 30);
         button.setWidth(40);
         button.setHeight(40);
+
         iconButtonElement.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 120);
         iconButtonElement.setY((int)customWindow.getY() + 30);
         iconButtonElement.setWidth(40);
         iconButtonElement.setHeight(40);
+
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 20, customWindow.getY() + 40, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
         if (Objects.requireNonNull(type) == AccountScreenType.SELECT) {
             AtomicInteger multiplier = new AtomicInteger();
 
@@ -61,8 +67,6 @@ public class AccountsScreen extends UIScreen {
                 accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
                 multiplier.getAndIncrement();
             });
-
-
 
             int wheel = Mouse.getDWheel();
 
