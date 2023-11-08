@@ -10,4 +10,7 @@ public class PositionUtil {
         return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
     }
 
+    public static boolean isWithinBounds(float position, float bounds, float range) {
+        return position >= bounds - range && position <= bounds + range;
+    }
 }

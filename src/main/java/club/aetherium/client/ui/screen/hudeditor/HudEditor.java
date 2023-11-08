@@ -1,6 +1,7 @@
 package club.aetherium.client.ui.screen.hudeditor;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
@@ -10,6 +11,7 @@ import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.client.ui.screen.hudeditor.util.SnapUtil;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.opengl.Display;
 
 import java.awt.*;
 import java.io.IOException;
@@ -21,6 +23,10 @@ import java.io.IOException;
  */
 public class HudEditor extends UIScreen {
     private Module dragging = null;
+    private Bounding snapBoundingHorizontal = new Bounding(0, 0, 0, 0);
+    private Bounding snapBoundingVertical = new Bounding(0, 0, 0, 0);
+
+    private boolean horizontal, vertical;
 
     /**
      * Renders the screen given the mouse X and Y positions.
@@ -31,6 +37,11 @@ public class HudEditor extends UIScreen {
      */
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
+        horizontal = false;
+        vertical = false;
+        snapBoundingHorizontal = new Bounding(0, 0, 0, 0);
+        snapBoundingVertical = new Bounding(0, 0, 0, 0);
+
         if(dragging != null) {
             dragging.getBounding().setX(mouseX - dragging.getOffsetX());
             dragging.getBounding().setY(mouseY - dragging.getOffsetY());
@@ -38,12 +49,45 @@ public class HudEditor extends UIScreen {
 
         for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
             if(dragging != null && dragging != module) {
-                snap(module);
+                if(module.isHud()) {
+                    snap(module);
+                }
             }
         }
     }
 
     public void snap(Module m) {
+        if(PositionUtil.isWithinBounds(dragging.getBounding().getX(), m.getBounding().getX(), 7)) {
+            dragging.getBounding().setX(m.getBounding().getX());
+            snapBoundingHorizontal.setX(dragging.getBounding().getX());
+            horizontal = true;
+        }
+
+        if(PositionUtil.isWithinBounds(dragging.getBounding().getY(), m.getBounding().getY(), 7)) {
+            dragging.getBounding().setY(m.getBounding().getY());
+            snapBoundingVertical.setY(dragging.getBounding().getY());
+            vertical = true;
+        }
+
+//        if(PositionUtil.isWithinBounds(dragging.getBounding().getX() + dragging.getBounding().getW(), m.getBounding().getX() + m.getBounding().getW(), 7)) {
+//            dragging.getBounding().setX(m.getBounding().getX() - m.getBounding().getW());
+//            snapBoundingHorizontal.setX(dragging.getBounding().getW() + m.getBounding().getW());
+//            horizontal = true;
+//        }
+//
+//        if(PositionUtil.isWithinBounds(dragging.getBounding().getY() + dragging.getBounding().getH(), m.getBounding().getY() + m.getBounding().getH(), 7)) {
+//            dragging.getBounding().setY(m.getBounding().getY() - m.getBounding().getH());
+//            snapBoundingVertical.setY(dragging.getBounding().getH() + m.getBounding().getH());
+//            vertical = true;
+//        }
+
+        if(horizontal) {
+            NanoVGHelper.getInstance().drawRect(snapBoundingHorizontal.getX(), 0, 2, Display.getHeight(), Color.BLACK);
+        }
+
+        if(vertical) {
+            NanoVGHelper.getInstance().drawRect(0, snapBoundingVertical.getY(), Display.getWidth(), 2, Color.BLACK);
+        }
     }
 
     /**
