@@ -7,6 +7,7 @@ import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.CustomWindow;
+import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.framework.UIScreen;
@@ -18,9 +19,11 @@ import fr.litarvan.openauth.microsoft.MicrosoftAuthenticationException;
 import fr.litarvan.openauth.microsoft.MicrosoftAuthenticator;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Session;
+import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -34,7 +37,8 @@ public class AccountsScreen extends UIScreen {
     private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
     private CustomWindow customWindow;
     private AccountScreenType type = AccountScreenType.SELECT;
-
+    private float scroll = 0.0f;
+    private final SimpleAnimation scrollAnimation = new SimpleAnimation(0);
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
@@ -50,25 +54,51 @@ public class AccountsScreen extends UIScreen {
         iconButtonElement.setWidth(40);
         iconButtonElement.setHeight(40);
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+        if (Objects.requireNonNull(type) == AccountScreenType.SELECT) {
+            AtomicInteger multiplier = new AtomicInteger();
 
-        switch (type) {
-            case SELECT:
-                AtomicInteger multiplier = new AtomicInteger();
-
-                AetheriumClient.getInstance().getAccountManager().getAccounts().forEach(account -> {
-                    accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
-                    multiplier.getAndIncrement();
-                });
+            AetheriumClient.getInstance().getAccountManager().getAccounts().forEach(account -> {
+                accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
+                multiplier.getAndIncrement();
+            });
 
 
-                accountElements.forEach(account -> {
-                    account.renderElement(mouseX, mouseY);
-                });
-                button.setText("+");
-                button.renderElement(mouseX, mouseY);
-                iconButtonElement.renderElement(mouseX, mouseY);
+
+            int wheel = Mouse.getDWheel();
+
+            if (wheel < 0) {
+                scroll -= 35;
+            } else if (wheel > 0) {
+                scroll += 35;
+            }
+
+            float totalScroll = ((customWindow.getHeight() - 100F) - (multiplier.get() * 100));
+
+
+            if (scroll < totalScroll) {
+                scroll = totalScroll;
+            }
+
+            if (scroll > 0) {
+                scroll = 0;
+            }
+
+            scrollAnimation.setAnimation(scroll, 20);
+
+            NanoVGHelper.getInstance().scissor(customWindow.getX() , customWindow.getY() + 90, customWindow.getWidth(), customWindow.getHeight() - 90);
+
+            accountElements.forEach(account -> {
+                account.setY(account.getY() + (int)scrollAnimation.getValue());
+                account.renderElement(mouseX, mouseY);
+            });
+
+            NanoVGHelper.getInstance().clearScissors();
+
+            button.setText("+");
+            button.renderElement(mouseX, mouseY);
+
+            iconButtonElement.renderElement(mouseX, mouseY);
         }
-
         AetheriumClient.getInstance().getNotificationManager().hook$render();
     }
 
@@ -82,11 +112,12 @@ public class AccountsScreen extends UIScreen {
 
                 if(this.button.mouseInside(mouseX, mouseY)) {
                     AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
-                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as Test", ""));
+                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as TestN", ""));
                 }
                 if(iconButtonElement.mouseInside(mouseX, mouseY)) {
                     MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
                     try {
+                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logging in", ""));
                         MicrosoftAuthResult result = authenticator.loginWithWebview();
                         Session session = new Session(result.getProfile().getName(), result.getProfile().getId(), result.getAccessToken(), "legacy");
                         Account account = new Account(result.getProfile().getName(), result.getRefreshToken());
