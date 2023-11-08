@@ -14,6 +14,7 @@ import club.aetherium.client.mixin.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
+import club.aetherium.socket.SocketClient;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
@@ -37,6 +38,7 @@ import org.lwjgl.opengl.Display;
     private ConfigManager configManager;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
+    private SocketClient socketClient;
 
     // Other
     private DiscordIPC discordIPC;
@@ -77,6 +79,14 @@ import org.lwjgl.opengl.Display;
 
         configManager.load();
         discordIPC.connect();
+
+        this.socketClient = new SocketClient();
+        try {
+            this.socketClient.connect();
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
