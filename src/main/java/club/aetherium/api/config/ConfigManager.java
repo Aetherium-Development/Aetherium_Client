@@ -15,7 +15,7 @@ import java.util.logging.Logger;
 import lombok.Getter;
 
 /**
- * Manages profiles and their configurations for AetheriumClient.
+ * Manages profiles and their configurations for Aetherium Client.
  *
  * @author refactoring
  * @date 04-11-2023

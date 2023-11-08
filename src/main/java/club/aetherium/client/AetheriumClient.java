@@ -1,5 +1,6 @@
 package club.aetherium.client;
 
+import club.aetherium.api.account.AccountManager;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.config.ConfigManager;
 import club.aetherium.api.setting.aether.AetherSettings;
@@ -28,10 +29,14 @@ import org.lwjgl.opengl.Display;
 @Getter public final class AetheriumClient {
     @Getter private static AetheriumClient instance;
 
+    // Managers
     private ModuleManager moduleManager;
     private ThemeManager themeManager;
     private EventBus eventManager;
     private ConfigManager configManager;
+    private AccountManager accountManager;
+
+    // Other
     private DiscordIPC discordIPC;
 
     // Keybindings
@@ -65,7 +70,7 @@ import org.lwjgl.opengl.Display;
         this.clickGUI = new ClickGUI();
         this.configManager = new ConfigManager();
         this.discordIPC = new DiscordIPC();
-
+        this.accountManager = new AccountManager();
 
         configManager.load();
         discordIPC.connect();
@@ -75,7 +80,13 @@ import org.lwjgl.opengl.Display;
 
         KeyBindingRegistry.register(this.modMenu);
 
-        Runtime.getRuntime().addShutdownHook(new Thread(configManager::saveConfig));
+        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+            @Override
+            public void run() {
+                configManager.saveConfig();
+                accountManager.save();
+            }
+        }));
     }
 
     @Subscribe
