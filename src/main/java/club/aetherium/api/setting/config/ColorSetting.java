@@ -18,7 +18,7 @@ public class ColorSetting extends Setting<Color> {
     private boolean open, draggingHSB, draggingHue, draggingAlpha;
 
     private float hue;
-    private float alpha;
+    private float alpha = 255;
 
     private float hsbX1, hsbY1;
 

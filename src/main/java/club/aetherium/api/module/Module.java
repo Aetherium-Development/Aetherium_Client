@@ -63,10 +63,6 @@ public abstract class Module {
 //            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
 //            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
 //        }
-
-        this.addSetting(new ColorSetting("Outline Color", Color.red));
-        this.addSetting(new ColorSetting("Fill Color", Color.red));
-        this.addSetting(new FloatSetting("Outline Width", 1F, 0F, 20F));
         init();
     }
 
