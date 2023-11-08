@@ -2,6 +2,9 @@ package club.aetherium.client.ui.screen.account;
 
 import club.aetherium.api.account.Account;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationManager;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.client.AetheriumClient;
@@ -65,6 +68,8 @@ public class AccountsScreen extends UIScreen {
                 button.renderElement(mouseX, mouseY);
                 iconButtonElement.renderElement(mouseX, mouseY);
         }
+
+        AetheriumClient.getInstance().getNotificationManager().hook$render();
     }
 
     @Override
@@ -77,6 +82,7 @@ public class AccountsScreen extends UIScreen {
 
                 if(this.button.mouseInside(mouseX, mouseY)) {
                     AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
+                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as Test", ""));
                 }
                 if(iconButtonElement.mouseInside(mouseX, mouseY)) {
                     MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
@@ -86,6 +92,7 @@ public class AccountsScreen extends UIScreen {
                         Account account = new Account(result.getProfile().getName(), result.getRefreshToken());
                         AetheriumClient.getInstance().getAccountManager().createAccount(account);
                         SessionChanger.getInstance().setSession(session);
+                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), ""));
                     } catch (MicrosoftAuthenticationException e) {
                         throw new RuntimeException(e);
                     }

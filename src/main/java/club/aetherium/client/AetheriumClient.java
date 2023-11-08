@@ -3,6 +3,7 @@ package club.aetherium.client;
 import club.aetherium.api.account.AccountManager;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.config.ConfigManager;
+import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
@@ -35,6 +36,7 @@ import org.lwjgl.opengl.Display;
     private EventBus eventManager;
     private ConfigManager configManager;
     private AccountManager accountManager;
+    private NotificationManager notificationManager;
 
     // Other
     private DiscordIPC discordIPC;
@@ -71,6 +73,7 @@ import org.lwjgl.opengl.Display;
         this.configManager = new ConfigManager();
         this.discordIPC = new DiscordIPC();
         this.accountManager = new AccountManager();
+        this.notificationManager = new NotificationManager();
 
         configManager.load();
         discordIPC.connect();

@@ -2,6 +2,10 @@ package club.aetherium.api.util.impl.general;
 
 import java.util.UUID;
 
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationManager;
+import club.aetherium.api.notification.NotificationType;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.IMinecraftMixin;
 import com.mojang.authlib.Agent;
 import com.mojang.authlib.AuthenticationService;
@@ -60,6 +64,7 @@ public class SessionChanger {
         }
         Session session = new Session(username, account.getProfile().getId(), account.getAccessToken(), "legacy");
         setSession(session);
+//        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + username, ""));
         return account.getRefreshToken();
     }
 }

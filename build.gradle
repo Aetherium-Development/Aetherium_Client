@@ -71,6 +71,7 @@ dependencies {
     }
     embed 'org.jetbrains.kotlin:kotlin-stdlib:1.5.10'
     impl 'com.github.zhogoshi:java-animations:4.0'
+    impl 'com.github.Wolfsurge:JavaAnimationSystem:1.1'
     impl 'com.github.Litarvan:OpenAuth:v1.1.6'
     impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false

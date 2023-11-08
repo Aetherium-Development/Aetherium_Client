@@ -2,6 +2,8 @@ package club.aetherium.client.ui.screen.account.element;
 
 import club.aetherium.api.account.Account;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.api.util.impl.render.HeadRenderUtil;
@@ -38,9 +40,11 @@ public class AccountEntryElement extends UIElement {
         if(mouseInside(mouseX, mouseY)) {
             if (parent.getRefreshToken().equals("CRACKED")) {
                 SessionChanger.getInstance().setUserOffline(parent.getUsername());
+                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), ""));
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             } else {
                 String newRefreshToken = SessionChanger.getInstance().setUserMicrosoft(parent.getRefreshToken(), parent.getUsername());
+                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), ""));
                 parent.setRefreshToken(newRefreshToken);
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             }
