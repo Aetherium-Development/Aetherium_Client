@@ -71,6 +71,16 @@ import org.lwjgl.opengl.Display;
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
 
+        this.socketClient = new SocketClient();
+
+        try {
+            Logger.info("Connecting to Services");
+            this.socketClient.connect();
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+
         this.themeManager = new ThemeManager();
         this.moduleManager = new ModuleManager();
         this.clickGUI = new ClickGUI();
@@ -81,14 +91,6 @@ import org.lwjgl.opengl.Display;
 
         configManager.load();
         discordIPC.connect();
-
-        this.socketClient = new SocketClient();
-        try {
-            this.socketClient.connect();
-        }
-        catch(Exception e){
-            e.printStackTrace();
-        }
 
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
