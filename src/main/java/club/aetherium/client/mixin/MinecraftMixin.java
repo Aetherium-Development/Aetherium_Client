@@ -2,6 +2,7 @@ package club.aetherium.client.mixin;
 
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
+import club.aetherium.client.modules.player.MotionBlurModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.util.ResourceLocation;
@@ -37,6 +38,13 @@ public class MinecraftMixin {
     @Inject(method = "runTick", at = @At("RETURN"))
     public void runTick$RETURN(CallbackInfo ci) {
         AetheriumClient.getInstance().getEventManager().post(new Tick());
+    }
+
+    @Inject(method = "updateDisplay", at = @At("RETURN"))
+    public void updateDisplay$RETURN(CallbackInfo ci) {
+        if(AetheriumClient.getInstance() != null) {
+            AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
+        }
     }
 
     @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;

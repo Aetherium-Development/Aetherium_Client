@@ -26,6 +26,7 @@ public class MotionBlurModule extends Module {
     public void createAccumulation() {
         if (this.isEnabled()) {
             float value = getAccumulationValue();
+            System.out.println(value);
             GL11.glAccum(GL11.GL_MULT, value);
             GL11.glAccum(GL11.GL_ACCUM, 1.0F - value);
             GL11.glAccum(GL11.GL_RETURN, 1.0F);
@@ -37,7 +38,7 @@ public class MotionBlurModule extends Module {
     }
 
     public float getAccumulationValue() {
-        value = getMultiplier() * 10.0F;
+        value = getMultiplier() * 12.0F;
         long lastTimestampInGame = System.currentTimeMillis();
 
         if (value > 996.0F) {
@@ -57,7 +58,7 @@ public class MotionBlurModule extends Module {
                 value = 0.0F;
             }
 
-            return value / 1000.0F;
+            return value;
         }
     }
 }
