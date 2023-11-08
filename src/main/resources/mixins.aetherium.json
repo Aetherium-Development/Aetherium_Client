@@ -11,6 +11,7 @@
     "GuiNewChatMixin",
     "IEntityRendererMixin",
     "IMinecraftMixin",
+    "IShaderGroupMixin",
     "ItemRendererMixin",
     "MinecraftMixin",
     "RendererLivingEntityMixin",

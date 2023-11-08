@@ -20,45 +20,8 @@ public class MotionBlurModule extends Module {
 
     @Override
     public void init() {
-        addSetting(new FloatSetting("Blur Strength", 1F, 1, 10));
+        addSetting(new FloatSetting("Blur Strength", 0.4F, 0.1F, 1F));
     }
 
-    public void createAccumulation() {
-        if (this.isEnabled()) {
-            float value = getAccumulationValue();
-            System.out.println(value);
-            GL11.glAccum(GL11.GL_MULT, value);
-            GL11.glAccum(GL11.GL_ACCUM, 1.0F - value);
-            GL11.glAccum(GL11.GL_RETURN, 1.0F);
-        }
-    }
-
-    public float getMultiplier() {
-        return getFloatSetting("Blur Strength").getValue() * 10;
-    }
-
-    public float getAccumulationValue() {
-        value = getMultiplier() * 12.0F;
-        long lastTimestampInGame = System.currentTimeMillis();
-
-        if (value > 996.0F) {
-            value = 996.0F;
-        }
-
-        if (value > 990.0F) {
-            value = 990.0F;
-        }
-
-        long i = System.currentTimeMillis() - lastTimestampInGame;
-
-        if (i > 10000L) {
-            return 0.0F;
-        } else {
-            if (value < 0.0F) {
-                value = 0.0F;
-            }
-
-            return value;
-        }
-    }
+    public void createAccumulation() {}
 }

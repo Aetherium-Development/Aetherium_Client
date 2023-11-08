@@ -1,13 +1,16 @@
 package club.aetherium.client.mixin;
 
+import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
+import club.aetherium.client.modules.player.MotionBlurModule;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.shader.ShaderGroup;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -23,6 +26,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author refactoring
  * @date 31-10-2023
@@ -36,7 +42,10 @@ public abstract class EntityRendererMixin {
     private float thirdPersonDistanceTemp;
     @Shadow
     private Minecraft mc;
-
+    @Shadow
+    private ShaderGroup theShaderGroup;
+    @Shadow
+    private boolean useShader;
 
     /**
      * @author refactoring
@@ -132,6 +141,31 @@ public abstract class EntityRendererMixin {
         d3 = entity.prevPosZ + (entity.posZ - entity.prevPosZ) * partialTicks;
 
         ((IEntityRendererMixin) (EntityRenderer) (Object) this).setCloudFog(mc.renderGlobal.hasCloudFog(d0, d2, d3, partialTicks));
+    }
+
+    @Inject(method = "updateCameraAndRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/shader" + "/Framebuffer;bindFramebuffer(Z)V", shift = At.Shift.BEFORE))
+    public void updateCameraAndRender$INVOKE$SHADER(float partialTicks, long nanoTime, CallbackInfo ci) {
+
+        List<ShaderGroup> shaders = new ArrayList<>();
+
+        if (this.theShaderGroup != null && this.useShader) {
+            shaders.add(this.theShaderGroup);
+        }
+
+        ShaderGroup motionBlur = MotionBlurShader.getInstance().getShader();
+
+        if(AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).isEnabled()) {
+            if (motionBlur != null){
+                shaders.add(motionBlur);
+            }
+
+            for (ShaderGroup shader : shaders){
+                GlStateManager.pushMatrix();
+                GlStateManager.loadIdentity();
+                shader.loadShaderGroup(partialTicks);
+                GlStateManager.popMatrix();
+            }
+        }
     }
 
     @Inject(method = "updateCameraAndRender", at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/profiler/Profiler;startSection(Ljava/lang/String;)V", args = "ldc=mouse"))
