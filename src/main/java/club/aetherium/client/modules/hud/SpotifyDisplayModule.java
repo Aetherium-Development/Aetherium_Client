@@ -87,6 +87,7 @@ public class SpotifyDisplayModule extends Module {
     @Subscribe
     public void onRender2D(Render2D event) {
         getBounding().setH(100);
+        getBounding().setW(350);
         if(!this.isEnabled()) return;
         if(!spotify.isConnected()) return;
 
