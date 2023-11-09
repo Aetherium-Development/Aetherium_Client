@@ -50,6 +50,7 @@ public class ModuleManager {
         addModule(new WindowedFullscreenModule());
         addModule(new AutoTipModule());
         addModule(new ArmorStatusModule());
+        addModule(new HackOverlayModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
