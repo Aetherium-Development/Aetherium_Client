@@ -22,6 +22,7 @@ import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
+import net.prismclient.aether.ui.Aether;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
@@ -41,6 +42,7 @@ import org.lwjgl.opengl.Display;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
+    private Aether aether;
 
     // Other
     private DiscordIPC discordIPC;
@@ -63,7 +65,7 @@ import org.lwjgl.opengl.Display;
         instance = this;
         eventManager = new EventBus();
         settings = new AetherSettings();
-
+        aether = new Aether(Aether.getRenderer());
         eventManager.register(instance);
 
         Display.setTitle("Aetherium Client (v" + this.getVersion() + ")");

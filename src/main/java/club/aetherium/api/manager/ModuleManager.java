@@ -3,6 +3,7 @@ package club.aetherium.api.manager;
 import club.aetherium.api.module.Module;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.*;
+import club.aetherium.client.modules.misc.WindowedFullscreenModule;
 import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
@@ -46,10 +47,15 @@ public class ModuleManager {
         addModule(new BlockOutlineModule());
         addModule(new PotionCounterModule());
         addModule(new SpeedometerModule());
+        addModule(new WindowedFullscreenModule());
+        addModule(new AutoTipModule());
 
         moduleClassMap.values().forEach(m -> {
+            System.out.println(m.getName());
             AetheriumClient.getInstance().getEventManager().register(m);
         });
+
+        System.out.println(moduleClassMap.size());
     }
 
     private void addModule(Module module) {

@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.util.Session;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 /**
  * @author refactoring
@@ -14,4 +15,12 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface IMinecraftMixin {
     @Accessor("session")
     public void setSession(Session session);
+    @Accessor("fullscreen")
+    public void setFullscreen(boolean fullscreen);
+    @Invoker("updateDisplayMode")
+    public void updateDisplayMode();
+    @Invoker("resize")
+    public void resize(int width, int height);
+    @Invoker("updateFramebufferSize")
+    public void updateFramebufferSize();
 }

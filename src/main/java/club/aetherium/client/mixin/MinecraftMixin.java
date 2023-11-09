@@ -1,9 +1,11 @@
 package club.aetherium.client.mixin;
 
+import club.aetherium.api.util.impl.render.DisplayUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.main.GameConfiguration;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Final;
@@ -25,6 +27,12 @@ import java.io.InputStream;
  */
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
+    @Inject(method = "<init>", at = @At("RETURN"))
+    public void init$RETURN(GameConfiguration config, CallbackInfo ci) {
+        DisplayUtil.tempDisplayHeight = config.displayInfo.height;
+        DisplayUtil.tempDisplayWidth = config.displayInfo.width;
+    }
+
     @Inject(method = "startGame", at = @At("RETURN"))
     public void startGame$HEAD(CallbackInfo ci) {
         new AetheriumClient().start();

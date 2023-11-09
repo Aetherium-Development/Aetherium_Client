@@ -14,13 +14,15 @@ buildscript {
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.1-SNAPSHOT'
         classpath 'org.spongepowered:mixingradle:0.6-SNAPSHOT'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.5.10"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.2.61"
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle.tweaker-client'
 apply plugin: 'org.spongepowered.mixin'
 apply plugin: 'java'
+apply (plugin: "org.jetbrains.kotlin.jvm")
+
 
 version = "1.0"
 group= "club.aetherium"
@@ -76,6 +78,7 @@ dependencies {
     impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false
     }
+    impl 'com.github.Prism-Client:Aether-UI:production-SNAPSHOT'
     impl("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
     compileOnly 'org.projectlombok:lombok:1.18.20'
     annotationProcessor 'org.projectlombok:lombok:1.18.20'
