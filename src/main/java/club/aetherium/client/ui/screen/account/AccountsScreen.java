@@ -16,6 +16,7 @@ import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.element.AccountEntryElement;
+import club.aetherium.client.ui.screen.account.element.CrackedLoginElement;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import fr.litarvan.openauth.microsoft.MicrosoftAuthResult;
 import fr.litarvan.openauth.microsoft.MicrosoftAuthenticationException;
@@ -26,6 +27,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -38,6 +40,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class AccountsScreen extends UIScreen {
     private final ArrayList<UIElement> accountElements = new ArrayList<UIElement>();
     private BasicButton button = new BasicButton("+");
+    private CrackedLoginElement crackedLoginElement = new CrackedLoginElement("Username", 200, 0, 0);
+    private BasicButton login = new BasicButton("Login");
     private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
     private CustomWindow customWindow;
     private AccountScreenType type = AccountScreenType.SELECT;
@@ -58,6 +62,15 @@ public class AccountsScreen extends UIScreen {
         iconButtonElement.setY((int)customWindow.getY() + 20);
         iconButtonElement.setWidth(40);
         iconButtonElement.setHeight(40);
+
+        crackedLoginElement.setX((int)customWindow.getX() + 25);
+        crackedLoginElement.setY((int)customWindow.getY() + 100);
+        crackedLoginElement.setWidth((int)customWindow.getWidth() - 120);
+
+        login.setX((int)customWindow.getX() + 25);
+        login.setY((int)customWindow.getY() + 180);
+        login.setWidth(120);
+        login.setHeight(40);
 
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
         NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 20, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
@@ -104,10 +117,13 @@ public class AccountsScreen extends UIScreen {
             button.renderElement(mouseX, mouseY);
 
             iconButtonElement.renderElement(mouseX, mouseY);
+        } else if(Objects.requireNonNull(type) == AccountScreenType.ACCOUNT_CRACK) {
+            crackedLoginElement.renderElement(mouseX, mouseY);
+            login.renderElement(mouseX, mouseY);
         }
+
         AetheriumClient.getInstance().getNotificationManager().hook$render();
     }
-
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {
         switch (type) {
@@ -117,8 +133,9 @@ public class AccountsScreen extends UIScreen {
                 });
 
                 if(this.button.mouseInside(mouseX, mouseY)) {
-                    AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
-                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as TestN", ""));
+//                    AetheriumClient.getInstance().getAccountManager().createAccount(new Account("Test", "CRACKED"));
+//                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as TestN", ""));
+                    type = AccountScreenType.ACCOUNT_CRACK;
                 }
                 if(iconButtonElement.mouseInside(mouseX, mouseY)) {
                     MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
@@ -135,13 +152,38 @@ public class AccountsScreen extends UIScreen {
                         throw new RuntimeException(e);
                     }
                 }
+            case ACCOUNT_CRACK:
+                if(login.mouseInside(mouseX, mouseY)) {
+                    String text = crackedLoginElement.actualText;
+                    if(text.length() >= 3) {
+                        SessionChanger.getInstance().setUserOffline(crackedLoginElement.actualText);
+                        Account account = new Account(text, "CRACKED");
+                        AetheriumClient.getInstance().getAccountManager().createAccount(account);
+                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, String.format("Logged in as %s", text), ""));
+                        type = AccountScreenType.SELECT;
+                    }
+                }
+                crackedLoginElement.mouseClicked(mouseX, mouseY, button);
+        }
+    }
+
+    @Override
+    protected void keyTyped(char typedChar, int keyCode) throws IOException {
+        super.keyTyped(typedChar, keyCode);
+        if (Objects.requireNonNull(type) == AccountScreenType.ACCOUNT_CRACK) {
+            crackedLoginElement.keyTyped(keyCode, typedChar);
         }
     }
 
     @Override
     public void mouseReleased(float mouseX, float mouseY) {
-        accountElements.forEach((account) -> {
-            account.mouseReleased(mouseX, mouseY);
-        });
+        switch (type) {
+            case SELECT:
+                accountElements.forEach(account -> {
+                    account.mouseReleased(mouseX, mouseY);
+                });
+            case ACCOUNT_CRACK:
+                crackedLoginElement.mouseReleased(mouseX, mouseY);
+        };
     }
 }

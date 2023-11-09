@@ -29,6 +29,12 @@ public class MainMenu extends UIScreen {
     private final BasicButton close = new BasicButton("x");
     private final BasicButton acc = new BasicButton("a");
 
+    public MainMenu() {
+        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
+            Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
+        }
+    }
+
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);

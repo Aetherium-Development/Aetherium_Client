@@ -1,6 +1,7 @@
 package club.aetherium.client.ui.screen.account.element;
 
 import club.aetherium.api.account.Account;
+import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;
@@ -37,7 +38,8 @@ public class AccountEntryElement extends UIElement {
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
-        if(mouseInside(mouseX, mouseY)) {
+
+        if(mouseInside(mouseX, mouseY) && button == 0) {
             if (parent.getRefreshToken().equals("CRACKED")) {
                 SessionChanger.getInstance().setUserOffline(parent.getUsername());
                 AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), ""));
@@ -48,6 +50,8 @@ public class AccountEntryElement extends UIElement {
                 parent.setRefreshToken(newRefreshToken);
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             }
+        } else if (button == 1) {
+            AetheriumClient.getInstance().getAccountManager().getAccounts().remove(parent);
         }
     }
 
