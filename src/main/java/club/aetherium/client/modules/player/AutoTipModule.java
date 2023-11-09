@@ -22,10 +22,10 @@ public class AutoTipModule extends Module {
 
         if (mc.getCurrentServerData() == null) {
             flag = false;
+        } else {
+            String serverIp = mc.getCurrentServerData().serverIP;
+            flag = serverIp.toLowerCase().endsWith("hypixel.net") || serverIp.toLowerCase().endsWith("hypixel.io");
         }
-
-        String serverIp = mc.getCurrentServerData().serverIP;
-        flag = serverIp.toLowerCase().endsWith("hypixel.net") || serverIp.toLowerCase().endsWith("hypixel.io");
 
         if (this.timer.delay(600000) && flag) {
             this.mc.thePlayer.sendChatMessage("/tip all");

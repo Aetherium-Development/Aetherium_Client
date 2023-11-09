@@ -26,7 +26,7 @@ public class DisplayUtil implements Utility {
             {
                 System.setProperty("org.lwjgl.opengl.Window.undecorated", "true");
                 Display.setResizable(false);
-                ((IMinecraftMixin) mc).updateDisplayMode();
+                ((IMinecraftMixin) mc).updateDisplayModeMC();
                 mc.displayWidth = Display.getDisplayMode().getWidth();
                 mc.displayHeight = Display.getDisplayMode().getHeight();
 
@@ -61,11 +61,11 @@ public class DisplayUtil implements Utility {
 
             if (mc.currentScreen != null)
             {
-                ((IMinecraftMixin) mc).resize(mc.displayWidth, mc.displayHeight);
+                ((IMinecraftMixin) mc).resizeMC(mc.displayWidth, mc.displayHeight);
             }
             else
             {
-                ((IMinecraftMixin) mc).updateFramebufferSize();
+                ((IMinecraftMixin) mc).updateFramebufferSizeMC();
             }
 
             Display.setVSyncEnabled(mc.gameSettings.enableVsync);

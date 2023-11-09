@@ -18,9 +18,9 @@ public interface IMinecraftMixin {
     @Accessor("fullscreen")
     public void setFullscreen(boolean fullscreen);
     @Invoker("updateDisplayMode")
-    public void updateDisplayMode();
+    public void updateDisplayModeMC();
     @Invoker("resize")
-    public void resize(int width, int height);
+    public void resizeMC(int width, int height);
     @Invoker("updateFramebufferSize")
-    public void updateFramebufferSize();
+    public void updateFramebufferSizeMC();
 }
