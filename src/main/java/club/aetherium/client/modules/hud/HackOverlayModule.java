@@ -19,7 +19,8 @@ import net.minecraft.util.ResourceLocation;
 public class HackOverlayModule extends Module {
     @Subscribe
     public void onEvent(Render2D r2d) {
+        if(!this.isEnabled())  return;
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/vapeoverlay.png"),
-                20, 20, 162, 131, 0);
+                5, 5, 162, 131, 0);
     }
 }
