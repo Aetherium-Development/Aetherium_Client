@@ -1,10 +1,14 @@
 package club.aetherium.api.util.impl.general;
 
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.notification.NotificationType;
+import club.aetherium.api.util.impl.mc.MSAuthResult;
+import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.IMinecraftMixin;
 import club.aetherium.socket.packet.impl.clientbound.UpdateInfoPacket;
@@ -59,19 +63,13 @@ public class SessionChanger {
 
     public String setUserMicrosoft(String refreshToken, String username) {
         this.auth.logOut();
-        MicrosoftAuthResult account;
+        MicrosoftAuthUtil authUtil = new MicrosoftAuthUtil();
+        CompletableFuture<MSAuthResult> result = authUtil.refresh(refreshToken);
         try {
-            account = authenticator.loginWithRefreshToken(refreshToken);
-        } catch (Exception e) {
+            return result.get().getRefreshToken();
+        } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
-            account = new MicrosoftAuthResult(new MinecraftProfile("", username, null), "0", "CRACKED", "", "");
+            return "CRACKED";
         }
-        Session session = new Session(username, account.getProfile().getId(), account.getAccessToken(), "legacy");
-        setSession(session);
-        if (AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
-            AetheriumClient.getInstance().getSocketClient().sendPacket(new UpdateInfoPacket(username));
-        }
-//        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + username, ""));
-        return account.getRefreshToken();
     }
 }

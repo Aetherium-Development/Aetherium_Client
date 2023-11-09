@@ -7,6 +7,8 @@ import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.SessionChanger;
+import club.aetherium.api.util.impl.mc.MSAuthResult;
+import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
@@ -48,17 +50,17 @@ public class AccountsScreen extends UIScreen {
         accountElements.clear();
         customWindow = new CustomWindow(700, 450);
         button.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 60);
-        button.setY((int)customWindow.getY() + 30);
+        button.setY((int)customWindow.getY() + 20);
         button.setWidth(40);
         button.setHeight(40);
 
         iconButtonElement.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 120);
-        iconButtonElement.setY((int)customWindow.getY() + 30);
+        iconButtonElement.setY((int)customWindow.getY() + 20);
         iconButtonElement.setWidth(40);
         iconButtonElement.setHeight(40);
 
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
-        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 20, customWindow.getY() + 40, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 20, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         if (Objects.requireNonNull(type) == AccountScreenType.SELECT) {
             AtomicInteger multiplier = new AtomicInteger();
@@ -122,13 +124,14 @@ public class AccountsScreen extends UIScreen {
                     MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
                     try {
                         AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logging in", ""));
-                        MicrosoftAuthResult result = authenticator.loginWithWebview();
-                        Session session = new Session(result.getProfile().getName(), result.getProfile().getId(), result.getAccessToken(), "legacy");
-                        Account account = new Account(result.getProfile().getName(), result.getRefreshToken());
-                        AetheriumClient.getInstance().getAccountManager().createAccount(account);
-                        SessionChanger.getInstance().setSession(session);
-                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), ""));
-                    } catch (MicrosoftAuthenticationException e) {
+                        MicrosoftAuthUtil authUtil = new MicrosoftAuthUtil();
+                        authUtil.start().thenAccept((MSAuthResult result) -> {
+                            Account account = new Account(result.getUsername(), result.getRefreshToken());
+                            AetheriumClient.getInstance().getAccountManager().createAccount(account);
+                            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), ""));
+                            System.out.println(account.getRefreshToken());
+                        });
+                    } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
                 }
