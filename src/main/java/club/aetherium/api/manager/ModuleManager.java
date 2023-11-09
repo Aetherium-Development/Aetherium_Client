@@ -49,6 +49,7 @@ public class ModuleManager {
         addModule(new SpeedometerModule());
         addModule(new WindowedFullscreenModule());
         addModule(new AutoTipModule());
+        addModule(new ArmorStatusModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
