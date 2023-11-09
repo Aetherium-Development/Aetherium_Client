@@ -1,13 +1,10 @@
 package club.aetherium.socket;
 
-import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
-import club.aetherium.socket.packet.impl.clientbound.LoginPacket;
 import club.aetherium.socket.packet.impl.serverbound.LoginResultPacket;
 import club.aetherium.socket.packet.impl.serverbound.PublicKeyPacket;
 
-import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;

@@ -42,7 +42,6 @@ import org.lwjgl.opengl.Display;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
-    private Aether aether;
 
     // Other
     private DiscordIPC discordIPC;
@@ -65,7 +64,6 @@ import org.lwjgl.opengl.Display;
         instance = this;
         eventManager = new EventBus();
         settings = new AetherSettings();
-        aether = new Aether(Aether.getRenderer());
         eventManager.register(instance);
 
         Display.setTitle("Aetherium Client (v" + this.getVersion() + ")");

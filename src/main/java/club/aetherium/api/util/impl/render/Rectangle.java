@@ -34,10 +34,6 @@ public class Rectangle {
         return new Rectangle(this.x + x, this.y + y, this.width, this.height);
     }
 
-    public boolean contains(final Position position) {
-        return this.contains((int)position.getX(), (int)position.getY());
-    }
-
     public boolean contains(final int x, final int y) {
         return x > this.x && x < this.x + this.width && y > this.y && y < this.y + this.height;
     }

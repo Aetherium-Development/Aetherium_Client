@@ -5,6 +5,7 @@
   "package": "club.aetherium.client.mixin",
   "refmap": "mixins.aetherium.refmap.json",
   "mixins": [
+    "AbstractClientPlayerMixin",
     "EntityRendererMixin",
     "GuiIngameMixin",
     "GuiMainMenuMixin",
