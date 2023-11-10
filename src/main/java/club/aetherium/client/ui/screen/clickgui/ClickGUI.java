@@ -36,7 +36,7 @@ import java.util.ArrayList;
 public class ClickGUI extends UIScreen {
     private Window window;
     private final ArrayList<PageSelectorElement> pageSelectorElements = new ArrayList<>();
-    private Page currentPage = Page.SETTINGS;
+    private Page currentPage = Page.HOME;
 
     private SimpleAnimation pageElementAnimation = new SimpleAnimation(0);
 

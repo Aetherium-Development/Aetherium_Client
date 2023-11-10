@@ -35,7 +35,7 @@ public class AetheriumTweaker implements ITweaker {
 
         if (!args.contains(version) && profile != null) {
             this.arguments.add(version);
-            this.arguments.add("Aetherium AetheriumClient");
+            this.arguments.add("AetheriumClient");
         }
 
         if (!args.contains(assetDirC) && assetsDir != null) {
