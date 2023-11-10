@@ -48,7 +48,7 @@ import org.lwjgl.opengl.Display;
 
     // Keybindings
     private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
-    private KeyBinding perspective = new KeyBinding("Perspective", Keyboard.KEY_F, "Aetherium Client");
+    private KeyBinding perspective = new KeyBinding("Freelook Key", Keyboard.KEY_F, "Aetherium Client");
 
     // Screens
     private ClickGUI clickGUI;
@@ -81,6 +81,7 @@ import org.lwjgl.opengl.Display;
             e.printStackTrace();
         }
 
+        // define all the shit
         this.themeManager = new ThemeManager();
         this.moduleManager = new ModuleManager();
         this.clickGUI = new ClickGUI();
@@ -95,7 +96,9 @@ import org.lwjgl.opengl.Display;
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
 
+        // register keybindings
         KeyBindingRegistry.register(this.modMenu);
+        KeyBindingRegistry.register(this.perspective);
 
         Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
             @Override
