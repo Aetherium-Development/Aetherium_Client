@@ -22,7 +22,6 @@ import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
-import net.prismclient.aether.ui.Aether;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;

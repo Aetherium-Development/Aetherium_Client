@@ -78,7 +78,6 @@ dependencies {
     impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
         transitive = false
     }
-    impl 'com.github.Prism-Client:Aether-UI:production-SNAPSHOT'
     impl("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
     compileOnly 'org.projectlombok:lombok:1.18.20'
     annotationProcessor 'org.projectlombok:lombok:1.18.20'
