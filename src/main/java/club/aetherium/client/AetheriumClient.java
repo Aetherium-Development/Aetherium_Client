@@ -66,7 +66,7 @@ import org.lwjgl.opengl.Display;
         settings = new AetherSettings();
         eventManager.register(instance);
 
-        Display.setTitle("Aetherium Client (v" + this.getVersion() + ")");
+        Display.setTitle("Aetherium Client v" + this.getVersion());
 
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
