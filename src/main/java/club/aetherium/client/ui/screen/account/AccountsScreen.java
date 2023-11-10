@@ -42,6 +42,7 @@ public class AccountsScreen extends UIScreen {
     private BasicButton button = new BasicButton("+");
     private CrackedLoginElement crackedLoginElement = new CrackedLoginElement("Username", 200, 0, 0);
     private BasicButton login = new BasicButton("Login");
+    private BasicButton back = new BasicButton("Back");
     private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
     private CustomWindow customWindow;
     private AccountScreenType type = AccountScreenType.SELECT;

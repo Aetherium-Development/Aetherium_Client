@@ -6,6 +6,7 @@ import club.aetherium.api.util.impl.general.WeatherUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.screen.clickgui.page.screen.home.widget.Widget;
 import lombok.AllArgsConstructor;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.nanovg.NanoVG;
 
 /**
@@ -28,8 +29,9 @@ public class WeatherWidget extends Widget {
     @Override
     public void renderElement(float mouseX, float mouseY) {
         setWidth(400);
-        NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 12, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Welcome back!", getX() + 20, getY() + 20, 40, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 12, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Welcome back,", getX() + 20, getY() + 20, 30, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, Minecraft.getMinecraft().getSession().getUsername() + "!", getX() + 20, getY() + 60, 35, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         if((temp == null || wind == null)) {
             wind = WeatherUtil.getWindSpeed();

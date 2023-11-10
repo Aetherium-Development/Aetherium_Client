@@ -7,7 +7,6 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
-import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Render2D;
@@ -17,8 +16,6 @@ import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
-import org.lwjgl.opengl.GL11;
-
 import java.awt.*;
 
 /**

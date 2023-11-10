@@ -5,9 +5,6 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.client.events.Render2D;
 import com.google.common.eventbus.Subscribe;
-import de.labystudio.spotifyapi.open.Cache;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.util.ResourceLocation;
 
 /**
