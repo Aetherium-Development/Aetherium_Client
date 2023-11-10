@@ -14,8 +14,10 @@ public class GridBuilder {
     private final float width;
     private final float height;
     private final float spacing;
+    private final int elementsInRow;
     private float offsetX;
     private float offsetY;
+    private int index = 0;
 
     /**
      * Creates a new GridBuilder.
@@ -23,10 +25,11 @@ public class GridBuilder {
      * @param height the height of the element
      * @param spacing the spacing between elements
      */
-    public GridBuilder(float width, float height, float spacing) {
+    public GridBuilder(float width, float height, float spacing, int elementsInRow) {
         this.width = width;
         this.height = height;
         this.spacing = spacing;
+        this.elementsInRow = elementsInRow;
         this.offsetX = 0;
         this.offsetY = 0;
     }
@@ -36,7 +39,9 @@ public class GridBuilder {
      */
     public void increment() {
         offsetX += width + spacing;
-        if (offsetX + width > width * 2) {
+        index++;
+        if (index % elementsInRow == 0) {
+            index = 0;
             offsetX = 0;
             offsetY += height + spacing;
         }
