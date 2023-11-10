@@ -15,6 +15,7 @@ import club.aetherium.client.mixin.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
+import club.aetherium.client.ui.screen.modmenu.ModMenu;
 import club.aetherium.socket.SocketClient;
 import club.aetherium.socket.packet.impl.clientbound.LoginPacket;
 import com.google.common.eventbus.EventBus;
@@ -117,7 +118,7 @@ import org.lwjgl.opengl.Display;
         }
 
         if(modMenu.isPressed()) {
-            Minecraft.getMinecraft().displayGuiScreen(clickGUI);
+            Minecraft.getMinecraft().displayGuiScreen(new ModMenu());
         }
     }
 
