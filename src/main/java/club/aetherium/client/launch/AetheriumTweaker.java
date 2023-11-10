@@ -6,6 +6,7 @@ import me.djtheredstoner.lwjgl.plugin.ClassTransformer;
 import net.minecraft.launchwrapper.ITweaker;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
+import optifine.OptiFineClassTransformer;
 import org.spongepowered.asm.launch.MixinBootstrap;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.Mixins;
@@ -54,6 +55,7 @@ public class AetheriumTweaker implements ITweaker {
         MixinBootstrap.init();
 
         classLoader.registerTransformer(ClassTransformer.class.getName());
+//        classLoader.registerTransformer(OptiFineClassTransformer.class.getName());
         unlockLwjgl();
 
         MixinEnvironment environment = MixinEnvironment.getDefaultEnvironment();
