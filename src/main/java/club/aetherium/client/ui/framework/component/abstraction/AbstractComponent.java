@@ -34,4 +34,8 @@ public abstract class AbstractComponent extends GuiScreen implements IComponent 
     public void mouseReleased(float mouseX, float mouseY) {
 
     }
+
+    public boolean isHovered(float mouseX, float mouseY) {
+        return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
+    }
 }

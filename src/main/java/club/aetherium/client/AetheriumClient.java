@@ -118,7 +118,7 @@ import org.lwjgl.opengl.Display;
         }
 
         if(modMenu.isPressed()) {
-            Minecraft.getMinecraft().displayGuiScreen(new ModMenu());
+            Minecraft.getMinecraft().displayGuiScreen(ModMenu.getInstance());
         }
     }
 
