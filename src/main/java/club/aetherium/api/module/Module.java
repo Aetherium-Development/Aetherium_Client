@@ -4,6 +4,7 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
@@ -21,6 +22,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.shader.Framebuffer;
+import org.lwjgl.nanovg.NVGLUFramebuffer;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
@@ -95,17 +98,21 @@ public abstract class Module {
 //        }
 
         if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
-            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            } else {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 35, getText()) + 30);
+            }
         }
 
 
-//        if(getBooleanSetting("Background").getValue()) {
-        NanoVGHelper.getInstance().render((vg) -> {
-//            NanoVGHelper.getInstance().drawRoundedGradient(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10,
-//                    AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, new Color(255, 255, 255));
-        });
-//        }
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
+            NanoVGHelper.getInstance().render((vg) -> {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+            });
+        } else {
+            TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 21, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+        }
 
 //        if(getBooleanSetting("Background").getValue()) {
 //            NanoVGHelper.getInstance().render((vg) -> {

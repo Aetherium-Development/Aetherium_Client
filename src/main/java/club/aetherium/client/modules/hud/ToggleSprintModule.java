@@ -22,7 +22,7 @@ public class ToggleSprintModule extends Module {
     @Override
     public String getText() {
         if (toggled) {
-            renderString = "[Sprinting (Toggled)]";
+            renderString = "0";
             KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
         }
         if (!toggled && !sprintKey.isPressed()) {

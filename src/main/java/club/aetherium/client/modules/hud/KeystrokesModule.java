@@ -8,6 +8,7 @@ import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.GLUtil;
+import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Blur2D;
@@ -140,68 +141,81 @@ public class KeystrokesModule extends Module {
 
     @Subscribe
     public void onRender2D(Render2D event) {
-        Minecraft mc = Minecraft.getMinecraft();
+        try {
 
-        getBounding().setW(mode.getTotalWidth());
-        getBounding().setH(mode.getTotalHeight());
+            Minecraft mc = Minecraft.getMinecraft();
 
-        for (Key key : mode.getKeys()) {
-            String keyName = key.getName();
-            NanoVGWrapper.startFrame();
+            getBounding().setW(mode.getTotalWidth());
+            getBounding().setH(mode.getTotalHeight());
 
-            float centerX = getBounding().getX() + key.getX() + key.getWidth() / 2;
-            float centerY = getBounding().getY() + key.getY() + key.getHeight() / 2;
+            for (Key key : mode.getKeys()) {
+                String keyName = key.getName();
+                NanoVGWrapper.startFrame();
 
-            NanoVGHelper.getInstance().drawRect(
-                    (int) (centerX - key.animation[0].getValue() / 2),
-                    (int) (centerY - key.animation[1].getValue() / 2),
-                    (int) (key.animation[0].getValue()),
-                    (int) (key.animation[1].getValue()),
-                    ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
-            );
+                float centerX = getBounding().getX() + key.getX() + key.getWidth() / 2;
+                float centerY = getBounding().getY() + key.getY() + key.getHeight() / 2;
 
-
-            NanoVGHelper.getInstance().drawString(
-                    FontStorage.REGULAR,
-                    keyName,
-                    (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
-                    (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
-                    25,
-                    NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
-                    Color.WHITE
-            );
+                NanoVGHelper.getInstance().drawRect(
+                        (int) (centerX - key.animation[0].getValue() / 2),
+                        (int) (centerY - key.animation[1].getValue() / 2),
+                        (int) (key.animation[0].getValue()),
+                        (int) (key.animation[1].getValue()),
+                        ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
+                );
 
 
-            if(key.isDown()) {
-                key.animation[0].setAnimation(key.getWidth(), 20);
-                key.animation[1].setAnimation(key.getHeight(), 20);
-                key.animation[2].setAnimation(1, 28);
-            } else {
-                key.animation[0].setAnimation(0, 20);
-                key.animation[1].setAnimation(0, 20);
-                key.animation[2].setAnimation(0, 10);
+                if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
+                    NanoVGHelper.getInstance().drawString(
+                            FontStorage.REGULAR,
+                            keyName,
+                            (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
+                            (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
+                            25,
+                            NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
+                            AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue()
+                    );
+                    NanoVGWrapper.endFrame();
+                } else {
+                    NanoVGWrapper.endFrame();
+                    TextRenderer.drawString(keyName, (int) (getBounding().getX() + key.getX() + key.getWidth() / 2) + 1, (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 2, 21, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+                }
+
+                if(key.isDown()) {
+                    key.animation[0].setAnimation(key.getWidth(), 20);
+                    key.animation[1].setAnimation(key.getHeight(), 20);
+                    key.animation[2].setAnimation(1, 28);
+                } else {
+                    key.animation[0].setAnimation(0, 20);
+                    key.animation[1].setAnimation(0, 20);
+                    key.animation[2].setAnimation(0, 10);
+                }
             }
-            NanoVGWrapper.endFrame();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
     @Subscribe
     public void onBlur(Blur2D event) {
+        try {
 
-        for (Key key : mode.getKeys()) {
-            float scaleFactor = 1;
-            getBounding().setW(mode.getTotalWidth());
-            getBounding().setH(mode.getTotalHeight());
+            for (Key key : mode.getKeys()) {
+                float scaleFactor = 1;
+                getBounding().setW(mode.getTotalWidth());
+                getBounding().setH(mode.getTotalHeight());
 
-            int x = (int) ((getBounding().getX() + key.getX()) / scaleFactor);
-            int y = (int) ((getBounding().getY() + key.getY()) / scaleFactor);
-            int width = (int) (key.getWidth() / scaleFactor);
-            int height = (int) (key.getHeight() / scaleFactor);
-            GlStateManager.pushMatrix();
-            ScaledResolution window = new ScaledResolution(mc);
-            GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
-            Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
-            GlStateManager.popMatrix();
+                int x = (int) ((getBounding().getX() + key.getX()) / scaleFactor);
+                int y = (int) ((getBounding().getY() + key.getY()) / scaleFactor);
+                int width = (int) (key.getWidth() / scaleFactor);
+                int height = (int) (key.getHeight() / scaleFactor);
+                GlStateManager.pushMatrix();
+                ScaledResolution window = new ScaledResolution(mc);
+                GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+                Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
+                GlStateManager.popMatrix();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
