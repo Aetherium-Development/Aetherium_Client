@@ -73,7 +73,7 @@ public final class ConfigManager {
      * Save the settings to a JSON file.
      */
     public void saveSettings() {
-        File dir = new File(System.getProperty("user.home"), ".aetherium");
+        File dir = new File(System.getProperty("user.home"), ".aetherium"  + File.separator + "settings");
         if (!dir.exists()) {
             dir.mkdirs();
         }

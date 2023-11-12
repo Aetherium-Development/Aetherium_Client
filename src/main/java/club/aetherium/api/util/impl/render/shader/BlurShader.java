@@ -15,8 +15,8 @@ import static org.lwjgl.opengl.GL20.glUniform1;
 
 public class BlurShader implements Utility {
     public static ShaderUtil blurShader = new ShaderUtil("aetherium/blur/gaussian.frag");
-
     public static Framebuffer framebuffer = new Framebuffer(1, 1, false);
+    private int blurHandle = -1;
 
 
     public static void setupUniforms(float dir1, float dir2, float radius) {

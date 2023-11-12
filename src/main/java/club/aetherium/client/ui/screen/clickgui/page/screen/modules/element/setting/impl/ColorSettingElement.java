@@ -1,4 +1,4 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.impl;
+package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
@@ -7,7 +7,7 @@ import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.SettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 
@@ -122,8 +122,8 @@ public class ColorSettingElement extends SettingElement<ColorSetting> {
         if(getParent().isDraggingAlpha() && getParent().isOpen()) {
             float diffHY = Platform.getMouse().getY() - (getY() + 40);
             getParent().setAlphayf(Math.min(170, Math.max(0, diffHY)));
-            float hue = mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
-            getParent().setAlpha(hue);
+            int hue = (int)mapValueToRange(Math.min(170, Math.max(0, diffHY)), 0, 172, 0, 256);
+            getParent().setAlpha((int)hue);
         }
     }
 

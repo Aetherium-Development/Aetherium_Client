@@ -1,10 +1,13 @@
 package club.aetherium.client.mixin;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
 import club.aetherium.client.modules.player.NoPumpkinModule;
 import net.minecraft.client.gui.GuiIngame;
+import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,6 +24,22 @@ public class GuiIngameMixin {
 
     @Inject(method = "renderGameOverlay", at = @At("RETURN"))
     public void injectRenderGameOverlay(float partialTicks, CallbackInfo ci) {
+        // stencil 4 blur
+
+        GL11.glEnable(GL11.GL_STENCIL_TEST);
+        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
+        GL11.glStencilOp(GL11.GL_KEEP, GL11.GL_REPLACE, GL11.GL_REPLACE);
+        GL11.glClear(GL11.GL_STENCIL_BUFFER_BIT);
+
+        AetheriumClient.getInstance().getEventManager().post(new Blur2D());
+
+        GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);   // only draw where stencil value is 1
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Blur").getValue()) {
+            BlurShader.renderBlur(AetheriumClient.getInstance().getSettings().getFloatSetting("Blur Radius").getValue());
+        }
+        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
+        GL11.glDisable(GL11.GL_STENCIL_TEST);
+
         Render2D render2D = new Render2D();
         AetheriumClient.getInstance().getEventManager().post(render2D);
     }

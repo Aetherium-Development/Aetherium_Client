@@ -5,6 +5,9 @@ import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.config.ConfigManager;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.setting.aether.AetherSettings;
+import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.CipherUtil;
@@ -26,6 +29,8 @@ import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
+
+import java.awt.*;
 
 /**
  * @author refactoring
@@ -65,6 +70,12 @@ import org.lwjgl.opengl.Display;
         eventManager = new EventBus();
         settings = new AetherSettings();
         eventManager.register(instance);
+
+        settings.addSetting(new ColorSetting("Mods Background", new Color(0, 0, 0, 60)));
+        settings.addSetting(new ColorSetting("Mods Text Color", new Color(255, 255, 255)));
+        settings.addSetting(new BooleanSetting("Modern Font", true));
+        settings.addSetting(new BooleanSetting("Blur", true));
+        settings.addSetting(new FloatSetting("Blur Radius", 10F, 1, 100));
 
         Display.setTitle("Aetherium Client v" + this.getVersion());
 
@@ -118,7 +129,7 @@ import org.lwjgl.opengl.Display;
         }
 
         if(modMenu.isPressed()) {
-            Minecraft.getMinecraft().displayGuiScreen(ModMenu.getInstance());
+            Minecraft.getMinecraft().displayGuiScreen(this.clickGUI);
         }
     }
 

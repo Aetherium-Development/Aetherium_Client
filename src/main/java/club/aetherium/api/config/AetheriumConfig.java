@@ -81,9 +81,14 @@ public final class AetheriumConfig {
                         ((ColorSetting) setting).setValue(new Color(value.getAsInt(), true));
 
                         JsonElement chromaElement = settingObject.get("chroma");
+                        JsonElement ap = settingObject.get("alpha");
 
                         if (chromaElement != null && !chromaElement.isJsonNull()) {
                             ((ColorSetting) setting).setChroma(chromaElement.getAsBoolean());
+                        }
+
+                        if (ap != null && !ap.isJsonNull()) {
+                            ((ColorSetting) setting).setAlpha(settingObject.get("alpha").getAsInt());
                         }
                     } else if (setting instanceof BooleanSetting) {
                         ((BooleanSetting) setting).setValue(value.getAsBoolean());
@@ -128,6 +133,7 @@ public final class AetheriumConfig {
 
                     ((ColorSetting) setting).setChroma(false);
                     settingObject.addProperty("value", ((ColorSetting)setting).getValue().getRGB());
+                    settingObject.addProperty("alpha", ((ColorSetting)setting).getAlpha());
                     ((ColorSetting) setting).setChroma(chroma);
                 } else if (setting instanceof BooleanSetting) {
                     settingObject.addProperty("value", (Boolean) setting.getValue());

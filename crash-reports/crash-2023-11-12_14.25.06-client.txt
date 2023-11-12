@@ -1,0 +1,163 @@
+---- Minecraft Crash Report ----
+// Why did you do that?
+
+Time: 12/11/23 2:25 PM
+Description: Rendering screen
+
+javax.net.ssl.SSLException: Connection reset
+	at sun.security.ssl.Alert.createSSLException(Alert.java:127)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:348)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:291)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:286)
+	at sun.security.ssl.SSLTransport.decode(SSLTransport.java:142)
+	at sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1423)
+	at sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1329)
+	at sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:444)
+	at sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:415)
+	at sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:559)
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:197)
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1577)
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1505)
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:268)
+	at java.net.URL.openStream(URL.java:1093)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:894)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:848)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:833)
+	at club.aetherium.api.util.impl.general.WeatherUtil.getWindSpeed(WeatherUtil.java:70)
+	at club.aetherium.client.ui.screen.clickgui.page.screen.home.widget.impl.WeatherWidget.renderElement(WeatherWidget.java:37)
+	at club.aetherium.client.ui.screen.clickgui.page.screen.home.HomeScreen.renderUI(HomeScreen.java:22)
+	at club.aetherium.client.ui.screen.clickgui.ClickGUI.renderUI(ClickGUI.java:125)
+	at club.aetherium.client.ui.framework.UIScreen.lambda$drawScreen$0(UIScreen.java:46)
+	at club.aetherium.api.nanovg.NanoVGHelper.render(NanoVGHelper.java:53)
+	at club.aetherium.client.ui.framework.UIScreen.drawScreen(UIScreen.java:46)
+	at net.minecraft.client.renderer.EntityRenderer.updateCameraAndRender(EntityRenderer.java:1156)
+	at net.minecraft.client.Minecraft.runGameLoop(Minecraft.java:1087)
+	at net.minecraft.client.Minecraft.run(Minecraft.java:378)
+	at net.minecraft.client.main.Main.main(Main.java:113)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at net.minecraft.launchwrapper.Launch.launch(Launch.java:159)
+	at net.minecraft.launchwrapper.Launch.main(Launch.java:30)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at net.minecraftforge.gradle.GradleStartCommon.launch(GradleStartCommon.java:97)
+	at GradleStart.main(GradleStart.java:26)
+	Suppressed: java.net.SocketException: Connection reset by peer: socket write error
+		at java.net.SocketOutputStream.socketWrite0(Native Method)
+		at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:111)
+		at java.net.SocketOutputStream.write(SocketOutputStream.java:155)
+		at sun.security.ssl.SSLSocketOutputRecord.encodeAlert(SSLSocketOutputRecord.java:81)
+		at sun.security.ssl.TransportContext.fatal(TransportContext.java:379)
+		... 39 more
+Caused by: java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at sun.security.ssl.SSLSocketInputRecord.read(SSLSocketInputRecord.java:476)
+	at sun.security.ssl.SSLSocketInputRecord.readHeader(SSLSocketInputRecord.java:470)
+	at sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:160)
+	at sun.security.ssl.SSLTransport.decode(SSLTransport.java:110)
+	... 36 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Stacktrace:
+	at sun.security.ssl.Alert.createSSLException(Alert.java:127)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:348)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:291)
+	at sun.security.ssl.TransportContext.fatal(TransportContext.java:286)
+	at sun.security.ssl.SSLTransport.decode(SSLTransport.java:142)
+	at sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1423)
+	at sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1329)
+	at sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:444)
+	at sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:415)
+	at sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:559)
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:197)
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1577)
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1505)
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:268)
+	at java.net.URL.openStream(URL.java:1093)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:894)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:848)
+	at org.apache.commons.io.IOUtils.toString(IOUtils.java:833)
+	at club.aetherium.api.util.impl.general.WeatherUtil.getWindSpeed(WeatherUtil.java:70)
+	at club.aetherium.client.ui.screen.clickgui.page.screen.home.widget.impl.WeatherWidget.renderElement(WeatherWidget.java:37)
+	at club.aetherium.client.ui.screen.clickgui.page.screen.home.HomeScreen.renderUI(HomeScreen.java:22)
+	at club.aetherium.client.ui.screen.clickgui.ClickGUI.renderUI(ClickGUI.java:125)
+	at club.aetherium.client.ui.framework.UIScreen.lambda$drawScreen$0(UIScreen.java:46)
+	at club.aetherium.api.nanovg.NanoVGHelper.render(NanoVGHelper.java:53)
+	at club.aetherium.client.ui.framework.UIScreen.drawScreen(UIScreen.java:46)
+
+-- Screen render details --
+Details:
+	Screen name: club.aetherium.client.ui.screen.clickgui.ClickGUI
+	Mouse location: Scaled: (480, 269). Absolute: (960, 540)
+	Screen size: Scaled: (960, 540). Absolute: (1920, 1080). Scale factor of 2
+
+-- Affected level --
+Details:
+	Level name: MpServer
+	All players: 1 total; [EntityPlayerSP['refactoring'/120, l='MpServer', x=-1153.36, y=4.00, z=615.33]]
+	Chunk stats: MultiplayerChunkCache: 225, 225
+	Level seed: 0
+	Level generator: ID 01 - flat, ver 0. Features enabled: false
+	Level generator options: 
+	Level spawn location: -1042.00,4.00,599.00 - World: (-1042,4,599), Chunk: (at 14,0,7 in -66,37; contains blocks -1056,0,592 to -1041,255,607), Region: (-3,1; contains chunks -96,32 to -65,63, blocks -1536,0,512 to -1025,255,1023)
+	Level time: 3147 game time, 3147 day time
+	Level dimension: 0
+	Level storage version: 0x00000 - Unknown?
+	Level weather: Rain time: 0 (now: false), thunder time: 0 (now: false)
+	Level game mode: Game mode: creative (ID 1). Hardcore: false. Cheats: false
+	Forced entities: 61 total; [EntitySlime['Slime'/15616, l='MpServer', x=-1182.05, y=4.00, z=659.77], EntityPlayerSP['refactoring'/120, l='MpServer', x=-1153.36, y=4.00, z=615.33], EntityVillager['Villager'/9, l='MpServer', x=-1223.53, y=4.00, z=550.34], EntitySlime['Slime'/10, l='MpServer', x=-1229.34, y=4.78, z=591.75], EntitySlime['Slime'/11, l='MpServer', x=-1234.34, y=5.16, z=607.31], EntitySlime['Slime'/12, l='MpServer', x=-1228.25, y=4.00, z=626.19], EntitySlime['Slime'/13, l='MpServer', x=-1221.47, y=4.00, z=612.69], EntitySlime['Slime'/14, l='MpServer', x=-1216.44, y=4.00, z=623.56], EntitySlime['Slime'/15, l='MpServer', x=-1224.84, y=4.00, z=638.91], EntitySlime['Slime'/16, l='MpServer', x=-1224.13, y=5.00, z=658.09], EntitySlime['Slime'/17, l='MpServer', x=-1221.47, y=4.00, z=671.72], EntitySlime['Slime'/18, l='MpServer', x=-1225.88, y=4.00, z=649.00], EntitySlime['Slime'/19, l='MpServer', x=-1230.69, y=5.16, z=661.34], EntityVillager['Villager'/27, l='MpServer', x=-1202.28, y=4.00, z=539.72], EntityVillager['Villager'/29, l='MpServer', x=-1214.72, y=4.00, z=554.25], EntitySlime['Slime'/30, l='MpServer', x=-1207.44, y=4.47, z=585.34], EntitySlime['Slime'/31, l='MpServer', x=-1213.09, y=5.00, z=599.06], EntitySlime['Slime'/32, l='MpServer', x=-1208.81, y=4.00, z=649.38], EntitySlime['Slime'/33, l='MpServer', x=-1194.94, y=4.00, z=658.13], EntitySlime['Slime'/34, l='MpServer', x=-1215.97, y=4.00, z=657.69], EntitySlime['Slime'/35, l='MpServer', x=-1207.09, y=4.00, z=650.25], EntitySlime['Slime'/39, l='MpServer', x=-1191.32, y=4.14, z=552.18], EntitySlime['Slime'/40, l='MpServer', x=-1202.25, y=5.00, z=577.72], EntitySlime['Slime'/41, l='MpServer', x=-1176.75, y=5.00, z=578.69], EntitySlime['Slime'/42, l='MpServer', x=-1182.81, y=4.41, z=653.25], EntitySlime['Slime'/44, l='MpServer', x=-1180.56, y=4.00, z=566.09], EntitySlime['Slime'/45, l='MpServer', x=-1178.72, y=5.00, z=629.47], EntitySlime['Slime'/46, l='MpServer', x=-1180.22, y=5.22, z=639.34], EntitySlime['Slime'/47, l='MpServer', x=-1185.17, y=4.27, z=637.94], EntitySheep['Sheep'/49, l='MpServer', x=-1178.53, y=4.00, z=696.75], EntitySheep['Sheep'/50, l='MpServer', x=-1182.50, y=4.00, z=690.50], EntitySheep['Sheep'/51, l='MpServer', x=-1177.63, y=4.00, z=697.94], EntitySlime['Slime'/52, l='MpServer', x=-1155.44, y=4.00, z=596.56], EntitySlime['Slime'/53, l='MpServer', x=-1167.19, y=4.00, z=611.31], EntitySlime['Slime'/54, l='MpServer', x=-1162.47, y=4.47, z=657.63], EntitySlime['Slime'/55, l='MpServer', x=-1153.72, y=4.00, z=657.06], EntitySlime['Slime'/56, l='MpServer', x=-1162.69, y=5.00, z=663.19], EntitySlime['Slime'/57, l='MpServer', x=-1165.06, y=5.22, z=661.03], EntitySlime['Slime'/58, l='MpServer', x=-1150.44, y=4.00, z=664.53], EntitySlime['Slime'/59, l='MpServer', x=-1151.31, y=4.00, z=670.25], EntitySlime['Slime'/66, l='MpServer', x=-1133.15, y=4.14, z=652.84], EntitySlime['Slime'/67, l='MpServer', x=-1127.69, y=5.00, z=665.66], EntitySlime['Slime'/68, l='MpServer', x=-1130.41, y=4.14, z=654.31], EntityChicken['Chicken'/69, l='MpServer', x=-1138.38, y=4.00, z=692.38], EntitySlime['Slime'/70, l='MpServer', x=-1135.63, y=4.00, z=691.50], EntitySlime['Slime'/71, l='MpServer', x=-1128.34, y=4.00, z=672.63], EntitySlime['Slime'/72, l='MpServer', x=-1141.56, y=4.00, z=697.50], EntityRabbit['Rabbit'/77, l='MpServer', x=-1107.47, y=4.00, z=633.06], EntityRabbit['Rabbit'/78, l='MpServer', x=-1096.84, y=4.00, z=641.53], EntitySlime['Slime'/79, l='MpServer', x=-1118.47, y=4.78, z=659.28], EntityChicken['Chicken'/80, l='MpServer', x=-1124.38, y=4.00, z=668.44], EntityRabbit['Rabbit'/81, l='MpServer', x=-1102.66, y=4.00, z=632.34], EntityRabbit['Rabbit'/82, l='MpServer', x=-1097.56, y=4.00, z=635.72], EntityChicken['Chicken'/83, l='MpServer', x=-1092.50, y=4.00, z=669.50], EntityChicken['Chicken'/84, l='MpServer', x=-1094.38, y=4.00, z=669.66], EntityChicken['Chicken'/85, l='MpServer', x=-1100.38, y=4.00, z=677.41], EntitySlime['Slime'/86, l='MpServer', x=-1094.31, y=4.00, z=682.97], EntitySlime['Slime'/88, l='MpServer', x=-1094.84, y=5.16, z=553.22], EntitySlime['Slime'/89, l='MpServer', x=-1078.00, y=4.00, z=595.00], EntityChicken['Chicken'/90, l='MpServer', x=-1086.63, y=4.00, z=663.41], EntitySlime['Slime'/91, l='MpServer', x=-1078.22, y=4.00, z=683.84]]
+	Retry entities: 0 total; []
+	Server brand: vanilla
+	Server type: Integrated singleplayer server
+Stacktrace:
+	at net.minecraft.client.multiplayer.WorldClient.addWorldInfoToCrashReport(WorldClient.java:379)
+	at net.minecraft.client.Minecraft.addGraphicsAndWorldToCrashReport(Minecraft.java:2699)
+	at net.minecraft.client.Minecraft.run(Minecraft.java:399)
+	at net.minecraft.client.main.Main.main(Main.java:113)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at net.minecraft.launchwrapper.Launch.launch(Launch.java:159)
+	at net.minecraft.launchwrapper.Launch.main(Launch.java:30)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at net.minecraftforge.gradle.GradleStartCommon.launch(GradleStartCommon.java:97)
+	at GradleStart.main(GradleStart.java:26)
+
+-- System Details --
+Details:
+	Minecraft Version: 1.8.9
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 1.8.0_362, Azul Systems, Inc.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Azul Systems, Inc.
+	Memory: 145158840 bytes (138 MB) / 691011584 bytes (659 MB) up to 1398276096 bytes (1333 MB)
+	JVM Flags: 0 total; 
+	IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
+	Launched Version: AetheriumClient
+	LWJGL: 2.9.4
+	OpenGL: NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2 GL version 4.6.0 NVIDIA 536.67, NVIDIA Corporation
+	GL Caps: Using GL 1.3 multitexturing.
+Using GL 1.3 texture combiners.
+Using framebuffer objects because OpenGL 3.0 is supported and separate blending is supported.
+Shaders are available because OpenGL 2.1 is supported.
+VBOs are available because OpenGL 1.5 is supported.
+
+	Using VBOs: Yes
+	Is Modded: Very likely; Jar signature invalidated
+	Type: Client (map_client.txt)
+	Resource Packs: 
+	Current Language: ~~ERROR~~ NullPointerException: null
+	Profiler Position: N/A (disabled)
+	CPU: 12x AMD Ryzen 5 5600H with Radeon Graphics 

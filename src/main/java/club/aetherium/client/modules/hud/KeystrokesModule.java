@@ -7,12 +7,17 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
+import club.aetherium.api.util.impl.render.GLUtil;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.GlStateManager;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
@@ -142,32 +147,19 @@ public class KeystrokesModule extends Module {
 
         for (Key key : mode.getKeys()) {
             String keyName = key.getName();
+            NanoVGWrapper.startFrame();
 
             float centerX = getBounding().getX() + key.getX() + key.getWidth() / 2;
             float centerY = getBounding().getY() + key.getY() + key.getHeight() / 2;
 
-
-            NanoVGHelper.getInstance().drawRoundedGradient(
-                    getBounding().getX() + key.getX() - 0.5F,
-                    getBounding().getY() + key.getY() - 0.5F,
-                    key.getWidth(),
-                    key.getHeight(),
-                    10,
-                    AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2()
-            );
-
-            NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), key.animation[2].getValue());
-
-            NanoVGHelper.getInstance().drawRoundedRect(
+            NanoVGHelper.getInstance().drawRect(
                     (int) (centerX - key.animation[0].getValue() / 2),
                     (int) (centerY - key.animation[1].getValue() / 2),
                     (int) (key.animation[0].getValue()),
                     (int) (key.animation[1].getValue()),
-                    10,
                     ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
             );
 
-            NanoVG.nvgGlobalAlpha(NanoVGWrapper.getVg(), 1);
 
             NanoVGHelper.getInstance().drawString(
                     FontStorage.REGULAR,
@@ -181,14 +173,35 @@ public class KeystrokesModule extends Module {
 
 
             if(key.isDown()) {
-                key.animation[0].setAnimation(key.getWidth(), 28);
-                key.animation[1].setAnimation(key.getHeight(), 28);
+                key.animation[0].setAnimation(key.getWidth(), 20);
+                key.animation[1].setAnimation(key.getHeight(), 20);
                 key.animation[2].setAnimation(1, 28);
             } else {
-                key.animation[0].setAnimation(0, 28);
-                key.animation[1].setAnimation(0, 28);
-                key.animation[2].setAnimation(0, 28);
+                key.animation[0].setAnimation(0, 20);
+                key.animation[1].setAnimation(0, 20);
+                key.animation[2].setAnimation(0, 10);
             }
+            NanoVGWrapper.endFrame();
+        }
+    }
+
+    @Subscribe
+    public void onBlur(Blur2D event) {
+
+        for (Key key : mode.getKeys()) {
+            float scaleFactor = 1;
+            getBounding().setW(mode.getTotalWidth());
+            getBounding().setH(mode.getTotalHeight());
+
+            int x = (int) ((getBounding().getX() + key.getX()) / scaleFactor);
+            int y = (int) ((getBounding().getY() + key.getY()) / scaleFactor);
+            int width = (int) (key.getWidth() / scaleFactor);
+            int height = (int) (key.getHeight() / scaleFactor);
+            GlStateManager.pushMatrix();
+            ScaledResolution window = new ScaledResolution(mc);
+            GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+            Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
+            GlStateManager.popMatrix();
         }
     }
 }
