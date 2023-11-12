@@ -89,9 +89,10 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'
     compile('org.spongepowered:mixin:0.7.11-SNAPSHOT')
     impl fileTree(dir: "libs", include: ['*.jar'])
-    embed fileTree(dir: "libs", include: "OptiFine-1.8.9_HD_U_I7.jar")
+    embed fileTree(dir: "libs", include: "jcef.jar")
     impl 'com.github.CuteNyami:DiscordIPC-Buttons:main'
     impl 'com.github.LabyStudio:java-spotify-api:+:all'
+    impl 'com.labymedia:ultralight-java-base:0.4.12'
 }
 
 mixin {
