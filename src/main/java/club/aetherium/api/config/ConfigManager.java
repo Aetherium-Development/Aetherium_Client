@@ -1,12 +1,14 @@
 package club.aetherium.api.config;
 
+import club.aetherium.api.setting.Setting;
+import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.client.AetheriumClient;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
+
+import java.awt.*;
 import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -94,6 +96,29 @@ public final class ConfigManager {
             } else {
                 object.addProperty("selected", "default");
             }
+
+            JsonArray settingsArray = new JsonArray();
+            for (Setting<?> setting : AetheriumClient.getInstance().getSettings().getSettings().values()) {
+                JsonObject settingObject = new JsonObject();
+                settingObject.addProperty("name", setting.getName());
+
+                if (setting instanceof FloatSetting) {
+                    settingObject.addProperty("value", (Number) setting.getValue());
+                } else if (setting instanceof ColorSetting) {
+                    boolean chroma = ((ColorSetting) setting).isChroma();
+                    settingObject.addProperty("chroma", chroma);
+
+                    ((ColorSetting) setting).setChroma(false);
+                    settingObject.addProperty("value", ((ColorSetting)setting).getValue().getRGB());
+                    settingObject.addProperty("alpha", ((ColorSetting)setting).getAlpha());
+                    ((ColorSetting) setting).setChroma(chroma);
+                } else if (setting instanceof BooleanSetting) {
+                    settingObject.addProperty("value", (Boolean) setting.getValue());
+                }
+
+                settingsArray.add(settingObject);
+            }
+            object.add("options", settingsArray);
             object.addProperty("accent-theme", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getName());
             object.addProperty("primary-theme", AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().name());
             writer.println(PRETTY_GSON.toJson(object));
@@ -118,13 +143,13 @@ public final class ConfigManager {
      * Load existing profiles and their configurations.
      */
     public void load() {
-        File dir = new File(System.getProperty("user.home"), ".aetherium/profiles");
+        File dir = new File(System.getProperty("user.home"), ".aetherium/settings");
         if (!dir.exists()) {
             dir.mkdirs();
             return;
         }
 
-        File settingsFile = new File(dir.getParentFile(), "settings.json");
+        File settingsFile = new File(dir, "settings.json");
         if (!settingsFile.exists()) {
             try {
                 settingsFile.createNewFile();
@@ -135,6 +160,43 @@ public final class ConfigManager {
             try (BufferedReader reader = new BufferedReader(new FileReader(settingsFile))) {
                 JsonObject object = new JsonParser().parse(reader).getAsJsonObject();
                 this.activeProfileName = object.get("selected").getAsString();
+
+                JsonArray settingsArray = object.get("options").getAsJsonArray();
+                for (JsonElement settingElement : settingsArray) {
+                    JsonObject settingObject = settingElement.getAsJsonObject();
+                    String settingName = settingObject.get("name").getAsString();
+                    Setting<?> setting = AetheriumClient.getInstance().getSettings().getSettings().get(settingName);
+
+                    if (setting == null) {
+                        continue;
+                    }
+
+                    JsonElement value = settingObject.get("value");
+
+                    if (value == null || value.isJsonNull()) {
+                        continue;
+                    }
+
+                    if (setting instanceof FloatSetting) {
+                        ((FloatSetting) setting).setValue(value.getAsFloat());
+                    } else if (setting instanceof ColorSetting) {
+                        ((ColorSetting) setting).setValue(new Color(value.getAsInt(), true));
+
+                        JsonElement chromaElement = settingObject.get("chroma");
+                        JsonElement ap = settingObject.get("alpha");
+
+                        if (chromaElement != null && !chromaElement.isJsonNull()) {
+                            ((ColorSetting) setting).setChroma(chromaElement.getAsBoolean());
+                        }
+
+                        if (ap != null && !ap.isJsonNull()) {
+                            ((ColorSetting) setting).setAlpha(settingObject.get("alpha").getAsInt());
+                        }
+                    } else if (setting instanceof BooleanSetting) {
+                        ((BooleanSetting) setting).setValue(value.getAsBoolean());
+                    }
+                }
+
 
                 AetheriumClient.getInstance().getThemeManager().setAccentTheme(AetheriumClient.getInstance().getThemeManager().getAccents().get(object.get("accent-theme").getAsString()));
                 AetheriumClient.getInstance().getThemeManager().setPrimaryTheme(PrimaryTheme.valueOf(object.get("primary-theme").getAsString()));

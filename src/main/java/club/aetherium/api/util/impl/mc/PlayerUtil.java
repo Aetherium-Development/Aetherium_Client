@@ -33,11 +33,13 @@ public class PlayerUtil implements Utility {
     public static int countHealingPotions() {
         int count = 0;
 
-        for (ItemStack itemStack : mc.thePlayer.inventory.mainInventory) {
-            if (itemStack.getItem() instanceof ItemPotion) {
-                for (PotionEffect potionEffect : ((ItemPotion) itemStack.getItem()).getEffects(itemStack)) {
-                    if (potionEffect.getPotionID()  == Potion.heal.id) {
-                        count++;
+        if(mc.thePlayer != null && mc.thePlayer.inventory != null && mc.thePlayer.inventory.mainInventory != null) {
+            for (ItemStack itemStack : mc.thePlayer.inventory.mainInventory) {
+                if (itemStack.getItem() instanceof ItemPotion) {
+                    for (PotionEffect potionEffect : ((ItemPotion) itemStack.getItem()).getEffects(itemStack)) {
+                        if (potionEffect.getPotionID()  == Potion.heal.id) {
+                            count++;
+                        }
                     }
                 }
             }
