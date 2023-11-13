@@ -36,11 +36,6 @@ public abstract class RenderMixin<T extends Entity> {
 
     @Shadow public abstract FontRenderer getFontRendererFromRenderManager();
 
-    @Inject(method = "canRenderName", at = @At("HEAD"), cancellable = true)
-    private void canRenderName(T entity, CallbackInfoReturnable<Boolean> ci) {
-        ci.setReturnValue(true);
-    }
-
     /**
      * @author ref
      * @reason ref

@@ -62,6 +62,7 @@ public class ModuleManager {
         addModule(new EntityCullingModule());
         addModule(new HitDelayFixModule());
         addModule(new NoHurtCameraModule());
+        addModule(new TNTTimerModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
