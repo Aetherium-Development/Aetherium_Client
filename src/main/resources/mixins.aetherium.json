@@ -16,6 +16,7 @@
     "IShaderGroupMixin",
     "ItemRendererMixin",
     "MinecraftMixin",
+    "RenderEntityItemMixin",
     "RendererLivingEntityMixin",
     "RenderGlobalMixin",
     "RenderManagerMixin",
