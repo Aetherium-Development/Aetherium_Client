@@ -5,6 +5,8 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.misc.WindowedFullscreenModule;
 import club.aetherium.client.modules.misc.FreelookModule;
+import club.aetherium.client.modules.multiplayer.AutoFriendModule;
+import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
 
@@ -52,6 +54,9 @@ public class ModuleManager {
         addModule(new ArmorStatusModule());
         addModule(new HackOverlayModule());
         addModule(new OldAnimationsModule());
+        addModule(new ChatModule());
+        addModule(new AutoGLHFModule());
+        addModule(new AutoFriendModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
