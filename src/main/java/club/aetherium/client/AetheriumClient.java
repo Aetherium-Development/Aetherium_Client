@@ -72,6 +72,8 @@ import java.awt.*;
         settings.addSetting(new ColorSetting("Mods Text Color", new Color(255, 255, 255)));
         settings.addSetting(new BooleanSetting("Modern Font", true));
         settings.addSetting(new BooleanSetting("Blur", true));
+        settings.addSetting(new BooleanSetting("Better GUI", true));
+        settings.addSetting(new BooleanSetting("Show own nametag", true));
         settings.addSetting(new FloatSetting("Blur Radius", 10F, 1, 100));
 
         Display.setTitle("Aetherium Client v" + this.getVersion());
