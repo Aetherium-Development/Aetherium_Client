@@ -2,15 +2,14 @@ package club.aetherium.client;
 
 import club.aetherium.api.account.AccountManager;
 import club.aetherium.api.manager.ModuleManager;
-import club.aetherium.api.config.ConfigManager;
 import club.aetherium.api.notification.NotificationManager;
+import club.aetherium.api.profile.ProfileManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
-import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
@@ -18,9 +17,7 @@ import club.aetherium.client.mixin.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
-import club.aetherium.client.ui.screen.modmenu.ModMenu;
 import club.aetherium.socket.SocketClient;
-import club.aetherium.socket.packet.impl.clientbound.LoginPacket;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
@@ -43,7 +40,7 @@ import java.awt.*;
     private ModuleManager moduleManager;
     private ThemeManager themeManager;
     private EventBus eventManager;
-    private ConfigManager configManager;
+    private ProfileManager profileManager;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
@@ -96,12 +93,12 @@ import java.awt.*;
         this.themeManager = new ThemeManager();
         this.moduleManager = new ModuleManager();
         this.clickGUI = new ClickGUI();
-        this.configManager = new ConfigManager();
+        this.profileManager = new ProfileManager();
         this.discordIPC = new DiscordIPC();
         this.accountManager = new AccountManager();
         this.notificationManager = new NotificationManager();
 
-        configManager.load();
+        profileManager.load();
         discordIPC.connect();
 
         eventManager.register(this.moduleManager);
@@ -114,7 +111,7 @@ import java.awt.*;
         Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
             @Override
             public void run() {
-                configManager.saveConfig();
+                profileManager.saveConfig();
                 accountManager.save();
             }
         }));

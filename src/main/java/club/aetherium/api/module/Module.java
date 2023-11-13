@@ -53,7 +53,7 @@ public abstract class Module {
     private final String description = this.getClass().getAnnotation(ModuleMetadata.class).description();
     private final boolean hud = this.getClass().getAnnotation(ModuleMetadata.class).hud();
 
-    private boolean enabled = true, visible = true;
+    private boolean enabled = false, visible = true;
 
     private final Set<Setting<?>> settings;
     private final HashMap<String, Setting<?>> settingsMap = new HashMap<>();

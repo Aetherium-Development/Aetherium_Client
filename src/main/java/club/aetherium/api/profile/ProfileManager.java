@@ -1,4 +1,5 @@
-package club.aetherium.api.config;
+package club.aetherium.api.profile;
+
 
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.BooleanSetting;
@@ -7,6 +8,7 @@ import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.client.AetheriumClient;
 import com.google.gson.*;
+import lombok.Getter;
 
 import java.awt.*;
 import java.io.*;
@@ -14,7 +16,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Logger;
-import lombok.Getter;
 
 /**
  * Manages profiles and their configurations for Aetherium Client.
@@ -24,12 +25,12 @@ import lombok.Getter;
  * @project Aetherium_Client
  */
 @Getter
-public final class ConfigManager {
+public final class ProfileManager {
     public static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    private final Map<String, AetheriumConfig> loadedProfiles = new HashMap<>();
+    private final Map<String, Profile> loadedProfiles = new HashMap<>();
 
-    private AetheriumConfig activeProfile;
+    private Profile activeProfile;
 
     private String activeProfileName;
 
@@ -38,7 +39,7 @@ public final class ConfigManager {
      * @param name The name of the profile to load.
      */
     public void loadProfile(String name) {
-        AetheriumConfig profile = this.loadedProfiles.get(name.toLowerCase());
+        Profile profile = this.loadedProfiles.get(name.toLowerCase());
         if (profile == null) {
             Logger.getGlobal().severe("Invalid profile supplied when loading profile (" + name + ")");
             return;
@@ -59,8 +60,8 @@ public final class ConfigManager {
      * @param name The name of the new profile.
      * @return The newly created profile.
      */
-    public AetheriumConfig createProfile(String name) {
-        AetheriumConfig profile = new AetheriumConfig(name);
+    public Profile createProfile(String name) {
+        Profile profile = new Profile(name);
         profile.save();
 
         this.activeProfileName = profile.getName();
@@ -218,7 +219,7 @@ public final class ConfigManager {
                 continue;
             }
 
-            AetheriumConfig profile = new AetheriumConfig(name);
+            Profile profile = new Profile(name);
             this.loadedProfiles.put(name.toLowerCase(), profile);
 
             if (name.equalsIgnoreCase(this.activeProfileName)) {
