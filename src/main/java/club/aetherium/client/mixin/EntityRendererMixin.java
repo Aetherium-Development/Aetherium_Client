@@ -4,6 +4,7 @@ import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
+import dev.tr7zw.entityculling.access.EntityRendererInter;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;
@@ -35,7 +36,7 @@ import java.util.List;
  * @project Aetherium_Client
  */
 @Mixin(EntityRenderer.class)
-public abstract class EntityRendererMixin {
+public abstract class EntityRendererMixin<T extends Entity> implements EntityRendererInter<T> {
     @Shadow
     private float thirdPersonDistance;
     @Shadow
@@ -46,6 +47,7 @@ public abstract class EntityRendererMixin {
     private ShaderGroup theShaderGroup;
     @Shadow
     private boolean useShader;
+
 
     /**
      * @author refactoring

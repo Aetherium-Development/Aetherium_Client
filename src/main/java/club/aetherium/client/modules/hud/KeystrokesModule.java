@@ -141,8 +141,9 @@ public class KeystrokesModule extends Module {
 
     @Subscribe
     public void onRender2D(Render2D event) {
-        try {
+        if(!isEnabled()) return;
 
+        try {
             Minecraft mc = Minecraft.getMinecraft();
 
             getBounding().setW(mode.getTotalWidth());
