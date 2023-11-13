@@ -25,6 +25,7 @@
     "RenderGlobalMixin",
     "RenderManagerMixin",
     "RenderMixin",
+    "RenderTNTPrimedMixin",
     "TileEntitySkullRendererMixin",
     "WorldInfoMixin"
   ]
