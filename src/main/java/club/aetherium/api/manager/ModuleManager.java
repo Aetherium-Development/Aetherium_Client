@@ -51,6 +51,7 @@ public class ModuleManager {
         addModule(new AutoTipModule());
         addModule(new ArmorStatusModule());
         addModule(new HackOverlayModule());
+        addModule(new OldAnimationsModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());

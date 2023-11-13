@@ -2,6 +2,7 @@ package club.aetherium.client.mixin;
 
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.player.HitColorModule;
+import club.aetherium.client.modules.player.OldAnimationsModule;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +15,10 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  */
 @Mixin(RendererLivingEntity.class)
 public class RendererLivingEntityMixin {
+    @ModifyArg(method = { "renderLayers" }, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/RendererLivingEntity;setBrightness(Lnet/minecraft/entity/EntityLivingBase;FZ)Z"))
+    private boolean combineTextures(final boolean shouldCombine) {
+        return (OldAnimationsModule.instance.isEnabled() && OldAnimationsModule.instance.damage.getValue()) || shouldCombine;
+    }
 
     private boolean isHitColorEnabled() {
         return AetheriumClient.getInstance().getModuleManager().getModule("Hit Color").isEnabled();
