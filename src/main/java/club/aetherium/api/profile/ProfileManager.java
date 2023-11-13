@@ -1,18 +1,21 @@
-package club.aetherium.api.config;
+package club.aetherium.api.profile;
 
+
+import club.aetherium.api.setting.Setting;
+import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.client.AetheriumClient;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
+import lombok.Getter;
+
+import java.awt.*;
 import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Logger;
-import lombok.Getter;
 
 /**
  * Manages profiles and their configurations for Aetherium Client.
@@ -22,12 +25,12 @@ import lombok.Getter;
  * @project Aetherium_Client
  */
 @Getter
-public final class ConfigManager {
+public final class ProfileManager {
     public static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    private final Map<String, AetheriumConfig> loadedProfiles = new HashMap<>();
+    private final Map<String, Profile> loadedProfiles = new HashMap<>();
 
-    private AetheriumConfig activeProfile;
+    private Profile activeProfile;
 
     private String activeProfileName;
 
@@ -36,7 +39,8 @@ public final class ConfigManager {
      * @param name The name of the profile to load.
      */
     public void loadProfile(String name) {
-        AetheriumConfig profile = this.loadedProfiles.get(name.toLowerCase());
+        Profile profile = this.loadedProfiles.get(name.toLowerCase());
+
         if (profile == null) {
             Logger.getGlobal().severe("Invalid profile supplied when loading profile (" + name + ")");
             return;
@@ -57,8 +61,8 @@ public final class ConfigManager {
      * @param name The name of the new profile.
      * @return The newly created profile.
      */
-    public AetheriumConfig createProfile(String name) {
-        AetheriumConfig profile = new AetheriumConfig(name);
+    public Profile createProfile(String name) {
+        Profile profile = new Profile(name);
         profile.save();
 
         this.activeProfileName = profile.getName();
@@ -73,7 +77,7 @@ public final class ConfigManager {
      * Save the settings to a JSON file.
      */
     public void saveSettings() {
-        File dir = new File(System.getProperty("user.home"), ".aetherium");
+        File dir = new File(System.getProperty("user.home"), ".aetherium"  + File.separator + "settings");
         if (!dir.exists()) {
             dir.mkdirs();
         }
@@ -94,6 +98,29 @@ public final class ConfigManager {
             } else {
                 object.addProperty("selected", "default");
             }
+
+            JsonArray settingsArray = new JsonArray();
+            for (Setting<?> setting : AetheriumClient.getInstance().getSettings().getSettings().values()) {
+                JsonObject settingObject = new JsonObject();
+                settingObject.addProperty("name", setting.getName());
+
+                if (setting instanceof FloatSetting) {
+                    settingObject.addProperty("value", (Number) setting.getValue());
+                } else if (setting instanceof ColorSetting) {
+                    boolean chroma = ((ColorSetting) setting).isChroma();
+                    settingObject.addProperty("chroma", chroma);
+
+                    ((ColorSetting) setting).setChroma(false);
+                    settingObject.addProperty("value", ((ColorSetting)setting).getValue().getRGB());
+                    settingObject.addProperty("alpha", ((ColorSetting)setting).getAlpha());
+                    ((ColorSetting) setting).setChroma(chroma);
+                } else if (setting instanceof BooleanSetting) {
+                    settingObject.addProperty("value", (Boolean) setting.getValue());
+                }
+
+                settingsArray.add(settingObject);
+            }
+            object.add("options", settingsArray);
             object.addProperty("accent-theme", AetheriumClient.getInstance().getThemeManager().getAccentTheme().getName());
             object.addProperty("primary-theme", AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().name());
             writer.println(PRETTY_GSON.toJson(object));
@@ -118,13 +145,13 @@ public final class ConfigManager {
      * Load existing profiles and their configurations.
      */
     public void load() {
-        File dir = new File(System.getProperty("user.home"), ".aetherium/profiles");
+        File dir = new File(System.getProperty("user.home"), ".aetherium/settings");
         if (!dir.exists()) {
             dir.mkdirs();
             return;
         }
 
-        File settingsFile = new File(dir.getParentFile(), "settings.json");
+        File settingsFile = new File(dir, "settings.json");
         if (!settingsFile.exists()) {
             try {
                 settingsFile.createNewFile();
@@ -136,6 +163,43 @@ public final class ConfigManager {
                 JsonObject object = new JsonParser().parse(reader).getAsJsonObject();
                 this.activeProfileName = object.get("selected").getAsString();
 
+                JsonArray settingsArray = object.get("options").getAsJsonArray();
+                for (JsonElement settingElement : settingsArray) {
+                    JsonObject settingObject = settingElement.getAsJsonObject();
+                    String settingName = settingObject.get("name").getAsString();
+                    Setting<?> setting = AetheriumClient.getInstance().getSettings().getSettings().get(settingName);
+
+                    if (setting == null) {
+                        continue;
+                    }
+
+                    JsonElement value = settingObject.get("value");
+
+                    if (value == null || value.isJsonNull()) {
+                        continue;
+                    }
+
+                    if (setting instanceof FloatSetting) {
+                        ((FloatSetting) setting).setValue(value.getAsFloat());
+                    } else if (setting instanceof ColorSetting) {
+                        ((ColorSetting) setting).setValue(new Color(value.getAsInt(), true));
+
+                        JsonElement chromaElement = settingObject.get("chroma");
+                        JsonElement ap = settingObject.get("alpha");
+
+                        if (chromaElement != null && !chromaElement.isJsonNull()) {
+                            ((ColorSetting) setting).setChroma(chromaElement.getAsBoolean());
+                        }
+
+                        if (ap != null && !ap.isJsonNull()) {
+                            ((ColorSetting) setting).setAlpha(settingObject.get("alpha").getAsInt());
+                        }
+                    } else if (setting instanceof BooleanSetting) {
+                        ((BooleanSetting) setting).setValue(value.getAsBoolean());
+                    }
+                }
+
+
                 AetheriumClient.getInstance().getThemeManager().setAccentTheme(AetheriumClient.getInstance().getThemeManager().getAccents().get(object.get("accent-theme").getAsString()));
                 AetheriumClient.getInstance().getThemeManager().setPrimaryTheme(PrimaryTheme.valueOf(object.get("primary-theme").getAsString()));
             } catch (IOException e) {
@@ -146,7 +210,7 @@ public final class ConfigManager {
             }
         }
 
-        for (File file : Objects.requireNonNull(dir.listFiles())) {
+        for (File file : Objects.requireNonNull(new File(dir, "profiles").listFiles())) {
             if (!file.getName().endsWith(".json")) {
                 continue;
             }
@@ -156,11 +220,13 @@ public final class ConfigManager {
                 continue;
             }
 
-            AetheriumConfig profile = new AetheriumConfig(name);
+            Profile profile = new Profile(name);
+
             this.loadedProfiles.put(name.toLowerCase(), profile);
 
             if (name.equalsIgnoreCase(this.activeProfileName)) {
                 this.activeProfile = profile;
+
                 profile.load();
             }
         }

@@ -3,7 +3,9 @@ package club.aetherium.client.modules.multiplayer;
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.util.impl.general.SoundUtil;
 import com.google.common.eventbus.Subscribe;
+import net.minecraft.client.Minecraft;
 
 /**
  * AutoGG Module
@@ -21,7 +23,11 @@ public class MentionModule extends Module {
     @Subscribe
     public void onChat(PlayerEvent.Chat ev) {
         if (this.isEnabled()) {
+            String[] messageParts = ev.getMessage().getUnformattedText().split(" ", 2);
 
+            if (messageParts.length > 1 && messageParts[1].contains(Minecraft.getMinecraft().getSession().getUsername())) {
+                SoundUtil.ring();
+            }
         }
     }
 }

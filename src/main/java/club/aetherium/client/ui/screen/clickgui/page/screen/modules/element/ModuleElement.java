@@ -1,4 +1,4 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen.settings.element;
+package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.pos.Bounding;
@@ -11,7 +11,7 @@ import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
-import club.aetherium.client.ui.screen.clickgui.page.screen.settings.SettingsScreen;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 
@@ -67,7 +67,7 @@ public class ModuleElement extends UIElement {
         }
 
         if(PositionUtil.isRectHovered(bounding1.getX(), bounding1.getY(), bounding1.getW(), bounding1.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
-            ((SettingsScreen)Page.SETTINGS.getScreen()).setSelectedModule(parent);
+            ((ModulesScreen)Page.MODULES.getScreen()).setSelectedModule(parent);
         }
     }
 

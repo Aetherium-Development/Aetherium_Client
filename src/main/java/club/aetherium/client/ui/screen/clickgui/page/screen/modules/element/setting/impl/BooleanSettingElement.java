@@ -1,11 +1,11 @@
-package club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.impl;
+package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.ui.screen.clickgui.page.screen.settings.element.setting.SettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
 import org.lwjgl.nanovg.NanoVG;
 
 /**

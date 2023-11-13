@@ -4,19 +4,26 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
+import club.aetherium.api.util.impl.render.GLUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
 import com.google.common.collect.Sets;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.shader.Framebuffer;
+import org.lwjgl.nanovg.NVGLUFramebuffer;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
@@ -46,7 +53,7 @@ public abstract class Module {
     private final String description = this.getClass().getAnnotation(ModuleMetadata.class).description();
     private final boolean hud = this.getClass().getAnnotation(ModuleMetadata.class).hud();
 
-    private boolean enabled = true, visible = true;
+    private boolean enabled = false, visible = true;
 
     private final Set<Setting<?>> settings;
     private final HashMap<String, Setting<?>> settingsMap = new HashMap<>();
@@ -91,17 +98,21 @@ public abstract class Module {
 //        }
 
         if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
-            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            } else {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 35, getText()) + 30);
+            }
         }
 
 
-//        if(getBooleanSetting("Background").getValue()) {
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
             NanoVGHelper.getInstance().render((vg) -> {
-                NanoVGHelper.getInstance().drawRoundedGradient(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10,
-                        AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
-                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, new Color(255, 255, 255));
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
             });
-//        }
+        } else {
+            TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 21, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+        }
 
 //        if(getBooleanSetting("Background").getValue()) {
 //            NanoVGHelper.getInstance().render((vg) -> {
@@ -110,6 +121,33 @@ public abstract class Module {
 //        }
 //
 //        TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 24, getColorSetting("Foreground Color").getValue());
+    }
+
+
+    @Subscribe
+    public void onBlur(Blur2D event) {
+        if (!enabled) return;
+        if (!visible) return;
+        if (!hud) return;
+        if (getText().equals("0")) return;
+
+        bounding.setW(170);
+        bounding.setH(45);
+
+        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
+            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+        }
+
+        float scaleFactor = 1;
+        int x = (int) ((getBounding().getX()) / scaleFactor);
+        int y = (int) ((getBounding().getY()) / scaleFactor);
+        int width = (int) (getBounding().getW() / scaleFactor);
+        int height = (int) (getBounding().getH() / scaleFactor);
+        GlStateManager.pushMatrix();
+        ScaledResolution window = new ScaledResolution(mc);
+        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+        Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
+        GlStateManager.popMatrix();
     }
 
     public void setEnabled(boolean enabled) {
@@ -131,6 +169,8 @@ public abstract class Module {
     }
 
     public BooleanSetting getBooleanSetting(String name) {
+
+        if(!this.isEnabled()) { return new BooleanSetting("0", false); }
         return (BooleanSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 

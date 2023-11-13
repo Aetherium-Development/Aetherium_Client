@@ -11,8 +11,12 @@ void main() {
     vec3 blr = texture2D(textureIn, gl_TexCoord[0].st).rgb * weights[0];
 
     for (float f = 1.0; f <= radius; f++) {
-        blr += texture2D(textureIn, gl_TexCoord[0].st + f * offset).rgb * (weights[int(abs(f))]);
-        blr += texture2D(textureIn, gl_TexCoord[0].st - f * offset).rgb * (weights[int(abs(f))]);
+        float weight = weights[int(f)];
+        vec2 offsetPos = gl_TexCoord[0].st + f * offset;
+        vec2 offsetNeg = gl_TexCoord[0].st - f * offset;
+
+        blr += texture2D(textureIn, offsetPos).rgb * weight;
+        blr += texture2D(textureIn, offsetNeg).rgb * weight;
     }
 
     gl_FragColor = vec4(blr, 1.0);

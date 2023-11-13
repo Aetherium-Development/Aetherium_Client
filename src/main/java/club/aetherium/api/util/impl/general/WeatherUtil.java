@@ -58,20 +58,24 @@ public class WeatherUtil {
         return str;
     }
 
-    @SneakyThrows
     public static String getWindSpeed() {
-        String latitude = IPUtil.getLatitude();
-        String longitude = IPUtil.getLongitude();
+        try {
+            String latitude = IPUtil.getLatitude();
+            String longitude = IPUtil.getLongitude();
 
-        if (weatherData != null) {
-            System.out.println(weatherData.current.wind_speed_10m + "km/h");
-            return weatherData.current.wind_speed_10m + "km/h";
-        } else {
-            String response = IOUtils.toString(new URI(getWeatherURI(latitude, longitude)));
-            WeatherData weatherData = new Gson().fromJson(response, WeatherData.class);
-            WeatherUtil.weatherData = weatherData;
-            System.out.println(weatherData.current.wind_speed_10m + "km/h");
-            return weatherData.current.wind_speed_10m + "km/h";
+            if (weatherData != null) {
+                System.out.println(weatherData.current.wind_speed_10m + "km/h");
+                return weatherData.current.wind_speed_10m + "km/h";
+            } else {
+                String response = IOUtils.toString(new URI(getWeatherURI(latitude, longitude)));
+                WeatherData weatherData = new Gson().fromJson(response, WeatherData.class);
+                WeatherUtil.weatherData = weatherData;
+                System.out.println(weatherData.current.wind_speed_10m + "km/h");
+                return weatherData.current.wind_speed_10m + "km/h";
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "0km/h";
         }
     }
 }
