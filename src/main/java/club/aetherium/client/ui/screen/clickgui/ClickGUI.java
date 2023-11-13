@@ -15,6 +15,7 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.element.PageSelectorElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
 import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,6 +26,7 @@ import ru.hogoshi.Animation;
 import ru.hogoshi.util.Easings;
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -45,6 +47,15 @@ public class ClickGUI extends UIScreen {
     private SimpleAnimation opacityAnimation = new SimpleAnimation(0);
 
     private boolean dragging = false;
+
+    @Override
+    protected void keyTyped(char typedChar, int keyCode) throws IOException {
+        if(currentPage == Page.MODULES) {
+            ((ModulesScreen)currentPage.getScreen()).key(typedChar, keyCode);
+        }
+
+        super.keyTyped(typedChar, keyCode);
+    }
 
     @Override
     public void initGui() {

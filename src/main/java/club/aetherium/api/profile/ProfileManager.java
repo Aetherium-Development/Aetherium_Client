@@ -40,6 +40,7 @@ public final class ProfileManager {
      */
     public void loadProfile(String name) {
         Profile profile = this.loadedProfiles.get(name.toLowerCase());
+
         if (profile == null) {
             Logger.getGlobal().severe("Invalid profile supplied when loading profile (" + name + ")");
             return;
@@ -209,7 +210,7 @@ public final class ProfileManager {
             }
         }
 
-        for (File file : Objects.requireNonNull(dir.listFiles())) {
+        for (File file : Objects.requireNonNull(new File(dir, "profiles").listFiles())) {
             if (!file.getName().endsWith(".json")) {
                 continue;
             }
@@ -220,10 +221,12 @@ public final class ProfileManager {
             }
 
             Profile profile = new Profile(name);
+
             this.loadedProfiles.put(name.toLowerCase(), profile);
 
             if (name.equalsIgnoreCase(this.activeProfileName)) {
                 this.activeProfile = profile;
+
                 profile.load();
             }
         }

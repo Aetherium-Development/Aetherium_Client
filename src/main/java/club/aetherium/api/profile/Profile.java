@@ -36,9 +36,8 @@ public class Profile {
     public void load() {
         if(!file.exists()) {
             file.createNewFile();
+            save();
         }
-
-        save();
 
         Gson gson = new Gson();
 
