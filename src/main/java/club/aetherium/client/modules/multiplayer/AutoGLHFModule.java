@@ -13,7 +13,7 @@ import javax.swing.*;
  * @date 12-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Auto GLHF", description = "Automatically sends GLHF before a game.", hud = false)
+@ModuleMetadata(name = "Auto GLHF", description = "Automatically sends GLHF before a game in Hypixel.", hud = false)
 public class AutoGLHFModule extends Module {
     private long lastTrigger;
     private boolean shouldSend;

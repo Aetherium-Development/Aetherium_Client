@@ -3,10 +3,12 @@ package club.aetherium.client.mixin;
 import club.aetherium.api.util.impl.render.DisplayUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
+import club.aetherium.client.modules.player.HitDelayFixModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.main.GameConfiguration;
 import net.minecraft.client.resources.DefaultResourcePack;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,6 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.io.IOException;
@@ -53,6 +56,26 @@ public class MinecraftMixin {
         if(AetheriumClient.getInstance() != null) {
             AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
         }
+    }
+
+    @Shadow
+    public int leftClickCounter;
+
+    @Inject(method = "clickMouse", at=@At("HEAD"))
+    public void clickMouse(CallbackInfo info) {
+        //System.out.println("Counter: "+ leftClickCounter);
+        HitDelayFixModule.INSTANCE.registerClick(this.leftClickCounter <= 0);
+    }
+
+    private static final String TARGET = "Lnet/minecraft/client/settings/KeyBinding;setKeyBindState(IZ)V";
+    @Redirect(method="runTick", at=@At(value="INVOKE", target=TARGET))
+    public void runTick_setKeyBindState(int keybind, boolean state) {
+        if(AetheriumClient.getInstance().getModuleManager().getModule(HitDelayFixModule.class).isEnabled() && keybind == -100 && !state) { //left click
+            //System.out.println("resetting left click counter");
+            leftClickCounter = 0;
+        }
+
+        KeyBinding.setKeyBindState(keybind, state);
     }
 
     @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;

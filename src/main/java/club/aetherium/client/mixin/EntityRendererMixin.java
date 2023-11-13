@@ -4,6 +4,7 @@ import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
+import club.aetherium.client.modules.player.NoHurtCameraModule;
 import dev.tr7zw.entityculling.access.EntityRendererInter;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
@@ -48,6 +49,12 @@ public abstract class EntityRendererMixin<T extends Entity> implements EntityRen
     @Shadow
     private boolean useShader;
 
+    @Inject(method = "hurtCameraEffect", at = @At("HEAD"), cancellable = true)
+    private void hurtCameraEffect$HEAD(CallbackInfo ci) {
+        if(AetheriumClient.getInstance().getModuleManager().getModule(NoHurtCameraModule.class).isEnabled()) {
+            ci.cancel();
+        }
+    }
 
     /**
      * @author refactoring

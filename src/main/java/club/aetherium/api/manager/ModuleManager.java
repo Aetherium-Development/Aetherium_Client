@@ -60,6 +60,8 @@ public class ModuleManager {
         addModule(new MentionModule());
         addModule(new ItemPhysicsModule());
         addModule(new EntityCullingModule());
+        addModule(new HitDelayFixModule());
+        addModule(new NoHurtCameraModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
