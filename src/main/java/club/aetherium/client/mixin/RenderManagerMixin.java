@@ -62,14 +62,17 @@ public abstract class RenderManagerMixin {
                                float tickDelta, float p_doRenderEntity_9_, boolean p_doRenderEntity_10_, CallbackInfoReturnable<Boolean> info) {
         Cullable cullable = (Cullable) entity;
         if (!cullable.isForcedVisible() && cullable.isCulled()) {
-            EntityRendererInter<Entity> entityRenderer = (EntityRendererInter) getEntityRenderObject(entity);
-            if (EntityCullingModBase.instance.config.renderNametagsThroughWalls && entityRenderer.shadowShouldShowName(entity)) {
-                entityRenderer.shadowRenderNameTag(entity, p_doRenderEntity_2_, d1, d2);
-                //entityRenderer.doRender(entity, entity.posX, entity.posY, entity.posZ, tickDelta, tickDelta);
+            try {
+                EntityRendererInter<Entity> entityRenderer = (EntityRendererInter) getEntityRenderObject(entity);
+                if (EntityCullingModBase.instance.config.renderNametagsThroughWalls && entityRenderer.shadowShouldShowName(entity)) {
+                    entityRenderer.shadowRenderNameTag(entity, p_doRenderEntity_2_, d1, d2);
+                    //entityRenderer.doRender(entity, entity.posX, entity.posY, entity.posZ, tickDelta, tickDelta);
+                }
+                EntityCullingModBase.instance.skippedEntities++;
+                info.cancel();
+            } catch (Exception e) {
+
             }
-            EntityCullingModBase.instance.skippedEntities++;
-            info.cancel();
-            return;
         }
         EntityCullingModBase.instance.renderedEntities++;
         cullable.setOutOfCamera(false);

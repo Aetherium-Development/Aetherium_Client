@@ -8,11 +8,14 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityArmorStand;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -29,6 +32,17 @@ public class RendererLivingEntityMixin<T extends EntityLivingBase> extends Rende
     @Override
     protected ResourceLocation getEntityTexture(T entity) {
         return null;
+    }
+
+    @Inject(method = "doRender", at = @At("HEAD"), cancellable = true)
+    public void doRender(T entity, double x, double y, double z, float entityYaw, float partialTicks, CallbackInfo ci) {
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Don't render armor stands").getValue() & entity instanceof EntityArmorStand) {
+            ci.cancel();
+        }
+
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Don't render invisible players").getValue() & entity.isInvisible() && entity instanceof EntityPlayer) {
+            ci.cancel();
+        }
     }
 
     @ModifyArg(method = { "renderLayers" }, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/RendererLivingEntity;setBrightness(Lnet/minecraft/entity/EntityLivingBase;FZ)Z"))
