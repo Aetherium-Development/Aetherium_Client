@@ -7,6 +7,7 @@ import club.aetherium.client.modules.misc.WindowedFullscreenModule;
 import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.multiplayer.AutoFriendModule;
 import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
+import club.aetherium.client.modules.multiplayer.MentionModule;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
 
@@ -47,7 +48,6 @@ public class ModuleManager {
         addModule(new HitColorModule());
         addModule(new FullbrightModule());
         addModule(new BlockOutlineModule());
-        addModule(new PotionCounterModule());
         addModule(new SpeedometerModule());
         addModule(new WindowedFullscreenModule());
         addModule(new AutoTipModule());
@@ -57,6 +57,7 @@ public class ModuleManager {
         addModule(new ChatModule());
         addModule(new AutoGLHFModule());
         addModule(new AutoFriendModule());
+        addModule(new MentionModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
