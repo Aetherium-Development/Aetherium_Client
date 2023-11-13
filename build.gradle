@@ -95,6 +95,10 @@ dependencies {
     embed fileTree(dir: "libs", include: "jcef.jar")
     impl 'com.github.CuteNyami:DiscordIPC-Buttons:main'
     impl 'com.github.LabyStudio:java-spotify-api:+:all'
+    impl ("org.languagetool:language-en:4.6") {
+        exclude module: "asm"
+        exclude module: "guava"
+    }
     impl "com.logisticscraft:occlusionculling:0.0.5-SNAPSHOT"
     impl 'com.labymedia:ultralight-java-base:0.4.12'
 }

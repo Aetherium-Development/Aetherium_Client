@@ -10,6 +10,7 @@
     "CullableMixin",
     "DebugHudMixin",
     "EntityRendererMixin",
+    "GuiChatMixin",
     "GuiIngameMixin",
     "GuiMainMenuMixin",
     "GuiNewChatMixin",
