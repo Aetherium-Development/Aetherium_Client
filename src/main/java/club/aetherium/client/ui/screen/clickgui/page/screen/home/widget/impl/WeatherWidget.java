@@ -40,7 +40,7 @@ public class WeatherWidget extends Widget {
 
         if(wind != null) {
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, temp, getX() + 20, getY() + 60 + 80, 27, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, wind, getX() + 20, getY() + 90 + 80, 27, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, wind + " winds", getX() + 20, getY() + 90 + 80, 27, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         } else {
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Loading", getX(), getY(), 27, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         }

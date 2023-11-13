@@ -18,7 +18,7 @@ public class HomeScreen extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         window = new Window(900, 500);
         weatherWidget.setX((int) window.getX() + 80);
-        weatherWidget.setY((int) window.getY() + 80);
+        weatherWidget.setY((int) window.getY() + 60);
         weatherWidget.renderElement(mouseX, mouseY);
     }
 
