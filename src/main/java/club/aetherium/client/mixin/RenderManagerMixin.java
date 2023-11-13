@@ -2,10 +2,14 @@ package club.aetherium.client.mixin;
 
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
+import dev.tr7zw.entityculling.EntityCullingModBase;
+import dev.tr7zw.entityculling.access.Cullable;
+import dev.tr7zw.entityculling.access.EntityRendererInter;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.entity.Entity;
@@ -17,7 +21,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * @author refactoring
@@ -25,7 +32,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * @project aether
  */
 @Mixin(RenderManager.class)
-public class RenderManagerMixin {
+public abstract class RenderManagerMixin {
     @Shadow public World worldObj;
 
     @Shadow public GameSettings options;
@@ -45,6 +52,28 @@ public class RenderManagerMixin {
     @Shadow public double viewerPosY;
 
     @Shadow public double viewerPosZ;
+
+
+    @Shadow
+    public abstract <T extends Entity> Render<T> getEntityRenderObject(Entity p_getEntityRenderObject_1_);
+
+    @Inject(at = @At("HEAD"), method = "doRenderEntity", cancellable = true)
+    public void doRenderEntity(Entity entity, double p_doRenderEntity_2_, double d1, double d2,
+                               float tickDelta, float p_doRenderEntity_9_, boolean p_doRenderEntity_10_, CallbackInfoReturnable<Boolean> info) {
+        Cullable cullable = (Cullable) entity;
+        if (!cullable.isForcedVisible() && cullable.isCulled()) {
+            EntityRendererInter<Entity> entityRenderer = (EntityRendererInter) getEntityRenderObject(entity);
+            if (EntityCullingModBase.instance.config.renderNametagsThroughWalls && entityRenderer.shadowShouldShowName(entity)) {
+                entityRenderer.shadowRenderNameTag(entity, p_doRenderEntity_2_, d1, d2);
+                //entityRenderer.doRender(entity, entity.posX, entity.posY, entity.posZ, tickDelta, tickDelta);
+            }
+            EntityCullingModBase.instance.skippedEntities++;
+            info.cancel();
+            return;
+        }
+        EntityCullingModBase.instance.renderedEntities++;
+        cullable.setOutOfCamera(false);
+    }
 
     /**
      * @author refactoring

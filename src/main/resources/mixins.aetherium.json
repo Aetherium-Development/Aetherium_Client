@@ -6,6 +6,9 @@
   "refmap": "mixins.aetherium.refmap.json",
   "mixins": [
     "AbstractClientPlayerMixin",
+    "BlockEntityRenderDispatcherMixin",
+    "CullableMixin",
+    "DebugHudMixin",
     "EntityRendererMixin",
     "GuiIngameMixin",
     "GuiMainMenuMixin",

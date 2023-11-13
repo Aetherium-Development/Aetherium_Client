@@ -59,6 +59,7 @@ public class ModuleManager {
         addModule(new AutoFriendModule());
         addModule(new MentionModule());
         addModule(new ItemPhysicsModule());
+        addModule(new EntityCullingModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
