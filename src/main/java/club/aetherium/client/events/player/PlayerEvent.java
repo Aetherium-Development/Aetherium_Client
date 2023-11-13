@@ -26,7 +26,7 @@ public class PlayerEvent {
     }
 
     @Getter
-    public static class Chat {
+    public static class Chat extends Event {
         private final IChatComponent message;
         public Chat(IChatComponent message) {
             this.message = message;

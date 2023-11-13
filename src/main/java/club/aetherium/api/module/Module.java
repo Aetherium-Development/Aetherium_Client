@@ -169,6 +169,8 @@ public abstract class Module {
     }
 
     public BooleanSetting getBooleanSetting(String name) {
+
+        if(!this.isEnabled()) { return new BooleanSetting("0", false); }
         return (BooleanSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 

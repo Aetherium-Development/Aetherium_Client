@@ -11,6 +11,7 @@ import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
+import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.mixin.MinecraftMixin;
@@ -67,6 +68,7 @@ import java.awt.*;
         eventManager = new EventBus();
         settings = new AetherSettings();
         eventManager.register(instance);
+        eventManager.register(new ChatInjectHandler());
 
         settings.addSetting(new ColorSetting("Mods Background", new Color(0, 0, 0, 60)));
         settings.addSetting(new ColorSetting("Mods Text Color", new Color(255, 255, 255)));

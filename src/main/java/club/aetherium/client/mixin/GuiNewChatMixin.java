@@ -20,9 +20,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(GuiNewChat.class)
 public class GuiNewChatMixin {
-    @Inject(method = "printChatMessage", at = @At("HEAD"))
+    @Inject(method = "printChatMessage", at = @At("HEAD"), cancellable = true)
     public void printChatMessage(IChatComponent message, CallbackInfo ci) {
-        AetheriumClient.getInstance().getEventManager().post(new PlayerEvent.Chat(message));
+        PlayerEvent.Chat event = new PlayerEvent.Chat(message);
+        AetheriumClient.getInstance().getEventManager().post(event);
+        if(event.isCanceled()) {
+            ci.cancel();
+        }
     }
 
     @Redirect(method = "drawChat", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiNewChat;drawRect(IIIII)V", ordinal = 0))

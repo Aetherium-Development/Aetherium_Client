@@ -17,4 +17,9 @@ public class MathUtil {
     public static int interpolateInt(int oldValue, int newValue, double interpolationValue){
         return interpolate(oldValue, newValue, (float) interpolationValue).intValue();
     }
+
+
+    public static float clamp(float number, float min, float max) {
+        return number < min ? min : Math.min(number, max);
+    }
 }
