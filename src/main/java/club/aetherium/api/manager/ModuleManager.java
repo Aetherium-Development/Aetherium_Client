@@ -58,6 +58,7 @@ public class ModuleManager {
         addModule(new AutoGLHFModule());
         addModule(new AutoFriendModule());
         addModule(new MentionModule());
+        addModule(new ItemPhysicsModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
