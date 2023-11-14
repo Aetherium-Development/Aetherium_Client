@@ -36,42 +36,44 @@ public class Profile {
 
     @SneakyThrows
     public void load() {
-        if(!file.exists()) {
-            file.createNewFile();
-            save();
-        }
+        try {
+            if (!file.exists()) {
+                file.createNewFile();
+                save();
+            }
 
-        Gson gson = new Gson();
+            Gson gson = new Gson();
 
-        JsonObject jsonObject = gson.fromJson(FileUtils.readFileToString(file), JsonObject.class);
+            JsonObject jsonObject = gson.fromJson(FileUtils.readFileToString(file), JsonObject.class);
 
-        jsonObject.get("modules").getAsJsonArray().forEach(jsonElement -> {
-           JsonObject jsonObj = jsonElement.getAsJsonObject();
+            jsonObject.get("modules").getAsJsonArray().forEach(jsonElement -> {
+                JsonObject jsonObj = jsonElement.getAsJsonObject();
 
-           Module m = AetheriumClient.getInstance().getModuleManager().getModule(jsonObj.get("name").getAsString());
-           m.setEnabled(jsonObj.get("enabled").getAsBoolean());
+                Module m = AetheriumClient.getInstance().getModuleManager().getModule(jsonObj.get("name").getAsString());
+                m.setEnabled(jsonObj.get("enabled").getAsBoolean());
 
-           if(m.isHud()) {
-               m.getBounding().setX(jsonObj.get("x").getAsFloat());
-               m.getBounding().setY(jsonObj.get("y").getAsFloat());
-           }
+                if (m.isHud()) {
+                    m.getBounding().setX(jsonObj.get("x").getAsFloat());
+                    m.getBounding().setY(jsonObj.get("y").getAsFloat());
+                }
 
-           jsonObj.get("settings").getAsJsonArray().forEach(jsonElement2 -> {
-               JsonObject jsonElement3 = jsonElement2.getAsJsonObject();
-               Setting s = m.getSettingsMap().get(jsonElement3.get("name").getAsString());
+                jsonObj.get("settings").getAsJsonArray().forEach(jsonElement2 -> {
+                    JsonObject jsonElement3 = jsonElement2.getAsJsonObject();
+                    Setting s = m.getSettingsMap().get(jsonElement3.get("name").getAsString());
 
-               if(s instanceof BooleanSetting) {
-                   ((BooleanSetting) s).setValue(jsonElement3.get("value").getAsBoolean());
-               } else if(s instanceof ColorSetting) {
-                   ((ColorSetting) s).setValue(new Color(jsonElement3.get("value").getAsInt()));
-                   ((ColorSetting) s).setAlpha(jsonElement3.get("alpha").getAsInt());
-               } else if(s instanceof FloatSetting) {
-                   ((FloatSetting) s).setValue(jsonElement3.get("value").getAsFloat());
-               } else if(s instanceof KeybindSetting) {
-                   ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
-               }
-           });
-        });
+                    if (s instanceof BooleanSetting) {
+                        ((BooleanSetting) s).setValue(jsonElement3.get("value").getAsBoolean());
+                    } else if (s instanceof ColorSetting) {
+                        ((ColorSetting) s).setValue(new Color(jsonElement3.get("value").getAsInt()));
+                        ((ColorSetting) s).setAlpha(jsonElement3.get("alpha").getAsInt());
+                    } else if (s instanceof FloatSetting) {
+                        ((FloatSetting) s).setValue(jsonElement3.get("value").getAsFloat());
+                    } else if (s instanceof KeybindSetting) {
+                        ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
+                    }
+                });
+            });
+        } catch (Exception e) {}
     }
 
     @SneakyThrows

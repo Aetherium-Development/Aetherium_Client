@@ -11,7 +11,7 @@ import org.apache.commons.lang3.ArrayUtils;
  */
 public class KeyBindingRegistry implements Utility {
     public static void register(KeyBinding key) {
-        mc.gameSettings.keyBindings = ArrayUtils.add(mc.gameSettings.keyBindings, key);
+//        mc.gameSettings.keyBindings = ArrayUtils.add(mc.gameSettings.keyBindings, key);
     }
 
 }

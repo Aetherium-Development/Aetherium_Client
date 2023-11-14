@@ -157,7 +157,6 @@ public abstract class Module {
     public void onDisable() {}
 
     public void addSetting(Setting<?> setting) {
-        System.out.println(setting.getName());
         this.settingsMap.put(setting.getName(), setting);
         this.settings.add(setting);
     }

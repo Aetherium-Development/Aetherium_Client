@@ -63,6 +63,7 @@ public class ModuleManager {
         addModule(new HitDelayFixModule());
         addModule(new NoHurtCameraModule());
         addModule(new TNTTimerModule());
+        addModule(new ZoomModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());
