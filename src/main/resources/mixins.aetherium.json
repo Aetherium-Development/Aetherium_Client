@@ -9,6 +9,7 @@
     "BlockEntityRenderDispatcherMixin",
     "CullableMixin",
     "DebugHudMixin",
+    "EntityPlayerMixin",
     "EntityRendererMixin",
     "GuiChatMixin",
     "GuiIngameMixin",
