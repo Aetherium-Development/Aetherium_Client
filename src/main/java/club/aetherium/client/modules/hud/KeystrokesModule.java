@@ -32,7 +32,7 @@ import java.awt.*;
  * @project Aetherium_Client
  */
 
-@ModuleMetadata(name = "Keystrokes", description = "Display keystrokes on the screen")
+@ModuleMetadata(name = "Keystrokes", description = "Display the keys you press on the screen")
 public class KeystrokesModule extends Module {
 
     @Override
@@ -198,8 +198,10 @@ public class KeystrokesModule extends Module {
 
     @Subscribe
     public void onBlur(Blur2D event) {
-        try {
+        if(!isEnabled()) return;
 
+
+        try {
             for (Key key : mode.getKeys()) {
                 float scaleFactor = 1;
                 getBounding().setW(mode.getTotalWidth());
