@@ -93,7 +93,7 @@ import java.awt.*;
             this.socketClient.connect();
         }
         catch(Exception e){
-            e.printStackTrace();
+            Logger.info("Connection failed: " + e.getMessage());
         }
 
         // define all the shit

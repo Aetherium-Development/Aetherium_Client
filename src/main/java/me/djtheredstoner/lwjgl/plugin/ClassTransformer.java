@@ -14,8 +14,8 @@ public class ClassTransformer implements IClassTransformer {
             ClassNode node = new ClassNode();
             reader.accept(node, ClassReader.EXPAND_FRAMES);
 
-            for (MethodNode method : node.methods) {
-                if (method.name.equals("configGL")) {
+            for (Object method : node.methods) {
+                if (((MethodNode)method).name.equals("configGL")) {
                     InsnList list = new InsnList();
 
                     list.add(new VarInsnNode(Opcodes.LLOAD, 0));
@@ -37,8 +37,8 @@ public class ClassTransformer implements IClassTransformer {
                     ));
                     list.add(new InsnNode(Opcodes.RETURN));
 
-                    method.instructions.clear();
-                    method.instructions.insert(list);
+                    ((MethodNode)method).instructions.clear();
+                    ((MethodNode)method).instructions.insert(list);
                 }
             }
 

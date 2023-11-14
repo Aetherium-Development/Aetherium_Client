@@ -1,6 +1,7 @@
 package club.aetherium.api.manager;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.misc.WindowedFullscreenModule;
@@ -68,11 +69,10 @@ public class ModuleManager {
         addModule(new ComboCounterModule());
 
         moduleClassMap.values().forEach(m -> {
-            System.out.println(m.getName());
             AetheriumClient.getInstance().getEventManager().register(m);
         });
 
-        System.out.println(moduleClassMap.size());
+        Logger.info("[Module Manager] " + moduleClassMap.size() + " modules loaded!");
     }
 
     private void addModule(Module module) {

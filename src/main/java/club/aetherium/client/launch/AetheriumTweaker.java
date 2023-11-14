@@ -47,17 +47,22 @@ public class AetheriumTweaker implements ITweaker {
             this.arguments.add(gamesDirC);
             this.arguments.add(gameDir.getAbsolutePath());
         }
+
+        Logger.info("[AetheriumTweaker] Starting up");
     }
 
     @Override
     public final void injectIntoClassLoader(LaunchClassLoader classLoader) {
         MixinBootstrap.init();
 
+        Logger.info("[AetheriumTweaker] Injecting into class loader");
         classLoader.registerTransformer(ClassTransformer.class.getName());
-//        classLoader.registerTransformer(OptiFineClassTransformer.class.getName());
+        Logger.info("[AetheriumTweaker] Unlocking Lwjgl");
         unlockLwjgl();
 
+        Logger.info("[AetheriumTweaker] Injecting into environment");
         MixinEnvironment environment = MixinEnvironment.getDefaultEnvironment();
+        Logger.info("[AetheriumTweaker] Loading Mixins");
         Mixins.addConfiguration("mixins.aetherium.json");
 
         if (environment.getObfuscationContext() == null) {

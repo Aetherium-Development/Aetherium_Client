@@ -131,13 +131,11 @@ public class MicrosoftAuthUtil extends JFrame {
         BufferedReader rd = new BufferedReader(new InputStreamReader(response.getEntity().getContent()));
         String responseLine = "";
         while ((responseLine = rd.readLine()) != null) {
-            System.out.println(responseLine);
             JSONObject jsonObj = new JSONObject(responseLine);
             accessToken = jsonObj.getString("access_token");
             this.refreshToken = jsonObj.getString("refresh_token");
         }
 
-        System.out.println("Endpoint: XBL");
         XBLToken(accessToken);
     }
 
@@ -161,13 +159,11 @@ public class MicrosoftAuthUtil extends JFrame {
         BufferedReader rd = new BufferedReader(new InputStreamReader(response.getEntity().getContent()));
         String responseLine = "";
         while ((responseLine = rd.readLine()) != null) {
-            System.out.println(responseLine);
             JSONObject jsonObj = new JSONObject(responseLine);
             accessToken = jsonObj.getString("access_token");
             this.refreshToken = jsonObj.getString("refresh_token");
         }
 
-        System.out.println("Endpoint: XBL");
         XBLToken(accessToken);
     }
 
@@ -220,7 +216,6 @@ public class MicrosoftAuthUtil extends JFrame {
                 JSONObject XBLUserHashTemp = (JSONObject) xui.get(0);
                 XBLUserHash = XBLUserHashTemp.get("uhs").toString();
             }
-            System.out.println("Endpoint: XBL");
 
             XSTSToken(XBLAccessToken);
         }
@@ -270,7 +265,6 @@ public class MicrosoftAuthUtil extends JFrame {
                 JSONObject XSTSUserHashTemp = (JSONObject) xui.get(0);
                 XSTSUserHash = XSTSUserHashTemp.get("uhs").toString();
             }
-            System.out.println("Endpoint: MC");
 
             getMinecraftToken(XSTSUserHash, XSTSAccessToken);
         }
@@ -293,12 +287,10 @@ public class MicrosoftAuthUtil extends JFrame {
             HttpResponse response = httpClient.execute(request);
             JSONObject result = new JSONObject(EntityUtils.toString(response.getEntity()));
             String mcToken = result.getString("access_token");
-            System.out.println("Endpoint: MCS");
 
             checkMcStore(mcToken);
 
         } catch (Exception ex) {
-            System.out.println(ex);
         } finally {
             httpClient.close();
         }

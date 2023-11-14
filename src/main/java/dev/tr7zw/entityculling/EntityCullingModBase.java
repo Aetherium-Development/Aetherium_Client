@@ -72,13 +72,7 @@ public abstract class EntityCullingModBase {
 	}
 	
     public void writeConfig() {
-        if (settingsFile.exists())
-            settingsFile.delete();
-        try {
-            Files.write(settingsFile.toPath(), gson.toJson(config).getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
+        // removed
     }
     
     public void worldTick() {
