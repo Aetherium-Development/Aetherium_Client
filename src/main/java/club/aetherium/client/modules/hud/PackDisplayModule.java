@@ -93,7 +93,7 @@ public class PackDisplayModule extends Module {
 
         NanoVGWrapper.startFrame();
         try {
-            NanoVGHelper.getInstance().drawImage(getCurrentPack().getPackImage(), getCurrentPack().getPackName(), getBounding().getX() + 8, getBounding().getY() + 8, 85, 85, 0);
+            NanoVGHelper.getInstance().drawImage(getCurrentPack().getPackImage(), getCurrentPack().getPackName(), getBounding().getX() + 7.5f, getBounding().getY() + 7.5f, 85, 85, 0);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

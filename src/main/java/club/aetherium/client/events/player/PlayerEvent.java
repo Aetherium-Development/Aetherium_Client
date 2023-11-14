@@ -1,6 +1,8 @@
 package club.aetherium.api.event;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.IChatComponent;
 
@@ -33,14 +35,9 @@ public class PlayerEvent {
         }
     }
 
-    @Getter
-    public static class HeadRotation {
-        private final float yaw;
-        private final float pitch;
-
-        public HeadRotation(float yaw, float pitch) {
-            this.yaw = yaw;
-            this.pitch = pitch;
-        }
+    @Getter @Setter
+    @AllArgsConstructor
+    public static class FOVChange {
+        private float fov;
     }
 }

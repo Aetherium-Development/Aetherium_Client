@@ -1,11 +1,14 @@
 package club.aetherium.client.modules.player;
 
+import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
+import club.aetherium.client.events.MinecraftEvent;
 import club.aetherium.client.events.Tick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
@@ -20,46 +23,23 @@ import org.lwjgl.input.Mouse;
 @ModuleMetadata(name = "Zoom", description = "Allows you to zoom", category = MetaCategory.PLAYER, hud = false)
 public class ZoomModule extends Module {
     private KeybindSetting keybind;
-    private boolean prevIsKeyDown = false;
-    private float savedFOV = 0;
-
-    private SimpleAnimation animation = new SimpleAnimation(0);
+    private SimpleAnimation zoomAnimation = new SimpleAnimation(0.0F);
+    private boolean active;
+    private float lastSensitivity;
+    private float currentFactor = 1;
+    public boolean wasCinematic;
 
     @Override
     public void init() {
         keybind = new KeybindSetting("Zoom Key", Keyboard.KEY_C);
         addSetting(keybind);
         addSetting(new BooleanSetting("Smooth Zoom", false));
+        addSetting(new BooleanSetting("Scroll Zoom", false));
+        addSetting(new BooleanSetting("Cinematic Camera", false));
+        addSetting(new FloatSetting("Zoom Factor", 4f, 2f, 15f));
     }
 
 
-    int scrollTotal = 4;
-
-    private int getScrollAmount() {
-        if (isEnabled()) {
-            final int i = Mouse.getDWheel();
-
-            if (i != 0)
-            {
-                if (i > 1)
-                {
-                    scrollTotal++;
-                }
-
-                if (i < -1)
-                {
-                    scrollTotal--;
-                }
-                if (scrollTotal > 16) {
-                    scrollTotal = 16;
-                }
-                if (scrollTotal < 1) {
-                    scrollTotal = 1;
-                }
-            }
-        }
-        return scrollTotal;
-    }
 
     @Subscribe
     public void onTick(Tick tick) {
@@ -67,25 +47,54 @@ public class ZoomModule extends Module {
 
         boolean isKeyDown = keybind.isDown();
 
-        if(prevIsKeyDown != isKeyDown) {
-            if(isKeyDown) {
-                savedFOV = Minecraft.getMinecraft().gameSettings.fovSetting;
+        if(isKeyDown) {
+            if(!active) {
+                active = true;
+                lastSensitivity = mc.gameSettings.mouseSensitivity;
+                resetFactor();
+                wasCinematic = this.mc.gameSettings.smoothCamera;
+                mc.gameSettings.smoothCamera = getBooleanSetting("Cinematic Camera").getValue();
+                mc.renderGlobal.setDisplayListEntitiesDirty();
+            }
+        } else if(active) {
+            active = false;
+            setFactor(1);
+            mc.gameSettings.mouseSensitivity = lastSensitivity;
+            mc.gameSettings.smoothCamera = wasCinematic;
+        }
+    }
 
-                animation.setAnimation(30 + getScrollAmount(), 20);
+    @Subscribe
+    public void onFovChange(PlayerEvent.FOVChange fovChange) {
+        if(!isEnabled()) return;
+        zoomAnimation.setAnimation(currentFactor, 20);
+        fovChange.setFov(fovChange.getFov() * (this.getBooleanSetting("Smooth Zoom").getValue() ? zoomAnimation.getValue() : currentFactor));
+    }
 
-                if(getBooleanSetting("Smooth Zoom").getValue()) {
-                    Minecraft.getMinecraft().gameSettings.fovSetting = animation.getValue();
-                } else {
-                    Minecraft.getMinecraft().gameSettings.fovSetting = 30 + getScrollAmount();
+    @Subscribe
+    public void onScroll(MinecraftEvent.Scroll evt) {
+        if(active && this.getBooleanSetting("Scroll Zoom").getValue()) {
+            evt.setCanceled(true);
+            if(evt.getAmount() < 0) {
+                if(currentFactor < 0.98) {
+                    currentFactor += 0.05F;
                 }
-
-                Minecraft.getMinecraft().gameSettings.smoothCamera = true;
-            } else {
-                animation.setAnimation(savedFOV, 20);
-                Minecraft.getMinecraft().gameSettings.fovSetting = savedFOV;
-                Minecraft.getMinecraft().gameSettings.smoothCamera = false;
+            } else if(evt.getAmount() > 0) {
+                if(currentFactor > 0.06) {
+                    currentFactor -= 0.05F;
+                }
             }
         }
-        prevIsKeyDown = isKeyDown;
+    }
+
+    public void resetFactor() {
+        setFactor(1 / getFloatSetting("Zoom Factor").getValue());
+    }
+
+    public void setFactor(float factor) {
+        if(factor != currentFactor) {
+            mc.renderGlobal.setDisplayListEntitiesDirty();
+        }
+        currentFactor = factor;
     }
 }

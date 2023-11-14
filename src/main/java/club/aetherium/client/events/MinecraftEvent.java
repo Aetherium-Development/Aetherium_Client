@@ -1,6 +1,9 @@
 package club.aetherium.client.events;
 
 import club.aetherium.api.event.Event;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * @author refactoring
@@ -9,4 +12,9 @@ import club.aetherium.api.event.Event;
  */
 public class MinecraftEvent {
     public static class SwitchTexture extends Event { }
+
+    @Getter @Setter @AllArgsConstructor
+    public static class Scroll extends Event {
+        private float amount;
+    }
 }

@@ -1,8 +1,10 @@
 package club.aetherium.api.setting.config;
 
 import club.aetherium.api.setting.Setting;
+import club.aetherium.client.events.MinecraftEvent;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 
 /**
@@ -20,6 +22,6 @@ public class KeybindSetting extends Setting<Integer> {
     }
 
     public boolean isDown() {
-        return Keyboard.isKeyDown(getValue());
+        return Keyboard.isKeyDown(getValue()) && Minecraft.getMinecraft().currentScreen == null;
     }
 }

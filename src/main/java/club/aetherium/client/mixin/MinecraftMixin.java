@@ -2,6 +2,7 @@ package club.aetherium.client.mixin;
 
 import club.aetherium.api.util.impl.render.DisplayUtil;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.MinecraftEvent;
 import club.aetherium.client.events.Tick;
 import club.aetherium.client.modules.player.HitDelayFixModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
@@ -10,6 +11,7 @@ import net.minecraft.client.main.GameConfiguration;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.input.Mouse;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -79,6 +81,15 @@ public class MinecraftMixin {
     }
 
     @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;
+
+    @Redirect(method = "runTick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;getEventDWheel()I"))
+    public int onScroll() {
+        int dWheel = Mouse.getEventDWheel();
+        MinecraftEvent.Scroll scrollEvent = new MinecraftEvent.Scroll(dWheel);
+        AetheriumClient.getInstance().getEventManager().post(scrollEvent);
+        if(dWheel != 0) { if(scrollEvent.isCanceled()) { dWheel = 0; } }
+        return dWheel;
+    }
 
     @ModifyVariable(
             method = "setWindowIcon()V",

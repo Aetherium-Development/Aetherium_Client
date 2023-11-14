@@ -31,7 +31,7 @@ public class BloodParticlesModule extends Module {
 
     @Subscribe
     public void tick(Tick tick) {
-        if(mc.objectMouseOver != null & mc.objectMouseOver.entityHit != null) {
+        if(mc.objectMouseOver != null && mc.objectMouseOver.entityHit != null) {
             if(mc.objectMouseOver.entityHit instanceof EntityLivingBase) {
                 target = (EntityLivingBase) mc.objectMouseOver.entityHit;
             }

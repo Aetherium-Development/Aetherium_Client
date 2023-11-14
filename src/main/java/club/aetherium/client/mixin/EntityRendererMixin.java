@@ -1,5 +1,6 @@
 package club.aetherium.client.mixin;
 
+import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
@@ -28,7 +29,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -153,6 +156,30 @@ public abstract class EntityRendererMixin<T extends Entity> implements EntityRen
 
         ((IEntityRendererMixin) (EntityRenderer) (Object) this).setCloudFog(mc.renderGlobal.hasCloudFog(d0, d2, d3, partialTicks));
     }
+
+    @Inject(method = "getFOVModifier", at = @At("RETURN"), cancellable = true)
+    public void getFOVModifier(float partialTicks, boolean useFOVSetting, CallbackInfoReturnable<Float> cir) {
+        PlayerEvent.FOVChange event = new PlayerEvent.FOVChange(cir.getReturnValue());
+        AetheriumClient.getInstance().getEventManager().post(event);
+        cir.setReturnValue(event.getFov());
+    }
+
+    @Inject(method = "renderWorldPass", slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/util/EnumWorldBlockLayer;TRANSLUCENT:Lnet/minecraft/util/EnumWorldBlockLayer;")), at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderGlobal;renderBlockLayer(Lnet/minecraft/util/EnumWorldBlockLayer;DILnet/minecraft/entity/Entity;)I", ordinal = 0))
+    private void renderWorldPassPre(CallbackInfo ci) {
+        GlStateManager.enablePolygonOffset();
+        GlStateManager.doPolygonOffset(-0.325F, -0.325F);
+    }
+
+    @Inject(method = "renderStreamIndicator", at = @At("HEAD"), cancellable = true)
+    private void cancelStreamIndicator(CallbackInfo ci) {
+        ci.cancel();
+    }
+
+    @Inject(method = "renderWorldPass", slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/util/EnumWorldBlockLayer;TRANSLUCENT:Lnet/minecraft/util/EnumWorldBlockLayer;")), at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderGlobal;renderBlockLayer(Lnet/minecraft/util/EnumWorldBlockLayer;DILnet/minecraft/entity/Entity;)I", ordinal = 0, shift = At.Shift.AFTER))
+    private void renderWorldPassPost(CallbackInfo ci) {
+        GlStateManager.disablePolygonOffset();
+    }
+
 
     @Inject(method = "updateCameraAndRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/shader" + "/Framebuffer;bindFramebuffer(Z)V", shift = At.Shift.BEFORE))
     public void updateCameraAndRender$INVOKE$SHADER(float partialTicks, long nanoTime, CallbackInfo ci) {
