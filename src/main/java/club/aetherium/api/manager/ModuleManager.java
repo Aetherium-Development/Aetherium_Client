@@ -14,6 +14,7 @@ import club.aetherium.client.modules.multiplayer.AutoGGModule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
@@ -70,9 +71,16 @@ public class ModuleManager {
         addModule(new BloodParticlesModule());
         addModule(new PackDisplayModule());
         addModule(new MinimalBobbingModule());
+        addModule(new ChunkBordersModule());
+
+        AtomicInteger i = new AtomicInteger(1);
+
+        System.out.println(moduleClassMap.size() + " modules found.");
 
         moduleClassMap.values().forEach(m -> {
+            System.out.println(i + ". " + m.getName());
             AetheriumClient.getInstance().getEventManager().register(m);
+            i.getAndIncrement();
         });
 
         Logger.info("[Module Manager] " + moduleClassMap.size() + " modules loaded!");

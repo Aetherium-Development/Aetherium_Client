@@ -3,6 +3,7 @@ package club.aetherium.client.mixin;
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.Render2D;
 import club.aetherium.client.modules.misc.FreelookModule;
 import club.aetherium.client.modules.player.MinimalBobbingModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
@@ -162,6 +163,11 @@ public abstract class EntityRendererMixin<T extends Entity> implements EntityRen
         PlayerEvent.FOVChange event = new PlayerEvent.FOVChange(cir.getReturnValue());
         AetheriumClient.getInstance().getEventManager().post(event);
         cir.setReturnValue(event.getFov());
+    }
+
+    @Inject(method = "renderWorldPass", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/EntityRenderer;renderHand:Z", shift = At.Shift.BEFORE))
+    private void renderWorldPass(int pass, float partialTicks, long finishTimeNano, CallbackInfo ci) {
+        AetheriumClient.getInstance().getEventManager().post(new Render2D.Render3D(partialTicks));
     }
 
     @Inject(method = "renderWorldPass", slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/util/EnumWorldBlockLayer;TRANSLUCENT:Lnet/minecraft/util/EnumWorldBlockLayer;")), at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderGlobal;renderBlockLayer(Lnet/minecraft/util/EnumWorldBlockLayer;DILnet/minecraft/entity/Entity;)I", ordinal = 0))
