@@ -4,11 +4,13 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
 /**
@@ -29,6 +31,7 @@ public class FreelookModule extends Module {
 
     @Override
     public void init() {
+        this.addSetting(new KeybindSetting("Freelook Key", Keyboard.KEY_F));
         this.addSetting(new BooleanSetting("Invert Y", true));
     }
 
@@ -36,7 +39,7 @@ public class FreelookModule extends Module {
     public void onTick(Tick tick) {
         if(!this.isEnabled()) return;
 
-        if(AetheriumClient.getInstance().getPerspective().isKeyDown()) {
+        if(getKeybindSetting("Freelook Key").isDown() && mc.currentScreen == null) {
             perspectiveToggled = true;
             if(!active) {
                 active = true;

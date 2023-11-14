@@ -14,6 +14,7 @@ import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
+import club.aetherium.client.modules.hud.ToggleSneakModule;
 import com.google.common.collect.Sets;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
@@ -70,6 +71,8 @@ public abstract class Module {
 //            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
 //            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
 //        }
+        bounding.setW(170);
+        bounding.setH(45);
         init();
     }
 
@@ -90,20 +93,6 @@ public abstract class Module {
         if (!hud) return;
         if (getText().equals("0")) return;
 
-        bounding.setW(170);
-        bounding.setH(45);
-
-//        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText())) {
-//            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 40, getText()) + 15);
-//        }
-
-        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
-            if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
-            } else {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 35, getText()) + 30);
-            }
-        }
 
 
         if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
@@ -111,7 +100,7 @@ public abstract class Module {
                 NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
             });
         } else {
-            TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 21, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+                TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 20, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
         }
 
 //        if(getBooleanSetting("Background").getValue()) {
@@ -131,11 +120,16 @@ public abstract class Module {
         if (!hud) return;
         if (getText().equals("0")) return;
 
-        bounding.setW(170);
-        bounding.setH(45);
+        getBounding().setW(170);
 
-        if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText())) {
-            bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
+            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            }
+        } else {
+            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 80);
+            }
         }
 
         float scaleFactor = 1;
@@ -169,13 +163,17 @@ public abstract class Module {
     }
 
     public BooleanSetting getBooleanSetting(String name) {
-
         if(!this.isEnabled()) { return new BooleanSetting("0", false); }
         return (BooleanSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 
     public IntegerSetting getIntegerSetting(String name) {
         return (IntegerSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+
+    public KeybindSetting getKeybindSetting(String name) {
+        return (KeybindSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 
     public FloatSetting getFloatSetting(String name) {

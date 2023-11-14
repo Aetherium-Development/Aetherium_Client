@@ -3,6 +3,7 @@ package club.aetherium.api.util.impl.render;
 import club.aetherium.api.util.Utility;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
+import sun.font.FontLineMetrics;
 
 import java.awt.*;
 
@@ -28,6 +29,17 @@ public class TextRenderer implements Utility {
         mc.fontRendererObj.drawString(text, (int)x - mc.fontRendererObj.getStringWidth(text) / 2, (int)y - mc.fontRendererObj.FONT_HEIGHT / 2, color.getRGB());
         GlStateManager.popMatrix();
         GlStateManager.color(1, 1, 1, 1);
+    }
+
+    public static int getStringWidth(String text, float size) {
+        float scale = size / 8;
+        GlStateManager.pushMatrix();
+        ScaledResolution window = new ScaledResolution(mc);
+        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+        GlStateManager.scale(scale, scale, size);
+        int f = mc.fontRendererObj.getStringWidth(text);
+        GlStateManager.popMatrix();
+        return f;
     }
 
     public static void drawStringWithShadow(String text, float x, float y, float size, Color color) {

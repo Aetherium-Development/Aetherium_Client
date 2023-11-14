@@ -198,8 +198,9 @@ public class KeystrokesModule extends Module {
 
     @Subscribe
     public void onBlur(Blur2D event) {
-        try {
+        if(!isEnabled()) return;
 
+        try {
             for (Key key : mode.getKeys()) {
                 float scaleFactor = 1;
                 getBounding().setW(mode.getTotalWidth());
