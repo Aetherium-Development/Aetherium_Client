@@ -6,7 +6,7 @@
   "mixins": [
   ],
   "client": [
-    "ExampleMixin"
+    "club.aetherium.mixin.ExampleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,4 +1,4 @@
-package net.fabricmc.example.mixin;
+package club.aetherium.mixin;
 
 import net.minecraft.client.gui.GuiMainMenu;
 import org.spongepowered.asm.mixin.Mixin;
