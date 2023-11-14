@@ -2,6 +2,7 @@ package club.aetherium.client.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Session;
+import net.minecraft.util.Timer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -23,4 +24,6 @@ public interface IMinecraftMixin {
     public void resizeMC(int width, int height);
     @Invoker("updateFramebufferSize")
     public void updateFramebufferSizeMC();
+    @Accessor("timer")
+    Timer getTimer();
 }

@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
@@ -31,39 +32,39 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
  */
 @Mixin(ItemRenderer.class)
 public abstract class ItemRendererMixin {
-
+    @Shadow
+    public ItemStack itemToRender;
+    @Shadow
+    public abstract void transformFirstPersonItem(float equipProgress, float swingProgress);
     @Shadow
     @Final
-    private Minecraft mc;
+    public
+    Minecraft mc;
 
-    @Inject(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;func_178103_d()V", shift = At.Shift.AFTER))
-    private void modifySwing(float partialTicks, CallbackInfo ci) {
-        if (OldAnimationsModule.instance.blockHit.getValue()) {
-            GlStateManager.scale(0.83f, 0.88f, 0.85f);
-            GlStateManager.translate(-0.3f, 0.1f, 0.0f);
+    private boolean isEnabled() {
+        return AetheriumClient.getInstance().getModuleManager().getModule(OldAnimationsModule.class).isEnabled();
+    }
+
+    @Inject(method = "func_178104_a", at = @At("HEAD"), cancellable = true)
+    public void oldDrinking(AbstractClientPlayer clientPlayer, float partialTicks, CallbackInfo callback) {
+        if(isEnabled()) {
+            callback.cancel();
+            OldAnimationsModule.oldDrinking(itemToRender, clientPlayer, partialTicks);
         }
     }
 
-    @Inject(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;transformFirstPersonItem(FF)V", ordinal = 1, shift = At.Shift.AFTER))
-    private void modifyEat(float partialTicks, CallbackInfo ci) {
-        if (OldAnimationsModule.instance.eating.getValue()) {
-            GlStateManager.scale(0.8f, 1.0f, 1.0f);
-            GlStateManager.translate(-0.2f, -0.1f, 0.0f);
+    @Redirect(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;transformFirstPersonItem(FF)V"))
+    public void allowUseAndSwing(ItemRenderer itemRenderer, float equipProgress, float swingProgress) {
+        transformFirstPersonItem(equipProgress,
+                swingProgress == 0.0F && isEnabled() ?
+                        mc.thePlayer.getSwingProgress(((IMinecraftMixin)Minecraft.getMinecraft()).getTimer().renderPartialTicks) :
+                        swingProgress);
+    }
+
+    @Inject(method = "func_178103_d", at = @At("RETURN"))
+    public void oldBlocking(CallbackInfo callback) {
+        if(isEnabled()) {
+            OldAnimationsModule.oldBlocking();
         }
-    }
-
-    @ModifyArg(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;transformFirstPersonItem(FF)V", ordinal = 1), index = 1)
-    private float drinkSwingProgress(float swingProgress) {
-        return OldAnimationsModule.instance.eating.getValue() ? swingProgress : 0.0f;
-    }
-
-    @ModifyArg(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;transformFirstPersonItem(FF)V", ordinal = 2), index = 1)
-    private float blockSwingProgress(float swingProgress) {
-        return OldAnimationsModule.instance.blockHit.getValue() ? swingProgress : 0.0f;
-    }
-
-    @ModifyArg(method = "renderItemInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemRenderer;transformFirstPersonItem(FF)V", ordinal = 3), index = 1)
-    private float bowSwingProgress(float swingProgress) {
-        return OldAnimationsModule.instance.bow.getValue() ? swingProgress : 0.0f;
     }
 }
