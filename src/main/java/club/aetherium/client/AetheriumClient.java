@@ -113,7 +113,7 @@ import java.awt.*;
 
         // register keybindings
         KeyBindingRegistry.register(this.modMenu);
-        KeyBindingRegistry.register(this.perspective);
+//        KeyBindingRegistry.register(this.perspective);
 
         Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
             @Override

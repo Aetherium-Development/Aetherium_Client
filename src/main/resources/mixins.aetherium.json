@@ -27,6 +27,7 @@
     "RenderMixin",
     "RenderTNTPrimedMixin",
     "TileEntitySkullRendererMixin",
+    "WindowsDisplayMixin",
     "WorldInfoMixin"
   ]
 }

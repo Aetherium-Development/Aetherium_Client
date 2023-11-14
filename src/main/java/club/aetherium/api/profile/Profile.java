@@ -5,6 +5,7 @@ import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.setting.config.FloatSetting;
+import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.client.AetheriumClient;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -66,6 +67,8 @@ public class Profile {
                    ((ColorSetting) s).setAlpha(jsonElement3.get("alpha").getAsInt());
                } else if(s instanceof FloatSetting) {
                    ((FloatSetting) s).setValue(jsonElement3.get("value").getAsFloat());
+               } else if(s instanceof KeybindSetting) {
+                   ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
                }
            });
         });
@@ -109,8 +112,8 @@ public class Profile {
                     settingJson.addProperty("alpha", ((ColorSetting) setting).getAlpha());
                 } else if(setting instanceof FloatSetting) {
                     settingJson.addProperty("value", ((FloatSetting) setting).getValue());
-                } else {
-                    throw new RuntimeException("Unknown setting type");
+                } else if(setting instanceof KeybindSetting) {
+                    settingJson.addProperty("value", ((KeybindSetting) setting).getValue());
                 }
 
                 settings.add(settingJson);
