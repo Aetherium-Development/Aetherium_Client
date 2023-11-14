@@ -1,4 +1,4 @@
-package club.aetherium.client.modules.misc;
+package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;

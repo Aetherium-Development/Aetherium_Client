@@ -1,4 +1,4 @@
-package club.aetherium.client.modules.player;
+package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
@@ -20,7 +20,7 @@ import java.awt.*;
  * @date 14-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Chunk Borders", description = "Renders borders in chunks.", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Chunk Borders", description = "Renders borders in chunks.", category = MetaCategory.GENERAL, hud = false)
 public class ChunkBordersModule extends Module {
     @Override
     public void init() {

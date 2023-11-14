@@ -1,7 +1,7 @@
 package club.aetherium.client.mixin;
 
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.modules.misc.FreelookModule;
+import club.aetherium.client.modules.general.FreelookModule;
 import dev.tr7zw.entityculling.EntityCullingModBase;
 import dev.tr7zw.entityculling.access.Cullable;
 import dev.tr7zw.entityculling.access.EntityRendererInter;
@@ -23,7 +23,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**

@@ -1,11 +1,10 @@
-package club.aetherium.client.modules.misc;
+package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
-import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;

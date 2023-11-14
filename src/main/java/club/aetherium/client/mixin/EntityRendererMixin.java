@@ -4,7 +4,7 @@ import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Render2D;
-import club.aetherium.client.modules.misc.FreelookModule;
+import club.aetherium.client.modules.general.FreelookModule;
 import club.aetherium.client.modules.player.MinimalBobbingModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import club.aetherium.client.modules.player.NoHurtCameraModule;
