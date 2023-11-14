@@ -3,6 +3,7 @@ package club.aetherium.client.mixin;
 import club.aetherium.api.util.impl.render.shader.MotionBlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.misc.FreelookModule;
+import club.aetherium.client.modules.player.MinimalBobbingModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import club.aetherium.client.modules.player.NoHurtCameraModule;
 import dev.tr7zw.entityculling.access.EntityRendererInter;
@@ -26,6 +27,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
@@ -186,4 +188,13 @@ public abstract class EntityRendererMixin<T extends Entity> implements EntityRen
     private void setupCameraTransform(CallbackInfo ci) {
         AetheriumClient.getInstance().getModuleManager().getModule(FreelookModule.class).overrideMouse();
     }
+
+    @Redirect(method = "setupCameraTransform", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/EntityRenderer;setupViewBobbing(F)V"))
+    public void setupCameraTransform(EntityRenderer entityRenderer, float f) {
+        if(!AetheriumClient.getInstance().getModuleManager().getModule(MinimalBobbingModule.class).isEnabled()) {
+            this.setupViewBobbing(f);
+        }
+    }
+
+    @Shadow private void setupViewBobbing(float partialTicks) { throw new AssertionError(); }
 }

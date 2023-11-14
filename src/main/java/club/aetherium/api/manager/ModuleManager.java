@@ -67,6 +67,9 @@ public class ModuleManager {
         addModule(new ZoomModule());
         addModule(new ParticlesModule());
         addModule(new ComboCounterModule());
+        addModule(new BloodParticlesModule());
+        addModule(new PackDisplayModule());
+        addModule(new MinimalBobbingModule());
 
         moduleClassMap.values().forEach(m -> {
             AetheriumClient.getInstance().getEventManager().register(m);

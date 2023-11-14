@@ -31,6 +31,24 @@ public class TextRenderer implements Utility {
         GlStateManager.color(1, 1, 1, 1);
     }
 
+    public static void drawUncentered(String text, float x, float y, float size, Color color) {
+        if (y % 0.5F == 0)
+        {
+            y += 0.1F;
+        }
+
+        float scale = size / 8;
+        GlStateManager.pushMatrix();
+        ScaledResolution window = new ScaledResolution(mc);
+        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+        GlStateManager.scale(scale, scale, size);
+        x /= scale;
+        y /= scale;
+        mc.fontRendererObj.drawString(text, (int)x, (int)y - mc.fontRendererObj.FONT_HEIGHT / 2, color.getRGB());
+        GlStateManager.popMatrix();
+        GlStateManager.color(1, 1, 1, 1);
+    }
+
     public static int getStringWidth(String text, float size) {
         float scale = size / 8;
         GlStateManager.pushMatrix();
