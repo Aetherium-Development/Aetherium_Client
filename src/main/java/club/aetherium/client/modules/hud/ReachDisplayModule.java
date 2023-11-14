@@ -25,6 +25,7 @@ import java.util.ArrayList;
 @ModuleMetadata(name = "Reach Display", description = "Display your reach on the screen")
 public class ReachDisplayModule extends Module {
     private double reach = 0;
+    private long lastAttackTime = 0;
 
     private final DecimalFormat formatter = new DecimalFormat("0.00");
 

@@ -12,6 +12,6 @@ public class Logger {
      * @param message The object to print
      */
     public static void info(Object message) {
-        LOGGER.log(Level.ALL, message);
+        LOGGER.log(Level.INFO, message);
     }
 }

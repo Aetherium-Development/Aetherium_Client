@@ -65,6 +65,7 @@ public class ModuleManager {
         addModule(new TNTTimerModule());
         addModule(new ZoomModule());
         addModule(new ParticlesModule());
+        addModule(new ComboCounterModule());
 
         moduleClassMap.values().forEach(m -> {
             System.out.println(m.getName());

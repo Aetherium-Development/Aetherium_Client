@@ -97,17 +97,33 @@ import java.awt.*;
         }
 
         // define all the shit
+        Logger.info("Loading Themes");
         this.themeManager = new ThemeManager();
+        Logger.info("Loading Modules");
         this.moduleManager = new ModuleManager();
+        Logger.info("Loading UI");
         this.clickGUI = new ClickGUI();
+        Logger.info("Loading Profiles");
         this.profileManager = new ProfileManager();
+        Logger.info("Creating IPC");
         this.discordIPC = new DiscordIPC();
+        Logger.info("Loading Accounts");
         this.accountManager = new AccountManager();
+        Logger.info("Loading Notifications");
         this.notificationManager = new NotificationManager();
 
+        Logger.info("Applying configurations");
         profileManager.load();
-        discordIPC.connect();
 
+        Logger.info("Starting threads");
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                DiscordIPC.connect();
+            }
+        }, "IPC Thread").start();
+
+        Logger.info("Registering events");
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
 
@@ -115,6 +131,7 @@ import java.awt.*;
         KeyBindingRegistry.register(this.modMenu);
 //        KeyBindingRegistry.register(this.perspective);
 
+        Logger.info("Adding shutdown hooks");
         Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
             @Override
             public void run() {
