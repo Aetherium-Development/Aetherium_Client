@@ -3,6 +3,7 @@ package club.aetherium.client.ui.mainmenu
 import club.aetherium.api.ui.Screen
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.mainmenu.component.GlowButtonComponent
+import club.aetherium.utils.shader.GaussianBlur
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiSelectWorld
 import net.minecraft.util.ResourceLocation
@@ -20,7 +21,7 @@ class ScreenMainMenu : Screen() {
     override fun init() {
         buttons.clear()
 
-        buttons.add(GlowButtonComponent("SINGLEPLAYER", 60f, org.lwjgl.opengl.Display.getHeight().minus(90f)) {
+        buttons.add(GlowButtonComponent("singleplayer", 60f, org.lwjgl.opengl.Display.getHeight().minus(90f)) {
             Minecraft.getMinecraft().displayGuiScreen(GuiSelectWorld(this))
         })
     }

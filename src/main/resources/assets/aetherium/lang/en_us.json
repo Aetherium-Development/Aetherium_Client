@@ -56,5 +56,8 @@
     "aetherium.setting.color": "Color",
     "aetherium.setting.shadow": "Font shadow",
     "aetherium.setting.compactchat": "Compact chat",
-    "aetherium.setting.smoothchat": "Smooth chat"
+    "aetherium.setting.smoothchat": "Smooth chat",
+    "aetherium.menu.button.singleplayer": "SINGLEPLAYER",
+    "aetherium.menu.button.multiplayer": "MULTIPLAYER",
+    "aetherium.menu.button.options": "OPTIONS"
 }
