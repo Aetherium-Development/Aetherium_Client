@@ -7,7 +7,7 @@ import club.aetherium.client.render.paint.Paint
 import club.aetherium.utils.IconHelper
 import java.awt.Color
 
-class ModuleTest : Module("test",Category.GENERAL) {
+class ModuleTest : Module("test", "test", Category.GENERAL) {
     init {w = 100f;h = 100f;toggle()}
 
     override fun render(nvg: Boolean, delta: Float) {

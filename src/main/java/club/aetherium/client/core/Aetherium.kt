@@ -7,6 +7,7 @@ import club.aetherium.client.event.EventRender2D
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
 import club.aetherium.api.module.ModuleManager
+import lombok.Getter
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
@@ -16,12 +17,14 @@ object Aetherium {
     val binds = HashMap<String,KeyBinding>()
     val bus = PubSub.newInstance<Event>(::error)
     private val mc = Minecraft.getMinecraft()
+
     fun init() {
         binds["clickgui"] = KeyBindingHelper.registerKeyBinding(KeyBinding("aetherium.binds.clickgui",66, "aetherium.binds.category"))
     }
 
     fun postInit() {
         bus.subscribe(this)
+        moduleManager.postInit()
         UI.init()
     }
 

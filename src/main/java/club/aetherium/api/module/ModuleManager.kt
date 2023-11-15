@@ -1,5 +1,6 @@
 package club.aetherium.api.module;
 
+import club.aetherium.api.service.Service
 import club.aetherium.client.module.ModuleTest
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
@@ -7,10 +8,10 @@ import net.minecraft.client.Minecraft
 import kotlin.collections.LinkedHashMap
 
 
-class ModuleManager() {
+class ModuleManager : Service() {
     private val modules = LinkedHashMap<Class<*>, Module>()
 
-    init {
+    override fun postInit() {
         registerModules()
     }
 

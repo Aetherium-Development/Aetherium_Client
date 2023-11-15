@@ -4,5 +4,7 @@
     "aetherium.category.general": "General",
     "aetherium.category.hud": "HUD",
     "aetherium.category.multiplayer": "Multiplayer",
-    "aetherium.category.misc": "Misc"
+    "aetherium.category.misc": "Misc",
+    "aetherium.module.name.test": "Test",
+    "aetherium.module.description.test": "Test Module Description"
 }

@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 
-abstract class Module(val key:String, val category:Category) {
+abstract class Module(val key: String, val descriptionKey: String, val category: Category = Category.HUD) {
     var x = 0f
     var y = 0f
     var w = 0f
@@ -16,7 +16,7 @@ abstract class Module(val key:String, val category:Category) {
     protected val mc = Minecraft.getMinecraft()
 
     fun state() = state
-    fun onState(state:Boolean) {
+    private fun onState(state:Boolean) {
         if(state) Aetherium.bus.subscribe(this)
         else Aetherium.bus.unsubscribe(this)
     }
@@ -29,7 +29,7 @@ abstract class Module(val key:String, val category:Category) {
     abstract fun render(nvg:Boolean, delta:Float = 1f/Minecraft.getDebugFPS())
     abstract fun dummy(nvg:Boolean, delta:Float = 1f/Minecraft.getDebugFPS())
 
-    fun hovered():Boolean {
+    fun hovered(): Boolean {
         val mouseX = Mouse.getX().toFloat()
         val mouseY = Display.getHeight() - Mouse.getY().toFloat()
         return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h
