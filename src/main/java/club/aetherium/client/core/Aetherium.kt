@@ -1,6 +1,7 @@
 package club.aetherium.client.core
 
 import club.aetherium.api.service.impl.ModuleManager
+import club.aetherium.api.theme.ThemeManager
 import io.github.nevalackin.radbus.Listen
 import io.github.nevalackin.radbus.PubSub
 import club.aetherium.client.event.Event
@@ -16,7 +17,9 @@ import org.lwjgl.util.Display
 object Aetherium {
     val binds = HashMap<String,KeyBinding>()
     val bus = PubSub.newInstance<Event>(::error)
+
     lateinit var moduleManager: ModuleManager;
+    lateinit var themeManager: ThemeManager;
 
     val version: String = "2023.3a"
 
@@ -24,16 +27,28 @@ object Aetherium {
 
     fun init() {
         binds["clickgui"] = KeyBindingHelper.registerKeyBinding(KeyBinding("aetherium.binds.clickgui",66, "aetherium.binds.category"))
+
         moduleManager = ModuleManager()
+        themeManager = ThemeManager()
     }
 
     fun postInit() {
         bus.subscribe(this)
+
         moduleManager.init()
+        themeManager.init()
         UI.init()
+
         bus.subscribe(ChatInjectUtil())
 
         org.lwjgl.opengl.Display.setTitle("Aetherium Client (v$version)")
+
+        Runtime.getRuntime().addShutdownHook(Thread { shutdown() })
+    }
+
+    private fun shutdown() {
+        moduleManager.shutdown()
+        themeManager.shutdown()
     }
 
     @Listen
