@@ -14,5 +14,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(GuiIngame.class)
 public interface IMixinGuiIngame {
     @Accessor("persistantChatGUI") @Mutable
-    void setPersistantChatGUI(GuiNewChat screenBetterChat);
+    void aetherium$setPersistantChatGUI(GuiNewChat screenBetterChat);
 }

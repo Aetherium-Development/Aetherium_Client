@@ -11,11 +11,14 @@ import club.aetherium.utils.ChatInjectUtil
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
+import org.lwjgl.util.Display
 
 object Aetherium {
     val binds = HashMap<String,KeyBinding>()
     val bus = PubSub.newInstance<Event>(::error)
     lateinit var moduleManager: ModuleManager;
+
+    val version: String = "2023.3a"
 
     private val mc = Minecraft.getMinecraft()
 
@@ -29,6 +32,8 @@ object Aetherium {
         moduleManager.init()
         UI.init()
         bus.subscribe(ChatInjectUtil())
+
+        org.lwjgl.opengl.Display.setTitle("Aetherium Client (v$version)")
     }
 
     @Listen

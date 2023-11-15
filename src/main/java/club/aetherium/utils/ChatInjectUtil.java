@@ -16,6 +16,6 @@ public class ChatInjectUtil {
     @Listen
     public void tick(EventTick event) {
         Aetherium.INSTANCE.getBus().unsubscribe(this);
-        ((IMixinGuiIngame)Minecraft.getMinecraft().ingameGUI).setPersistantChatGUI(new ScreenBetterChat(Minecraft.getMinecraft()));
+        ((IMixinGuiIngame)Minecraft.getMinecraft().ingameGUI).aetherium$setPersistantChatGUI(new ScreenBetterChat(Minecraft.getMinecraft()));
     }
 }

@@ -6,6 +6,7 @@ import club.aetherium.client.core.Aetherium.bus
 import club.aetherium.client.module.general.*
 import club.aetherium.client.module.multiplayer.*
 import club.aetherium.client.module.hud.*
+import club.aetherium.client.module.misc.*
 import club.aetherium.client.render.UI.render
 import lombok.Getter
 
@@ -36,6 +37,12 @@ class ModuleManager : Service() {
         addModule(ModuleAutoGLHF())
         addModule(ModuleMention())
         addModule(ModuleChat())
+        addModule(ModuleAutoTip())
+        addModule(ModuleItemPhysics())
+        addModule(ModuleMinimalBobbing())
+        addModule(ModuleNoHurtCamera())
+        addModule(ModuleTNTTimer())
+        addModule(ModuleMotionBlur())
     }
 
     fun addModule(m: AbstractModule) {

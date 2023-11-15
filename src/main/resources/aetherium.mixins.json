@@ -13,7 +13,10 @@
     "client.network.MixinNetHandlerPlayClient",
     "client.render.IMixinGuiIngame",
     "client.render.MixinGuiIngame",
-    "client.render.MixinGuiNewChat"
+    "client.render.MixinGuiNewChat",
+    "client.renderer.MixinEntityRenderer",
+    "client.renderer.entity.MixinRenderEntityItem",
+    "client.renderer.entity.MixinRenderTNTPrimed"
   ],
   "injectors": {
     "defaultRequire": 1
