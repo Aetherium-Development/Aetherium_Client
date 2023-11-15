@@ -2,6 +2,8 @@ package club.aetherium.api.module
 
 import club.aetherium.client.core.Aetherium
 import club.aetherium.client.lang.Translator
+import club.aetherium.client.render.animation.Animation
+import club.aetherium.client.render.animation.Easing
 import net.minecraft.client.Minecraft
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
@@ -13,6 +15,7 @@ abstract class Module(val key: String, val category: Category = Category.HUD) {
     var h = 0f
 
     private var state = false
+    public val animation: Animation = Animation.make({ 1f }, { Easing.CUBIC_IN })
     protected val mc = Minecraft.getMinecraft()
 
     fun state() = state

@@ -23,10 +23,15 @@ class ScreenEditor : Screen() {
             if(m.state()) {
                 UI.render { m.dummy(true) }
                 m.dummy(false)
+
+                UI.render {
+                    UI.quad(m.x-4,m.y-4,m.w+8,m.h+8,8F, Paint.solid(Color(255, 255, 255, m.animation.get().toInt())).stroke(3F))
+                }
+
                 if(m.hovered())
-                    UI.render {
-                        UI.quad(m.x-4,m.y-4,m.w+8,m.h+8,8F, Paint.solid(Color.WHITE).stroke(3F))
-                    }
+                    m.animation.setState(true)
+                else
+                    m.animation.setState(false)
             }
         }
 
