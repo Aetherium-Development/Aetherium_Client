@@ -9,7 +9,7 @@ import club.aetherium.api.setting.Setting;
  */
 public class BooleanSetting extends Setting<Boolean> {
 
-    public BooleanSetting(Boolean value, String name) {
-        super(value, name);
+    public BooleanSetting(Boolean value, String key) {
+        super(value, key);
     }
 }

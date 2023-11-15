@@ -8,12 +8,12 @@ import lombok.Getter;
  * @date 14-11-2023
  * @project Aetherium Client
  */
-@Getter
 public class FloatSetting extends Setting<Float> {
-    private final float min, max;
+    @Getter
+    public final float min,max;
 
-    public FloatSetting(float value, float min, float max, String name) {
-        super(value, name);
+    public FloatSetting(float value, float min, float max, String key) {
+        super(value, key);
         this.min = min;
         this.max = max;
     }

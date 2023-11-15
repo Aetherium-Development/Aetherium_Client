@@ -1,12 +1,12 @@
-package club.aetherium.api.service.impl;
+package club.aetherium.api.service.impl
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.service.Service;
-import club.aetherium.client.module.ModuleFPS;
-import club.aetherium.client.render.UI;
-import lombok.Getter;
-
-import java.util.HashMap;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.service.Service
+import club.aetherium.client.core.Aetherium.bus
+import club.aetherium.client.module.general.ModuleBloodParticles
+import club.aetherium.client.module.hud.ModuleFPS
+import club.aetherium.client.render.UI.render
+import lombok.Getter
 
 /**
  * @author refactoring
@@ -14,27 +14,28 @@ import java.util.HashMap;
  * @project Aetherium Client
  */
 @Getter
-public class ModuleManager extends Service {
-    public final HashMap<Class<? extends AbstractModule>, AbstractModule> classModuleHashMap = new HashMap<>();
-    public final HashMap<String, AbstractModule> stringModuleHashMap = new HashMap<>();
-
-    @Override
-    public void init() {
-        addModule(new ModuleFPS());
+class ModuleManager : Service() {
+    val classModuleHashMap = HashMap<Class<out AbstractModule>, AbstractModule>()
+    val stringModuleHashMap = HashMap<String, AbstractModule>()
+    override fun init() {
+        addModule(ModuleFPS())
+        addModule(ModuleBloodParticles())
     }
 
-    public void addModule(AbstractModule m) {
-        classModuleHashMap.put(m.getClass(), m);
-        stringModuleHashMap.put(m.getName(), m);
+    fun addModule(m: AbstractModule) {
+        classModuleHashMap[m.javaClass] = m
+        stringModuleHashMap[m.name] = m
+        bus.subscribe(m)
     }
 
-    public <T extends AbstractModule> T getModule(Class<T> clazz) {
-        return (T) classModuleHashMap.get(clazz);
+    fun <T : AbstractModule?> getModule(clazz: Class<T>): T? {
+        return classModuleHashMap[clazz] as T?
     }
 
-    public void render() {
-        stringModuleHashMap.forEach((k, v) -> {
-            UI.INSTANCE.render(v::render);
-        });
+    fun render() {
+        stringModuleHashMap.forEach { (k: String?, v: AbstractModule) ->
+            render(
+                Runnable { v.render() })
+        }
     }
 }

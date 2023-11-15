@@ -2,16 +2,18 @@ package club.aetherium.api.module;
 
 import club.aetherium.api.module.annotation.IMetadata;
 import club.aetherium.api.module.position.ModulePosition;
+import club.aetherium.api.setting.Setting;
 import club.aetherium.client.lang.Translator;
 import club.aetherium.client.render.UI;
-import club.aetherium.client.render.paint.FillMode;
 import club.aetherium.client.render.paint.Paint;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
 
 import java.awt.*;
+import java.util.HashMap;
 
 /**
  * @author refactoring
@@ -25,9 +27,17 @@ public abstract class AbstractModule {
     private final String key = this.getClass().getAnnotation(IMetadata.class).key();
     private final IMetadata.Category category = this.getClass().getAnnotation(IMetadata.class).category();
     private boolean state = true;
+    protected final Minecraft mc = Minecraft.getMinecraft();
+
+    private final HashMap<String, Setting<?>> settings = new HashMap<>();
 
     public String getText() {
         return "";
+    }
+
+    public <T extends Setting<?>> T addSetting(T setting) {
+        settings.put(setting.getName(), setting);
+        return setting;
     }
 
     public void render() {

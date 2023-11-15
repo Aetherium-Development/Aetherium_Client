@@ -4,6 +4,7 @@
   "package": "club.aetherium.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "entity.player.MixinEntityPlayer",
     "lwjgl.MixinNanoVGGLConfig",
     "lwjgl.MixinWindowsDisplay"
   ],

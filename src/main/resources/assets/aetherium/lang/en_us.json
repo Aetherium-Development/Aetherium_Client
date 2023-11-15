@@ -6,5 +6,9 @@
     "aetherium.category.multiplayer": "Multiplayer",
     "aetherium.category.misc": "Misc",
     "aetherium.module.name.fps": "FPS",
-    "aetherium.module.description.fps": "Display the FPS on the HUD"
+    "aetherium.module.description.fps": "Display the FPS on the HUD",
+    "aetherium.module.name.bloodparticles": "Blood Particles",
+    "aetherium.module.description.bloodparticles": "Render particles of blood when you hit someone",
+    "aetherium.setting.multiplier": "Multiplier",
+    "aetherium.setting.renderparticles": "Render particles"
 }

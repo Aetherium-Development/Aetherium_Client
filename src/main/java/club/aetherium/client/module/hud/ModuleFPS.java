@@ -1,4 +1,4 @@
-package club.aetherium.client.module;
+package club.aetherium.client.module.hud;
 
 import club.aetherium.api.module.AbstractModule;
 import club.aetherium.api.module.annotation.IMetadata;
