@@ -10,5 +10,7 @@ import club.aetherium.api.module.annotation.IMetadata;
  */
 @IMetadata(key = "nohurtcamera", category = IMetadata.Category.MISC)
 public class ModuleNoHurtCamera extends AbstractModule {
-
+    public ModuleNoHurtCamera() {
+        super();
+    }
 }

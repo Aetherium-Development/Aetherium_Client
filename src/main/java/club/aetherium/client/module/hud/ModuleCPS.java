@@ -21,6 +21,10 @@ public class ModuleCPS extends AbstractModule {
     private long lastLeftClick;
     private long lastRightClick;
 
+    public ModuleCPS() {
+        super();
+    }
+
 
     @Override
     public String getText() {

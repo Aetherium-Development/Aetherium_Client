@@ -14,6 +14,7 @@ public class ModuleMemory extends AbstractModule {
     private final BooleanSetting displayAsPercentage;
 
     public ModuleMemory() {
+        super();
         displayAsPercentage = addSetting(new BooleanSetting(true, "display.as.percentage"));
     }
 

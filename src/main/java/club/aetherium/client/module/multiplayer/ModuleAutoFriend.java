@@ -18,6 +18,7 @@ public class ModuleAutoFriend extends AbstractModule {
     private final Pattern pattern;
 
     public ModuleAutoFriend() {
+        super();
         this.pattern = Pattern.compile("§m----------------------------------------------------Friend request from (?<name>.+)\\[ACCEPT\\] - \\[DENY\\] - \\[IGNORE\\].*");
     }
 

@@ -18,6 +18,11 @@ import java.util.regex.Pattern;
 public class ModuleAutoGG extends AbstractModule {
     private long lastTrigger;
 
+    public ModuleAutoGG() {
+        super();
+    }
+
+
     @Listen
     public void onChat(EventChat ev) {
         Pattern pattern = Pattern.compile("((((1st(( killer)|( place))?)|((the )?winn((ers?)|(ing team)))|((the )?last ((person)|(team)) standing))( #1)?(( is)|( are)|(:)|( -)) .+)|(.+ ((((is)|(are)) (((the)? winners?)))|(((have )|(has ))?won( the ((game)|(duel)))?))))\\.?!?", Pattern.CASE_INSENSITIVE);

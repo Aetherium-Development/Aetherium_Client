@@ -11,6 +11,11 @@ import net.minecraft.client.multiplayer.ServerData;
  */
 @IMetadata(key = "serverip", category = IMetadata.Category.HUD)
 public class ModuleServerIP extends AbstractModule {
+
+    public ModuleServerIP() {
+        super();
+    }
+
     @Override
     public String getText() {
         return getServerIP();

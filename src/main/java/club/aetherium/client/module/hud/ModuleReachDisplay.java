@@ -21,6 +21,10 @@ public class ModuleReachDisplay extends AbstractModule {
 
     private final DecimalFormat formatter = new DecimalFormat("0.00");
 
+    public ModuleReachDisplay() {
+        super();
+    }
+
     @Override
     public String getText() {
         return "Reach: " + formatter.format(reach) + "m";

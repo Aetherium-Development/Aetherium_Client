@@ -14,9 +14,13 @@ import io.github.nevalackin.radbus.Listen;
  */
 @IMetadata(key = "combo", category = IMetadata.Category.HUD)
 public class ModuleCombo extends AbstractModule {
+
+    public ModuleCombo() {
+        super();
+    }
+
     private long hitTime = -1;
     private int combo, target;
-
 
     @Override
     public String getText() {

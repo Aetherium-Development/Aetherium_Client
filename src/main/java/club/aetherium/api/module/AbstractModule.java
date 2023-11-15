@@ -29,6 +29,10 @@ public abstract class AbstractModule {
     private boolean state = true;
     protected final Minecraft mc = Minecraft.getMinecraft();
 
+    public AbstractModule() {
+        setState(true);
+    }
+
     private final HashMap<String, Setting<?>> settings = new HashMap<>();
 
     public String getText() {
@@ -39,6 +43,13 @@ public abstract class AbstractModule {
         settings.put(setting.getName(), setting);
         return setting;
     }
+
+    public void setState(boolean state) {
+        this.state = state;
+        onState(state);
+    }
+
+    public void onState(boolean state) {}
 
     public void render() {
         if(getText().isEmpty())

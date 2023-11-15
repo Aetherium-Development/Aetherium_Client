@@ -24,6 +24,10 @@ public class ModuleTNTTimer extends AbstractModule {
     private boolean playingBedwars = false;
     private DecimalFormat timeFormatter = new DecimalFormat("0.00");
 
+    public ModuleTNTTimer() {
+        super();
+    }
+
     public void tick() {
         if(timeFormatter == null) {
             timeFormatter = new DecimalFormat("0.00");

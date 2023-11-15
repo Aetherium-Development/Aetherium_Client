@@ -19,6 +19,7 @@ public class ModuleMotionBlur extends AbstractModule {
     public static float f;      
 
     public ModuleMotionBlur() {
+        super();
         mBlurMultiplier = new FloatSetting(5.0F, 0.0F, 10.0F, "multiplier");
     }
 

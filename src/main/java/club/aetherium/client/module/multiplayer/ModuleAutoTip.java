@@ -14,6 +14,9 @@ import io.github.nevalackin.radbus.Listen;
 public class ModuleAutoTip extends AbstractModule {
     private long lastTime;
 
+    public ModuleAutoTip() {
+        super();
+    }
 
     @Listen
     public void onTick(EventTick e) {

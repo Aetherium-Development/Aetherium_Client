@@ -18,6 +18,11 @@ public class ModuleAutoGLHF extends AbstractModule {
     private long lastTrigger;
     private boolean shouldSend;
 
+    public ModuleAutoGLHF() {
+        super();
+        this.shouldSend = true;
+    }
+
     @Listen
     public void onChat(EventChat evt) {
         if (this.state() && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP != null && System.currentTimeMillis() > this.lastTrigger + 1000L && evt.getMessage().getUnformattedText().contains("The game starts in ") && !evt.getMessage().getUnformattedText().contains(":") && this.shouldSend) {

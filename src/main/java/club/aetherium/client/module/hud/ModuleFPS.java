@@ -11,6 +11,10 @@ import net.minecraft.client.Minecraft;
  */
 @IMetadata(key = "fps", category = IMetadata.Category.MISC)
 public class ModuleFPS extends AbstractModule {
+
+    public ModuleFPS() {
+        super();
+    }
     @Override
     public String getText() {
         return "%s FPS".formatted(Minecraft.getDebugFPS());

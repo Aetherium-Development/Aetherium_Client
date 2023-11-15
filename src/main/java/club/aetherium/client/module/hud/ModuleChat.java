@@ -29,6 +29,8 @@ public class ModuleChat extends AbstractModule {
     private int line, amount;
 
     public ModuleChat() {
+        super();
+
         INSTANCE = this;
 
         color = addSetting(new ColorSetting(new Color(0, 0, 0, 100), "color"));

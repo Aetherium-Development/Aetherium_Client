@@ -15,6 +15,10 @@ import io.github.nevalackin.radbus.Listen;
 public class ModuleMention extends AbstractModule {
     private long lastTrigger;
 
+    public ModuleMention() {
+        super();
+    }
+
     @Listen
     public void onChat(EventChat ev) {
         if (this.state()) {

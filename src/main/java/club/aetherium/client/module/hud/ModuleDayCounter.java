@@ -10,6 +10,10 @@ import club.aetherium.api.module.annotation.IMetadata;
  */
 @IMetadata(key = "daycounter", category = IMetadata.Category.HUD)
 public class ModuleDayCounter extends AbstractModule {
+    public ModuleDayCounter() {
+        super();
+    }
+
     @Override
     public String getText() {
         if (mc.theWorld != null && mc.theWorld.getWorldInfo() != null) {

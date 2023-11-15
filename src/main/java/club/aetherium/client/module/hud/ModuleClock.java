@@ -13,6 +13,10 @@ import java.util.Date;
  */
 @IMetadata(key = "clock", category = IMetadata.Category.HUD)
 public class ModuleClock extends AbstractModule {
+    public ModuleClock() {
+        super();
+    }
+
     @Override
     public String getText() {
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");

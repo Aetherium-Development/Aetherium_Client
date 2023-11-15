@@ -9,4 +9,9 @@ import club.aetherium.api.module.annotation.IMetadata;
  * @project Aetherium Client
  */
 @IMetadata(key = "itemphysics", category = IMetadata.Category.MISC)
-public class ModuleItemPhysics extends AbstractModule { }
+public class ModuleItemPhysics extends AbstractModule {
+
+    public ModuleItemPhysics() {
+        super();
+    }
+}

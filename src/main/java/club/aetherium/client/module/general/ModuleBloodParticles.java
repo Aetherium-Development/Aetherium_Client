@@ -21,6 +21,7 @@ public class ModuleBloodParticles extends AbstractModule {
     private final FloatSetting multiplier;
 
     public ModuleBloodParticles() {
+        super();
         this.enabled = addSetting(new BooleanSetting(true, "renderparticles"));
         this.multiplier = addSetting(new FloatSetting(5.0f, 1.0f, 20.0f, "multiplier"));
     }
