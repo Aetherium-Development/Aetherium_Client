@@ -1,146 +1,139 @@
-package club.aetherium.client.ui;
+package club.aetherium.client.ui
 
+import club.aetherium.client.core.Aetherium.bus
+import club.aetherium.client.event.EventChat
+import club.aetherium.client.module.hud.ModuleChat
+import club.aetherium.utils.MathUtil
+import com.google.common.collect.Lists
+import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.*
+import net.minecraft.client.renderer.GlStateManager
+import net.minecraft.entity.player.EntityPlayer
+import net.minecraft.util.ChatComponentText
+import net.minecraft.util.IChatComponent
+import net.minecraft.util.MathHelper
+import org.apache.logging.log4j.LogManager
+import kotlin.math.min
 
-import club.aetherium.client.core.Aetherium;
-import club.aetherium.client.event.EventChat;
-import club.aetherium.client.module.hud.ModuleChat;
-import club.aetherium.utils.MathUtil;
-import com.google.common.collect.Lists;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.*;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.IChatComponent;
-import net.minecraft.util.MathHelper;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-import java.util.Iterator;
-import java.util.List;
-
-public class ScreenBetterChat extends GuiNewChat {
-    private static final Logger LOGGER = LogManager.getLogger();
-    private final Minecraft mc;
+class ScreenBetterChat(private val mc: Minecraft) : GuiNewChat(mc) {
     /**
      * A list of messages previously sent through the chat GUI
      */
-    private final List<String> sentMessages = Lists.<String>newArrayList();
+    private val sentMessages: MutableList<String> = Lists.newArrayList()
+
     /**
      * Chat lines to be displayed in the chat box
      */
-    private final List<ChatLine> chatLines = Lists.<ChatLine>newArrayList();
+    private val chatLines: MutableList<ChatLine> = Lists.newArrayList()
+
     /**
      * List of the ChatLines currently drawn
      */
-    private final List<ChatLine> drawnChatLines = Lists.<ChatLine>newArrayList();
-    private int scrollPos;
-    private boolean isScrolled;
-    public static float percentComplete = 0.0F;
-    public static int newLines;
-    public static long prevMillis = -1;
-    public boolean configuring;
-
-    public ScreenBetterChat(Minecraft mcIn) {
-        super(mcIn);
-        this.mc = mcIn;
-    }
-
-    public static void updatePercentage(long diff) {
-        if (percentComplete < 1) percentComplete += 0.004f * diff;
-        percentComplete = MathUtil.clamp(percentComplete, 0, 1);
-    }
-
-    public void drawChat(int updateCounter) {
-        if (configuring) return;
-        if (prevMillis == -1) {
-            prevMillis = System.currentTimeMillis();
-            return;
+    private val drawnChatLines: MutableList<ChatLine> = Lists.newArrayList()
+    private var scrollPos = 0
+    private var isScrolled = false
+    var configuring = false
+    override fun drawChat(updateCounter: Int) {
+        if (configuring) return
+        if (prevMillis == -1L) {
+            prevMillis = System.currentTimeMillis()
+            return
         }
-        long current = System.currentTimeMillis();
-        long diff = current - prevMillis;
-        prevMillis = current;
-        updatePercentage(diff);
-        float t = percentComplete;
-        float percent = 1 - (--t) * t * t * t;
-        percent = MathUtil.clamp(percent, 0, 1);
+        val current = System.currentTimeMillis()
+        val diff = current - prevMillis
+        prevMillis = current
+        updatePercentage(diff)
+        var t = percentComplete
+        var percent = 1 - --t * t * t * t
+        percent = MathUtil.clamp(percent.toDouble(), 0.0, 1.0)
         if (this.mc.gameSettings.chatVisibility != EntityPlayer.EnumChatVisibility.HIDDEN) {
-            int i = this.getLineCount();
-            int j = this.drawnChatLines.size();
-            float f = this.mc.gameSettings.chatOpacity * 0.9F + 0.1F;
-
+            val i = this.lineCount
+            val j = this.drawnChatLines.size
+            val f = this.mc.gameSettings.chatOpacity * 0.9f + 0.1f
             if (j > 0) {
-                boolean flag = false;
-
-                if (this.getChatOpen()) {
-                    flag = true;
+                var flag = false
+                if (this.chatOpen) {
+                    flag = true
                 }
-
-                float f1 = this.getChatScale();
-                int k = MathHelper.ceiling_double_int((float) this.getChatWidth() / f1);
-                GlStateManager.pushMatrix();
-                if (ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.smoothChat.getValue() && !this.isScrolled) GlStateManager.translate(2.0F, 8.0F + (9 - 9*percent)*f1, 0.0F);
-                else GlStateManager.translate(2.0f, 8.0f, 0.0F);
-                GlStateManager.scale(f1, f1, 1.0F);
-                int l = 0;
-
-                for (int i1 = 0; i1 + this.scrollPos < this.drawnChatLines.size() && i1 < i; ++i1) {
-                    ChatLine chatline = this.drawnChatLines.get(i1 + this.scrollPos);
-
+                val f1 = this.chatScale
+                val k = MathHelper.ceiling_double_int((this.chatWidth.toFloat() / f1).toDouble())
+                GlStateManager.pushMatrix()
+                if (ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.smoothChat!!.value!! && !this.isScrolled) GlStateManager.translate(
+                    2.0f,
+                    8.0f + (9 - 9 * percent) * f1,
+                    0.0f
+                ) else GlStateManager.translate(2.0f, 8.0f, 0.0f)
+                GlStateManager.scale(f1, f1, 1.0f)
+                var l = 0
+                var i1 = 0
+                while (i1 + this.scrollPos < this.drawnChatLines.size && i1 < i) {
+                    val chatline = this.drawnChatLines[i1 + this.scrollPos]
                     if (chatline != null) {
-                        int j1 = updateCounter - chatline.getUpdatedCounter();
-
+                        val j1 = updateCounter - chatline.updatedCounter
                         if (j1 < 200 || flag) {
-                            double d0 = (double) j1 / 200.0D;
-                            d0 = 1.0D - d0;
-                            d0 = d0 * 10.0D;
-                            d0 = MathHelper.clamp_double(d0, 0.0D, 1.0D) ;
-                            d0 = d0 * d0;
-                            int l1 = (int) (255.0D * d0);
-
+                            var d0 = j1.toDouble() / 200.0
+                            d0 = 1.0 - d0
+                            d0 = d0 * 10.0
+                            d0 = MathHelper.clamp_double(d0, 0.0, 1.0)
+                            d0 = d0 * d0
+                            var l1 = (255.0 * d0).toInt()
                             if (flag) {
-                                l1 = 255;
+                                l1 = 255
                             }
-
-                            l1 = (int) ((float) l1 * f);
-                            ++l;
-
+                            l1 = (l1.toFloat() * f).toInt()
+                            ++l
                             if (l1 > 3) {
-                                int i2 = 0;
-                                int j2 = -i1 * 9;
-                                int color = l1 / 2 << 24;
-                                Gui.drawRect(-2, j2 - 9, i2 + k + 4, j2, ModuleChat.INSTANCE.state() ? ModuleChat.INSTANCE.color.getValue().getRGB() : color);
-                                String s = chatline.getChatComponent().getFormattedText();
-                                GlStateManager.enableBlend();
-                                if (ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.smoothChat.getValue() && i1 <= newLines) {
-                                    this.mc.fontRendererObj.drawString(s, 0, (j2 - 8), 16777215 + ((int) (l1 * percent) << 24), ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.shadow.getValue());
+                                val i2 = 0
+                                val j2 = -i1 * 9
+                                val color = l1 / 2 shl 24
+                                drawRect(
+                                    -2,
+                                    j2 - 9,
+                                    i2 + k + 4,
+                                    j2,
+                                    if (ModuleChat.INSTANCE.state()) ModuleChat.INSTANCE.color!!.value!!.rgb else color
+                                )
+                                val s = chatline.chatComponent.formattedText
+                                GlStateManager.enableBlend()
+                                if (ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.smoothChat!!.value!! && i1 <= newLines) {
+                                    this.mc.fontRendererObj.drawString(
+                                        s,
+                                        0f,
+                                        (j2 - 8).toFloat(),
+                                        16777215 + ((l1 * percent).toInt() shl 24),
+                                        ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.shadow!!.value!!
+                                    )
                                 } else {
-                                    this.mc.fontRendererObj.drawString(s, (int) i2, (int) (j2 - 8), 16777215 + (l1 << 24), ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.shadow.getValue());
+                                    this.mc.fontRendererObj.drawString(
+                                        s,
+                                        i2.toFloat(),
+                                        (j2 - 8).toFloat(),
+                                        16777215 + (l1 shl 24),
+                                        ModuleChat.INSTANCE.state() && ModuleChat.INSTANCE.shadow!!.value!!
+                                    )
                                 }
-                                GlStateManager.disableAlpha();
-                                GlStateManager.disableBlend();
+                                GlStateManager.disableAlpha()
+                                GlStateManager.disableBlend()
                             }
                         }
                     }
+                    ++i1
                 }
-
                 if (flag) {
-                    int k2 = this.mc.fontRendererObj.FONT_HEIGHT;
-                    GlStateManager.translate(-3.0F, 0.0F, 0.0F);
-                    int l2 = j * k2 + j;
-                    int i3 = l * k2 + l;
-                    int j3 = this.scrollPos * i3 / j;
-                    int k1 = i3 * i3 / l2;
-
+                    val k2 = this.mc.fontRendererObj.FONT_HEIGHT
+                    GlStateManager.translate(-3.0f, 0.0f, 0.0f)
+                    val l2 = j * k2 + j
+                    val i3 = l * k2 + l
+                    val j3 = this.scrollPos * i3 / j
+                    val k1 = i3 * i3 / l2
                     if (l2 != i3) {
-                        int k3 = j3 > 0 ? 170 : 96;
-                        int l3 = this.isScrolled ? 13382451 : 3355562;
-                        drawRect(0, -j3, 2, -j3 - k1, l3 + (k3 << 24));
-                        drawRect(2, -j3, 1, -j3 - k1, 13421772 + (k3 << 24));
+                        val k3 = if (j3 > 0) 170 else 96
+                        val l3 = if (this.isScrolled) 13382451 else 3355562
+                        drawRect(0, -j3, 2, -j3 - k1, l3 + (k3 shl 24))
+                        drawRect(2, -j3, 1, -j3 - k1, 13421772 + (k3 shl 24))
                     }
                 }
-
-                GlStateManager.popMatrix();
+                GlStateManager.popMatrix()
             }
         }
     }
@@ -148,157 +141,148 @@ public class ScreenBetterChat extends GuiNewChat {
     /**
      * Clears the chat.
      */
-    public void clearChatMessages(boolean p_146231_1_) {
-        this.drawnChatLines.clear();
-        this.chatLines.clear();
-
+    fun clearChatMessages(p_146231_1_: Boolean) {
+        this.drawnChatLines.clear()
+        this.chatLines.clear()
         if (p_146231_1_) {
-            this.sentMessages.clear();
+            this.sentMessages.clear()
         }
     }
 
-    public void printChatMessage(IChatComponent chatComponent) {
-        EventChat event = new EventChat(chatComponent);
-        Aetherium.INSTANCE.getBus().publish(event);
-        if(!event.getCancelled()) {
-            this.printChatMessageWithOptionalDeletion(chatComponent, 0);
+    override fun printChatMessage(chatComponent: IChatComponent) {
+        val event = EventChat(chatComponent)
+        bus.publish(event)
+        if (!event.cancelled) {
+            printChatMessageWithOptionalDeletion(chatComponent, 0)
         }
     }
 
     /**
      * prints the ChatComponent to Chat. If the ID is not 0, deletes an existing Chat Line of that ID from the GUI
      */
-    public void printChatMessageWithOptionalDeletion(IChatComponent chatComponent, int chatLineId) {
-        percentComplete = 0.0F;
-        this.setChatLine(chatComponent, chatLineId, this.mc.ingameGUI.getUpdateCounter(), false);
-        LOGGER.info("[CHAT] {}", (Object) chatComponent.getUnformattedText().replaceAll("\r", "\\\\r").replaceAll("\n", "\\\\n"));
+    override fun printChatMessageWithOptionalDeletion(chatComponent: IChatComponent, chatLineId: Int) {
+        percentComplete = 0.0f
+        setChatLine(chatComponent, chatLineId, this.mc.ingameGUI.updateCounter, false)
+        LOGGER.info(
+            "[CHAT] {}",
+            chatComponent.unformattedText.replace("\r".toRegex(), "\\\\r").replace("\n".toRegex(), "\\\\n") as Any
+        )
     }
 
-    private void setChatLine(IChatComponent chatComponent, int chatLineId, int updateCounter, boolean displayOnly) {
+    private fun setChatLine(chatComponent: IChatComponent, chatLineId: Int, updateCounter: Int, displayOnly: Boolean) {
         if (chatLineId != 0) {
-            this.deleteChatLine(chatLineId);
+            deleteChatLine(chatLineId)
         }
-
-        int i = MathHelper.floor_float((float) this.getChatWidth() / this.getChatScale());
-        List<IChatComponent> list = GuiUtilRenderComponents.splitText(chatComponent, i, this.mc.fontRendererObj, false, false);
-        boolean flag = this.getChatOpen();
-        newLines = list.size() - 1;
-
-        for (IChatComponent itextcomponent : list) {
+        val i = MathHelper.floor_float(this.chatWidth.toFloat() / this.chatScale)
+        val list = GuiUtilRenderComponents.splitText(chatComponent, i, this.mc.fontRendererObj, false, false)
+        val flag = this.chatOpen
+        newLines = list.size - 1
+        for (itextcomponent in list) {
             if (flag && this.scrollPos > 0) {
-                this.isScrolled = true;
-                this.scroll(1);
+                this.isScrolled = true
+                scroll(1)
             }
-
-            this.drawnChatLines.add(0, new ChatLine(updateCounter, itextcomponent, chatLineId));
+            this.drawnChatLines.add(0, ChatLine(updateCounter, itextcomponent, chatLineId))
         }
-
-        while (this.drawnChatLines.size() > 100) {
-            this.drawnChatLines.remove(this.drawnChatLines.size() - 1);
+        while (this.drawnChatLines.size > 100) {
+            this.drawnChatLines.removeAt(this.drawnChatLines.size - 1)
         }
-
         if (!displayOnly) {
-            this.chatLines.add(0, new ChatLine(updateCounter, chatComponent, chatLineId));
-
-            while (this.chatLines.size() > 100) {
-                this.chatLines.remove(this.chatLines.size() - 1);
+            this.chatLines.add(0, ChatLine(updateCounter, chatComponent, chatLineId))
+            while (this.chatLines.size > 100) {
+                this.chatLines.removeAt(this.chatLines.size - 1)
             }
         }
     }
 
-    public void refreshChat() {
-        this.drawnChatLines.clear();
-        this.resetScroll();
-
-        for (int i = this.chatLines.size() - 1; i >= 0; --i) {
-            ChatLine chatline = this.chatLines.get(i);
-            this.setChatLine(chatline.getChatComponent(), chatline.getChatLineID(), chatline.getUpdatedCounter(), true);
+    override fun refreshChat() {
+        this.drawnChatLines.clear()
+        resetScroll()
+        for (i in this.chatLines.indices.reversed()) {
+            val chatline = this.chatLines[i]
+            setChatLine(chatline.chatComponent, chatline.chatLineID, chatline.updatedCounter, true)
         }
     }
 
     /**
      * Gets the list of messages previously sent through the chat GUI
      */
-    public List<String> getSentMessages() {
-        return this.sentMessages;
+    override fun getSentMessages(): List<String> {
+        return this.sentMessages
     }
 
     /**
      * Adds this string to the list of sent messages, for recall using the up/down arrow keys
      */
-    public void addToSentMessages(String message) {
-        if (this.sentMessages.isEmpty() || !((String) this.sentMessages.get(this.sentMessages.size() - 1)).equals(message)) {
-            this.sentMessages.add(message);
+    override fun addToSentMessages(message: String) {
+        if (this.sentMessages.isEmpty() || this.sentMessages[this.sentMessages.size - 1] != message) {
+            this.sentMessages.add(message)
         }
     }
 
     /**
      * Resets the chat scroll (executed when the GUI is closed, among others)
      */
-    public void resetScroll() {
-        this.scrollPos = 0;
-        this.isScrolled = false;
+    override fun resetScroll() {
+        this.scrollPos = 0
+        this.isScrolled = false
     }
 
     /**
      * Scrolls the chat by the given number of lines.
      */
-    public void scroll(int amount) {
-        this.scrollPos += amount;
-        int i = this.drawnChatLines.size();
-
-        if (this.scrollPos > i - this.getLineCount()) {
-            this.scrollPos = i - this.getLineCount();
+    override fun scroll(amount: Int) {
+        this.scrollPos += amount
+        val i = this.drawnChatLines.size
+        if (this.scrollPos > i - this.lineCount) {
+            this.scrollPos = i - this.lineCount
         }
-
         if (this.scrollPos <= 0) {
-            this.scrollPos = 0;
-            this.isScrolled = false;
+            this.scrollPos = 0
+            this.isScrolled = false
         }
     }
 
     /**
      * Gets the chat component under the mouse
      */
-    public IChatComponent getChatComponent(int mouseX, int mouseY) {
-        if (!this.getChatOpen()) {
-            return null;
+    override fun getChatComponent(mouseX: Int, mouseY: Int): IChatComponent? {
+        return if (!this.chatOpen) {
+            null
         } else {
-            ScaledResolution scaledresolution = new ScaledResolution(this.mc);
-            int i = scaledresolution.getScaleFactor();
-            float f = this.getChatScale();
-            int j = mouseX / i - 2 ;
-            int k = mouseY / i - 40 ;
-            j = MathHelper.floor_float((float) j / f);
-            k = MathHelper.floor_float((float) k / f);
-
+            val scaledresolution = ScaledResolution(this.mc)
+            val i = scaledresolution.scaleFactor
+            val f = this.chatScale
+            var j = mouseX / i - 2
+            var k = mouseY / i - 40
+            j = MathHelper.floor_float(j.toFloat() / f)
+            k = MathHelper.floor_float(k.toFloat() / f)
             if (j >= 0 && k >= 0) {
-                int l = Math.min(this.getLineCount(), this.drawnChatLines.size());
-
-                if (j <= MathHelper.floor_float((float) this.getChatWidth() / this.getChatScale()) && k < this.mc.fontRendererObj.FONT_HEIGHT * l + l) {
-                    int i1 = k / this.mc.fontRendererObj.FONT_HEIGHT + this.scrollPos;
-
-                    if (i1 >= 0 && i1 < this.drawnChatLines.size()) {
-                        ChatLine chatline = this.drawnChatLines.get(i1);
-                        int j1 = 0;
-
-                        for (IChatComponent itextcomponent : chatline.getChatComponent()) {
-                            if (itextcomponent instanceof ChatComponentText) {
-                                j1 += this.mc.fontRendererObj.getStringWidth(GuiUtilRenderComponents.func_178909_a(((ChatComponentText) itextcomponent).getUnformattedText(), false));
-
+                val l = min(this.lineCount.toDouble(), this.drawnChatLines.size.toDouble()).toInt()
+                if (j <= MathHelper.floor_float(this.chatWidth.toFloat() / this.chatScale) && k < this.mc.fontRendererObj.FONT_HEIGHT * l + l) {
+                    val i1 = k / this.mc.fontRendererObj.FONT_HEIGHT + this.scrollPos
+                    if (i1 >= 0 && i1 < this.drawnChatLines.size) {
+                        val chatline = this.drawnChatLines[i1]
+                        var j1 = 0
+                        for (itextcomponent in chatline.chatComponent) {
+                            if (itextcomponent is ChatComponentText) {
+                                j1 += this.mc.fontRendererObj.getStringWidth(
+                                    GuiUtilRenderComponents.func_178909_a(
+                                        itextcomponent.getUnformattedText(), false
+                                    )
+                                )
                                 if (j1 > j) {
-                                    return itextcomponent;
+                                    return itextcomponent
                                 }
                             }
                         }
                     }
-
-                    return null;
+                    null
                 } else {
-                    return null;
+                    null
                 }
             } else {
-                return null;
+                null
             }
         }
     }
@@ -306,64 +290,70 @@ public class ScreenBetterChat extends GuiNewChat {
     /**
      * Returns true if the chat GUI is open
      */
-    public boolean getChatOpen() {
-        return this.mc.currentScreen instanceof GuiChat;
+    override fun getChatOpen(): Boolean {
+        return this.mc.currentScreen is GuiChat
     }
 
     /**
      * finds and deletes a Chat line by ID
      */
-    public void deleteChatLine(int id) {
-        Iterator<ChatLine> iterator = this.drawnChatLines.iterator();
-
+    override fun deleteChatLine(id: Int) {
+        var iterator = this.drawnChatLines.iterator()
         while (iterator.hasNext()) {
-            ChatLine chatline = iterator.next();
-
-            if (chatline.getChatLineID() == id) {
-                iterator.remove();
+            val chatline = iterator.next()
+            if (chatline.chatLineID == id) {
+                iterator.remove()
             }
         }
-
-        iterator = this.chatLines.iterator();
-
+        iterator = this.chatLines.iterator()
         while (iterator.hasNext()) {
-            ChatLine chatline1 = iterator.next();
-
-            if (chatline1.getChatLineID() == id) {
-                iterator.remove();
-                break;
+            val chatline1 = iterator.next()
+            if (chatline1.chatLineID == id) {
+                iterator.remove()
+                break
             }
         }
     }
 
-    public int getChatWidth() {
-        return calculateChatboxWidth(this.mc.gameSettings.chatWidth);
+    override fun getChatWidth(): Int {
+        return calculateChatboxWidth(this.mc.gameSettings.chatWidth)
     }
 
-    public int getChatHeight() {
-        return calculateChatboxHeight(this.getChatOpen() ? this.mc.gameSettings.chatHeightFocused : this.mc.gameSettings.chatHeightUnfocused);
+    override fun getChatHeight(): Int {
+        return calculateChatboxHeight(if (this.chatOpen) this.mc.gameSettings.chatHeightFocused else this.mc.gameSettings.chatHeightUnfocused)
     }
 
     /**
      * Returns the chatscale from mc.gameSettings.chatScale
      */
-    public float getChatScale() {
-        return this.mc.gameSettings.chatScale;
+    override fun getChatScale(): Float {
+        return this.mc.gameSettings.chatScale
     }
 
-    public static int calculateChatboxWidth(float scale) {
-        int i = 320;
-        int j = 40;
-        return MathHelper.floor_float(scale * 280.0F + 40.0F);
+    override fun getLineCount(): Int {
+        return this.chatHeight / 9
     }
 
-    public static int calculateChatboxHeight(float scale) {
-        int i = 180;
-        int j = 20;
-        return MathHelper.floor_float(scale * 160.0F + 20.0F);
-    }
+    companion object {
+        private val LOGGER = LogManager.getLogger()
+        var percentComplete = 0.0f
+        var newLines = 0
+        var prevMillis: Long = -1
+        fun updatePercentage(diff: Long) {
+            if (percentComplete < 1) percentComplete += 0.004f * diff
+            percentComplete = MathUtil.clamp(percentComplete.toDouble(), 0.0, 1.0)
+        }
 
-    public int getLineCount() {
-        return this.getChatHeight() / 9;
+        fun calculateChatboxWidth(scale: Float): Int {
+            val i = 320
+            val j = 40
+            return MathHelper.floor_float(scale * 280.0f + 40.0f)
+        }
+
+        fun calculateChatboxHeight(scale: Float): Int {
+            val i = 180
+            val j = 20
+            return MathHelper.floor_float(scale * 160.0f + 20.0f)
+        }
     }
 }

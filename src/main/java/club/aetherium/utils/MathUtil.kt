@@ -1,12 +1,15 @@
-package club.aetherium.utils;
+package club.aetherium.utils
+
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * @author refactoring
  * @date 15-11-2023
  * @project Aetherium Client
  */
-public class MathUtil {
-    public static float clamp(double value, double min, double max) {
-        return (float)Math.min(Math.max(value, min), max);
+object MathUtil {
+    fun clamp(value: Double, min: Double, max: Double): Float {
+        return min(max(value, min), max).toFloat()
     }
 }
