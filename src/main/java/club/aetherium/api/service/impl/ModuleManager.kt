@@ -3,8 +3,9 @@ package club.aetherium.api.service.impl
 import club.aetherium.api.module.AbstractModule
 import club.aetherium.api.service.Service
 import club.aetherium.client.core.Aetherium.bus
-import club.aetherium.client.module.general.ModuleBloodParticles
-import club.aetherium.client.module.hud.ModuleFPS
+import club.aetherium.client.module.general.*
+import club.aetherium.client.module.multiplayer.*
+import club.aetherium.client.module.hud.*
 import club.aetherium.client.render.UI.render
 import lombok.Getter
 
@@ -15,11 +16,25 @@ import lombok.Getter
  */
 @Getter
 class ModuleManager : Service() {
-    val classModuleHashMap = HashMap<Class<out AbstractModule>, AbstractModule>()
-    val stringModuleHashMap = HashMap<String, AbstractModule>()
+    public var classModuleHashMap = HashMap<Class<out AbstractModule>, AbstractModule>()
+    public var stringModuleHashMap = HashMap<String, AbstractModule>()
+
     override fun init() {
         addModule(ModuleFPS())
         addModule(ModuleBloodParticles())
+        addModule(ModuleCPS())
+        addModule(ModuleClock())
+        addModule(ModuleCombo())
+        addModule(ModuleDayCounter())
+        addModule(ModuleMemory())
+        addModule(ModulePing())
+        addModule(ModuleSaturationLevel())
+        addModule(ModuleServerIP())
+        addModule(ModuleSpeedometer())
+        addModule(ModuleAutoFriend())
+        addModule(ModuleAutoGG())
+        addModule(ModuleAutoGLHF())
+        addModule(ModuleMention())
     }
 
     fun addModule(m: AbstractModule) {

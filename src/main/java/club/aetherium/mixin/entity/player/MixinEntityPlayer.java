@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(EntityPlayer.class)
 public class MixinEntityPlayer {
     @Inject(method = "attackTargetEntityWithCurrentItem", at = @At("HEAD"))
-    public void attackTargetEntityWithCurrentItem$HEAD(Entity targetEntity, CallbackInfo ci) {
+    public void aetherium$attackTargetEntityWithCurrentItem$HEAD(Entity targetEntity, CallbackInfo ci) {
         if (targetEntity.canAttackWithItem()) {
             Aetherium.INSTANCE.getBus().publish(new EventAttack(targetEntity));
         }

@@ -10,7 +10,9 @@
   ],
   "client": [
     "client.MixinMinecraft",
-    "client.render.MixinGuiIngame"
+    "client.network.MixinNetHandlerPlayClient",
+    "client.render.MixinGuiIngame",
+    "client.render.MixinGuiNewChat"
   ],
   "injectors": {
     "defaultRequire": 1
