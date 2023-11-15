@@ -44,6 +44,16 @@ object UI {
         GL11.glPopAttrib()
     }
 
+    fun render(func: Runnable) {
+        GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS)
+        GL11.glDisable(GL11.GL_ALPHA_TEST)
+        fixStencil()
+        nvg.beginFrame(Display.getWidth().toFloat(), Display.getHeight().toFloat(), 1F)
+        func.run();
+        nvg.endFrame()
+        GL11.glPopAttrib()
+    }
+
     fun fixStencil() {
         if (Minecraft.getMinecraft().framebuffer.depthBuffer > -1) {
             EXTFramebufferObject.glDeleteRenderbuffersEXT(Minecraft.getMinecraft().framebuffer.depthBuffer)

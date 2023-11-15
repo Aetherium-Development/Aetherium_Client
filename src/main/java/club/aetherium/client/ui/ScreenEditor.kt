@@ -1,6 +1,6 @@
 package club.aetherium.client.ui
 
-import club.aetherium.api.module.Module
+import club.aetherium.api.module.AbstractModule
 import club.aetherium.api.ui.Screen
 import club.aetherium.client.core.Aetherium
 import club.aetherium.client.render.UI
@@ -10,7 +10,7 @@ import club.aetherium.utils.DraggingHelper
 import java.awt.Color
 
 class ScreenEditor : Screen() {
-    var selected:Module? = null
+    var selected: AbstractModule? = null
     val dragging = DraggingHelper()
     override fun init() {
 
@@ -18,33 +18,29 @@ class ScreenEditor : Screen() {
 
     override fun render(mx: Float, my: Float, delta: Float) {
         NVGWrapper.endFrame()
-        Aetherium.moduleManager.forEach {
+        Aetherium.moduleManager.stringModuleHashMap.values.forEach {
             val m = it
-            if(m.state()) {
-                UI.render { m.dummy(true) }
-                m.dummy(false)
 
-                UI.render {
-                    UI.quad(m.x-4,m.y-4,m.w+8,m.h+8,8F, Paint.solid(Color(255, 255, 255, m.animation.get().toInt())).stroke(3F))
-                }
+            if(m.state()) {
+                UI.render { m.render() }
 
                 if(m.hovered())
-                    m.animation.setState(true)
-                else
-                    m.animation.setState(false)
+                    UI.render {
+                        UI.quad(m.position.x-4,m.position.y-4,m.position.width+8,m.position.height+8,8F, Paint.solid(Color(255, 255, 255)).stroke(3F))
+                    }
             }
         }
 
         if(selected != null) {
-            dragging.setPosition(mx,my,{x -> selected?.x=(x)},{y -> selected?.y=(y)})
+            dragging.setPosition(mx,my,{x -> selected?.position?.x=x },{ y -> selected?.position?.y=(y)})
         }
     }
 
     override fun click(mx: Float, my: Float, btn: Int) {
-       Aetherium.moduleManager.forEach {
-            if(it.hovered() && btn == 0 && it.state()) {
-                selected = it
-                dragging.handlePress(mx,my,it.x,it.y)
+       Aetherium.moduleManager.classModuleHashMap.forEach {
+            if(it.value.hovered() && btn == 0 && it.value.state()) {
+                selected = it.value
+                dragging.handlePress(mx,my,it.value.position.x,it.value.position.y)
             }
         }
     }

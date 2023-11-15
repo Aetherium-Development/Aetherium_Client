@@ -1,39 +1,39 @@
 package club.aetherium.client.core
 
+import club.aetherium.api.service.impl.ModuleManager
 import io.github.nevalackin.radbus.Listen
 import io.github.nevalackin.radbus.PubSub
 import club.aetherium.client.event.Event
 import club.aetherium.client.event.EventRender2D
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
-import club.aetherium.api.module.ModuleManager
-import lombok.Getter
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
 
 object Aetherium {
-    val moduleManager = ModuleManager()
     val binds = HashMap<String,KeyBinding>()
     val bus = PubSub.newInstance<Event>(::error)
+    lateinit var moduleManager: ModuleManager;
+
     private val mc = Minecraft.getMinecraft()
 
     fun init() {
         binds["clickgui"] = KeyBindingHelper.registerKeyBinding(KeyBinding("aetherium.binds.clickgui",66, "aetherium.binds.category"))
+        moduleManager = ModuleManager()
     }
 
     fun postInit() {
         bus.subscribe(this)
-        moduleManager.postInit()
+        moduleManager.init()
         UI.init()
     }
 
     @Listen
-    fun renderEvent(e:EventRender2D) {
+    fun renderEvent(e: EventRender2D) {
+        moduleManager.render();
         if(binds["clickgui"]!!.isPressed) {
             mc.displayGuiScreen(ScreenEditor())
         }
-
-        moduleManager.render()
     }
 }
