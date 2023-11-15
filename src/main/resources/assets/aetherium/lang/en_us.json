@@ -5,6 +5,6 @@
     "aetherium.category.hud": "HUD",
     "aetherium.category.multiplayer": "Multiplayer",
     "aetherium.category.misc": "Misc",
-    "aetherium.module.name.test": "Test",
-    "aetherium.module.description.test": "Test Module Description"
+    "aetherium.module.name.fps": "FPS",
+    "aetherium.module.description.fps": "Display the FPS on the HUD"
 }

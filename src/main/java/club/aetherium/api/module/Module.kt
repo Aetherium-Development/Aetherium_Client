@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 
-abstract class Module(val key: String, val descriptionKey: String, val category: Category = Category.HUD) {
+abstract class Module(val key: String, val category: Category = Category.HUD) {
     var x = 0f
     var y = 0f
     var w = 0f

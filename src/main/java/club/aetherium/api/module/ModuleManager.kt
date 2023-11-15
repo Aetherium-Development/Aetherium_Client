@@ -1,7 +1,7 @@
 package club.aetherium.api.module;
 
 import club.aetherium.api.service.Service
-import club.aetherium.client.module.ModuleTest
+import club.aetherium.client.module.ModuleFPS
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
 import net.minecraft.client.Minecraft
@@ -31,7 +31,7 @@ class ModuleManager : Service() {
     }
 
     private fun registerModules() {
-        this+ModuleTest()
+        this+ModuleFPS()
     }
 
     operator fun <T : Module> get(clazz: Class<T>): T {
