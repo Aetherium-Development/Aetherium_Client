@@ -15,9 +15,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @project Aetherium Client
  */
 @Mixin(GuiNewChat.class)
-public class MixinGuiNewChat {
-    @Inject(method = "printChatMessage", at = @At("HEAD"))
+public abstract class MixinGuiNewChat {
+    @Inject(method = "printChatMessage", at = @At("HEAD"), cancellable = true)
     public void aetherium$printChatMessage(IChatComponent message, CallbackInfo ci) {
-        Aetherium.INSTANCE.getBus().publish(new EventChat(message));
+        EventChat event = new EventChat(message);
+        
+        Aetherium.INSTANCE.getBus().publish(event);
+        
+        if (event.getCancelled()) {
+            ci.cancel();
+        }
     }
 }

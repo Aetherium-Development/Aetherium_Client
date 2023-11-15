@@ -7,6 +7,7 @@ open class Event {
     var cancelled = false
 }
 class EventUpdate : Event()
+class EventTick : Event()
 class EventRender2D(val nvg:Boolean) : Event()
 class EventAttack(val target: Entity) : Event()
 class EventDamage(val target: Entity) : Event()

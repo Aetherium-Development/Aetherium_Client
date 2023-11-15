@@ -11,6 +11,7 @@
   "client": [
     "client.MixinMinecraft",
     "client.network.MixinNetHandlerPlayClient",
+    "client.render.IMixinGuiIngame",
     "client.render.MixinGuiIngame",
     "client.render.MixinGuiNewChat"
   ],

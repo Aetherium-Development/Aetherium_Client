@@ -35,6 +35,7 @@ class ModuleManager : Service() {
         addModule(ModuleAutoGG())
         addModule(ModuleAutoGLHF())
         addModule(ModuleMention())
+        addModule(ModuleChat())
     }
 
     fun addModule(m: AbstractModule) {

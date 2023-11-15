@@ -7,6 +7,7 @@ import club.aetherium.client.event.Event
 import club.aetherium.client.event.EventRender2D
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
+import club.aetherium.utils.ChatInjectUtil
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
@@ -27,6 +28,7 @@ object Aetherium {
         bus.subscribe(this)
         moduleManager.init()
         UI.init()
+        bus.subscribe(ChatInjectUtil())
     }
 
     @Listen

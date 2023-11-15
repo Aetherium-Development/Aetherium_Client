@@ -35,9 +35,16 @@
     "aetherium.module.description.mentions": "Play the Discord mention sound when you're mentioned in chat",
     "aetherium.module.name.autofriend": "Auto Friend",
     "aetherium.module.description.autofriend": "Automatically accepts friend requests",
+    "aetherium.module.name.chat": "Chat",
+    "aetherium.module.description.chat": "Customize the chat HUD",
     "aetherium.module.name.autogg": "Auto GG",
     "aetherium.module.description.autogg": "Automatically sends a message when the game ends",
     "aetherium.setting.multiplier": "Multiplier",
     "aetherium.setting.renderparticles": "Render particles",
-    "aetherium.setting.display.as.percentage": "Display as percentage"
+    "aetherium.setting.display.as.percentage": "Display as percentage",
+    "aetherium.setting.font.size": "Font size",
+    "aetherium.setting.color": "Color",
+    "aetherium.setting.shadow": "Font shadow",
+    "aetherium.setting.compactchat": "Compact chat",
+    "aetherium.setting.smoothchat": "Smooth chat"
 }

@@ -1,6 +1,7 @@
 package club.aetherium.mixin.client;
 
 import club.aetherium.client.core.Aetherium;
+import club.aetherium.client.event.EventTick;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,5 +13,10 @@ public class MixinMinecraft {
     @Inject(method = "startGame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiIngame;<init>(Lnet/minecraft/client/Minecraft;)V"))
     public void aetherium$startGame(CallbackInfo ci) {
         Aetherium.INSTANCE.postInit();
+    }
+
+    @Inject(method = "runTick", at = @At("HEAD"))
+    public void aetherium$runTick(CallbackInfo ci) {
+        Aetherium.INSTANCE.getBus().publish(new EventTick());
     }
 }
