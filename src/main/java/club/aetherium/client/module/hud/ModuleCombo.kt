@@ -1,11 +1,10 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.client.event.Event;
-import club.aetherium.client.event.EventAttack;
-import club.aetherium.client.event.EventDamage;
-import io.github.nevalackin.radbus.Listen;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.client.event.EventAttack
+import club.aetherium.client.event.EventDamage
+import io.github.nevalackin.radbus.Listen
 
 /**
  * @author refactoring
@@ -13,54 +12,49 @@ import io.github.nevalackin.radbus.Listen;
  * @project Aetherium Client
  */
 @IMetadata(key = "combo", category = IMetadata.Category.HUD)
-public class ModuleCombo extends AbstractModule {
-
-    public ModuleCombo() {
-        super();
-    }
-
-    private long hitTime = -1;
-    private int combo, target;
-
-    @Override
-    public String getText() {
-        if (System.currentTimeMillis() - hitTime > 2000) {
-            combo = 0;
+class ModuleCombo : AbstractModule() {
+    private var hitTime: Long = -1
+    private var combo = 0
+    private var target = 0
+    override val text: String
+        get() {
+            if (System.currentTimeMillis() - hitTime > 2000) {
+                combo = 0
+            }
+            return getComboText(false)
         }
-        return getComboText(false);
+
+    fun dealHit() {
+        combo++
+        target = -1
+        hitTime = System.currentTimeMillis()
     }
 
-    public void dealHit() {
-        combo++;
-        target = -1;
-        hitTime = System.currentTimeMillis();
-    }
-
-    public void takeHit() {
-        combo = 0;
+    fun takeHit() {
+        combo = 0
     }
 
     @Listen
-    public void onEntityAttack(EventAttack event) {
-        target = event.getTarget().getEntityId();
+    fun onEntityAttack(event: EventAttack) {
+        target = event.target.entityId
     }
 
     @Listen
-    public void onEntityDamage(EventDamage event) {
-        if (event.getTarget().getEntityId() == target) {
-            dealHit();
-        } else if (event.getTarget() == mc.thePlayer) {
-            takeHit();
+    fun onEntityDamage(event: EventDamage) {
+        if (event.target.entityId == target) {
+            dealHit()
+        } else if (event.target === mc.thePlayer) {
+            takeHit()
         }
     }
 
-    public String getComboText(boolean dummy) {
-        if (dummy || combo == 0) {
-            return "No Combo";
+    fun getComboText(dummy: Boolean): String {
+        return if (dummy || combo == 0) {
+            "No Combo"
         } else if (combo == 1) {
-            return "1 Combo";
+            "1 Combo"
         } else {
-            return String.format("%s Combo", combo);
+            String.format("%s Combo", combo)
         }
     }
 }

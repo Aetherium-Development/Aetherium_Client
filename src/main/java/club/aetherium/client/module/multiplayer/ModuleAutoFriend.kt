@@ -1,12 +1,10 @@
-package club.aetherium.client.module.multiplayer;
+package club.aetherium.client.module.multiplayer
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.client.event.EventChat;
-import io.github.nevalackin.radbus.Listen;
-
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.client.event.EventChat
+import io.github.nevalackin.radbus.Listen
+import java.util.regex.Pattern
 
 /**
  * @author refactoring
@@ -14,24 +12,24 @@ import java.util.regex.Pattern;
  * @project Aetherium Client
  */
 @IMetadata(key = "autofriend", category = IMetadata.Category.MULTIPLAYER)
-public class ModuleAutoFriend extends AbstractModule {
-    private final Pattern pattern;
+class ModuleAutoFriend : AbstractModule() {
+    private val pattern: Pattern
 
-    public ModuleAutoFriend() {
-        super();
-        this.pattern = Pattern.compile("§m----------------------------------------------------Friend request from (?<name>.+)\\[ACCEPT\\] - \\[DENY\\] - \\[IGNORE\\].*");
+    init {
+        pattern =
+            Pattern.compile("§m----------------------------------------------------Friend request from (?<name>.+)\\[ACCEPT\\] - \\[DENY\\] - \\[IGNORE\\].*")
     }
 
     @Listen
-    public void onChat(EventChat evt) {
-        if (this.state() && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP != null) {
-            final Matcher matcher = this.pattern.matcher(evt.getMessage().getUnformattedText().replace("\n", ""));
+    fun onChat(evt: EventChat) {
+        if (state() && mc.currentServerData != null && mc.currentServerData.serverIP != null) {
+            val matcher = pattern.matcher(evt.message.unformattedText.replace("\n", ""))
             if (matcher.matches()) {
-                String name = matcher.group("name");
+                var name = matcher.group("name")
                 if (name.startsWith("[")) {
-                    name = name.substring(name.indexOf("] ") + 2);
+                    name = name.substring(name.indexOf("] ") + 2)
                 }
-                mc.thePlayer.sendChatMessage("/friend accept " + name);
+                mc.thePlayer.sendChatMessage("/friend accept $name")
             }
         }
     }

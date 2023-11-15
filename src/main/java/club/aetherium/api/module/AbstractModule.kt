@@ -1,93 +1,104 @@
-package club.aetherium.api.module;
+package club.aetherium.api.module
 
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.api.module.position.ModulePosition;
-import club.aetherium.api.setting.Setting;
-import club.aetherium.client.lang.Translator;
-import club.aetherium.client.render.UI;
-import club.aetherium.client.render.paint.Paint;
-import lombok.Getter;
-import lombok.Setter;
-import net.minecraft.client.Minecraft;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.Display;
-
-import java.awt.*;
-import java.util.HashMap;
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.api.module.position.ModulePosition
+import club.aetherium.api.setting.Setting
+import club.aetherium.client.lang.Translator.translate
+import club.aetherium.client.render.UI
+import club.aetherium.client.render.UI.quad
+import club.aetherium.client.render.UI.text
+import club.aetherium.client.render.UI.textWidth
+import club.aetherium.client.render.paint.Paint.Companion.solid
+import lombok.Getter
+import lombok.Setter
+import net.minecraft.client.Minecraft
+import org.lwjgl.input.Mouse
+import org.lwjgl.opengl.Display
+import java.awt.Color
 
 /**
  * @author refactoring
  * @date 14-11-2023
  * @project Aetherium Client
  */
-@Getter @Setter
-public abstract class AbstractModule {
-    public final ModulePosition position = new ModulePosition(20, 20, 0, 0);
+@Getter
+@Setter
+abstract class AbstractModule {
+    val position = ModulePosition(20f, 20f, 0f, 0f)
+    private val key = this.javaClass.getAnnotation(IMetadata::class.java).key
+    private val category = this.javaClass.getAnnotation(
+        IMetadata::class.java
+    ).category
+    private var state = true
+    protected val mc = Minecraft.getMinecraft()
+    val settings = HashMap<String?, Setting<*>>()
 
-    private final String key = this.getClass().getAnnotation(IMetadata.class).key();
-    private final IMetadata.Category category = this.getClass().getAnnotation(IMetadata.class).category();
-    private boolean state = true;
-    protected final Minecraft mc = Minecraft.getMinecraft();
-
-    public AbstractModule() {
-        setState(true);
+    init {
+        setState(true)
     }
 
-    private final HashMap<String, Setting<?>> settings = new HashMap<>();
+    open val text: String
+        get() = ""
 
-    public String getText() {
-        return "";
+    fun <T : Setting<*>?> addSetting(setting: T): T {
+        settings[setting?.name] = setting!!
+        return setting
     }
 
-    public <T extends Setting<?>> T addSetting(T setting) {
-        settings.put(setting.getName(), setting);
-        return setting;
+    fun setState(state: Boolean) {
+        this.state = state
+        onState(state)
     }
 
-    public void setState(boolean state) {
-        this.state = state;
-        onState(state);
+    fun onState(state: Boolean) {}
+    fun render() {
+        if (text.isEmpty()) return
+        if (!state()) return
+        val text = text
+        val width = textWidth(text, "medium", 25f)
+        position.width = width + 25f
+        position.height = 45f
+        quad(
+            position.x,
+            position.y,
+            position.width,
+            position.height,
+            10f,
+            solid(Color(0, 0, 0, 90)),
+            0f
+        )
+        text(
+            text,
+            position.x + position.width / 2f,
+            position.y + position.height / 2f + 1,
+            "medium",
+            25f,
+            Color.WHITE,
+            UI.Alignment.CENTER_MIDDLE,
+            0f,
+            0f
+        )
     }
 
-    public void onState(boolean state) {}
-
-    public void render() {
-        if(getText().isEmpty())
-            return;
-        if(!state()) return;
-
-        String text = getText();
-        float width = UI.INSTANCE.textWidth(text, "medium", 25f);
-
-        position.setWidth(width+25f);
-        position.setHeight(45f);
-
-        UI.INSTANCE.quad(position.getX(), position.getY(), position.getWidth(), position.getHeight(), 6f, Paint.Companion.solid(new Color(0, 0, 0, 120)), 0f);
-        UI.INSTANCE.text(text, position.getX()+position.width/2f, position.getY()+position.height/2f+1, "medium", 25f, Color.WHITE, UI.Alignment.CENTER_MIDDLE, 0, 0);
+    fun hovered(): Boolean {
+        val x = position.x
+        val y = position.y
+        val width = position.width
+        val height = position.height
+        return x <= Mouse.getX() && Mouse.getX() <= x + width && y <= Display.getHeight() - Mouse.getY() && Display.getHeight() - Mouse.getY() <= y + height
     }
 
-    public boolean hovered() {
-        float x = position.getX();
-        float y = position.getY();
-        float width = position.getWidth();
-        float height = position.getHeight();
-        return x <= Mouse.getX() && Mouse.getX() <= x + width && y <= Display.getHeight() - Mouse.getY() && Display.getHeight() - Mouse.getY() <= y + height;
+    val name: String
+        get() = translate("module.name.$key")
+    val description: String
+        get() = translate("module.description.$key")
+
+    fun toggleState(): Boolean {
+        state = !state
+        return state
     }
 
-    public String getName() {
-        return Translator.translate("module.name." + key);
-    }
-
-    public String getDescription() {
-        return Translator.translate("module.description." + key);
-    }
-
-    public boolean toggleState() {
-        state = !state;
-        return state;
-    }
-
-    public boolean state() {
-        return state;
+    fun state(): Boolean {
+        return state
     }
 }

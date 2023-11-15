@@ -1,8 +1,7 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import net.minecraft.client.multiplayer.ServerData;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
 
 /**
  * @author refactoring
@@ -10,24 +9,16 @@ import net.minecraft.client.multiplayer.ServerData;
  * @project Aetherium Client
  */
 @IMetadata(key = "serverip", category = IMetadata.Category.HUD)
-public class ModuleServerIP extends AbstractModule {
-
-    public ModuleServerIP() {
-        super();
-    }
-
-    @Override
-    public String getText() {
-        return getServerIP();
-    }
-
-    private String getServerIP() {
-        ServerData serverData = mc.getCurrentServerData();
-
-        if (serverData != null) {
-            return serverData.serverIP;
-        } else {
-            return "Singleplayer";
+class ModuleServerIP : AbstractModule() {
+    override val text: String
+        get() = serverIP
+    private val serverIP: String
+        private get() {
+            val serverData = mc.currentServerData
+            return if (serverData != null) {
+                serverData.serverIP
+            } else {
+                "Singleplayer"
+            }
         }
-    }
 }

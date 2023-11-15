@@ -1,7 +1,7 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
 
 /**
  * @author refactoring
@@ -9,12 +9,11 @@ import club.aetherium.api.module.annotation.IMetadata;
  * @project Aetherium Client
  */
 @IMetadata(key = "ping", category = IMetadata.Category.HUD)
-public class ModulePing extends AbstractModule {
-
-    public ModulePing() {
-        super();
-    }
-    public String getText() {
-        return ((this.mc.getNetHandler() != null && this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()) != null) ? String.valueOf(this.mc.getNetHandler().getPlayerInfo(this.mc.thePlayer.getUniqueID()).getResponseTime()) : -1) + " ms";
-    }
+class ModulePing : AbstractModule() {
+    override val text: String
+        get() = (if (mc.getNetHandler() != null && mc.getNetHandler()
+                .getPlayerInfo(mc.thePlayer.uniqueID) != null
+        ) mc.getNetHandler().getPlayerInfo(
+            mc.thePlayer.uniqueID
+        ).responseTime.toString() else -1).toString() + " ms"
 }

@@ -1,11 +1,8 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import org.lwjgl.input.Mouse;
-
-import java.util.ArrayList;
-import java.util.List;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import org.lwjgl.input.Mouse
 
 /**
  * @author refactoring
@@ -13,46 +10,37 @@ import java.util.List;
  * @project Aetherium Client
  */
 @IMetadata(key = "cps", category = IMetadata.Category.HUD)
-public class ModuleCPS extends AbstractModule {
-    private List<Long> leftClicks = new ArrayList<>();
-    private List<Long> rightClicks = new ArrayList<>();
-    private boolean leftButtonPressed;
-    private boolean rightButtonPressed;
-    private long lastLeftClick;
-    private long lastRightClick;
-
-    public ModuleCPS() {
-        super();
-    }
-
-
-    @Override
-    public String getText() {
-        final boolean leftPressed = Mouse.isButtonDown(0);
-        final boolean rightPressed = Mouse.isButtonDown(1);
-
-        if (leftPressed != this.leftButtonPressed) {
-            this.lastLeftClick = System.currentTimeMillis();
-            this.leftButtonPressed = leftPressed;
-            if (leftPressed) {
-                this.leftClicks.add(this.lastLeftClick);
+class ModuleCPS : AbstractModule() {
+    private val leftClicks: MutableList<Long> = ArrayList()
+    private val rightClicks: MutableList<Long> = ArrayList()
+    private var leftButtonPressed = false
+    private var rightButtonPressed = false
+    private var lastLeftClick: Long = 0
+    private var lastRightClick: Long = 0
+    override val text: String
+        get() {
+            val leftPressed = Mouse.isButtonDown(0)
+            val rightPressed = Mouse.isButtonDown(1)
+            if (leftPressed != leftButtonPressed) {
+                lastLeftClick = System.currentTimeMillis()
+                leftButtonPressed = leftPressed
+                if (leftPressed) {
+                    leftClicks.add(lastLeftClick)
+                }
             }
+            if (rightPressed != rightButtonPressed) {
+                lastRightClick = System.currentTimeMillis()
+                rightButtonPressed = rightPressed
+                if (rightPressed) {
+                    rightClicks.add(lastRightClick)
+                }
+            }
+            return getCPS(leftClicks).toString() + " | " + getCPS(rightClicks) + " CPS"
         }
 
-        if (rightPressed != this.rightButtonPressed) {
-            this.lastRightClick = System.currentTimeMillis();
-            this.rightButtonPressed = rightPressed;
-            if (rightPressed) {
-                this.rightClicks.add(this.lastRightClick);
-            }
-        }
-
-        return getCPS(this.leftClicks) + " | " + getCPS(this.rightClicks) + " CPS";
-    }
-
-    private int getCPS(List<Long> clicks) {
-        final long time = System.currentTimeMillis();
-        clicks.removeIf(aLong -> aLong + 1000 < time);
-        return clicks.size();
+    private fun getCPS(clicks: MutableList<Long>): Int {
+        val time = System.currentTimeMillis()
+        clicks.removeIf { aLong: Long -> aLong + 1000 < time }
+        return clicks.size
     }
 }

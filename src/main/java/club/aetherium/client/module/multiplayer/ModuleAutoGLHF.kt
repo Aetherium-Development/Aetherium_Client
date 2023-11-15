@@ -1,12 +1,11 @@
-package club.aetherium.client.module.multiplayer;
+package club.aetherium.client.module.multiplayer
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.client.event.EventChat;
-import io.github.nevalackin.radbus.Listen;
-
-import javax.swing.*;
-
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.client.event.EventChat
+import io.github.nevalackin.radbus.Listen
+import java.awt.event.ActionEvent
+import javax.swing.Timer
 
 /**
  * @author refactoring
@@ -14,29 +13,26 @@ import javax.swing.*;
  * @project Aetherium Client
  */
 @IMetadata(key = "autoglhf", category = IMetadata.Category.MULTIPLAYER)
-public class ModuleAutoGLHF extends AbstractModule {
-    private long lastTrigger;
-    private boolean shouldSend;
-
-    public ModuleAutoGLHF() {
-        super();
-        this.shouldSend = true;
-    }
-
+class ModuleAutoGLHF : AbstractModule() {
+    private var lastTrigger: Long = 0
+    private var shouldSend = true
     @Listen
-    public void onChat(EventChat evt) {
-        if (this.state() && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP != null && System.currentTimeMillis() > this.lastTrigger + 1000L && evt.getMessage().getUnformattedText().contains("The game starts in ") && !evt.getMessage().getUnformattedText().contains(":") && this.shouldSend) {
-            final int timeLeft = Integer.parseInt(evt.getMessage().getUnformattedText().replaceAll("\\D+", ""));
+    fun onChat(evt: EventChat) {
+        if (state() && mc.currentServerData != null && mc.currentServerData.serverIP != null && System.currentTimeMillis() > lastTrigger + 1000L && evt.message.unformattedText.contains(
+                "The game starts in "
+            ) && !evt.message.unformattedText.contains(":") && shouldSend
+        ) {
+            val timeLeft = evt.message.unformattedText.replace("\\D+".toRegex(), "").toInt()
             if (timeLeft <= 10) {
-                this.shouldSend = false;
-                final Timer t = new Timer((timeLeft + 1) * 1000, event -> {
-                    mc.thePlayer.sendChatMessage("/achat GL HF!");
-                    mc.ingameGUI.getChatGUI().addToSentMessages("/achat GL HF!");
-                    this.lastTrigger = System.currentTimeMillis();
-                    this.shouldSend = true;
-                });
-                t.setRepeats(false);
-                t.start();
+                shouldSend = false
+                val t = Timer((timeLeft + 1) * 1000) { event: ActionEvent? ->
+                    mc.thePlayer.sendChatMessage("/achat GL HF!")
+                    mc.ingameGUI.chatGUI.addToSentMessages("/achat GL HF!")
+                    lastTrigger = System.currentTimeMillis()
+                    shouldSend = true
+                }
+                t.isRepeats = false
+                t.start()
             }
         }
     }

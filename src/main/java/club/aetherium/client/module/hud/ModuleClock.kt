@@ -1,10 +1,9 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import java.text.SimpleDateFormat
+import java.util.*
 
 /**
  * @author refactoring
@@ -12,15 +11,11 @@ import java.util.Date;
  * @project Aetherium Client
  */
 @IMetadata(key = "clock", category = IMetadata.Category.HUD)
-public class ModuleClock extends AbstractModule {
-    public ModuleClock() {
-        super();
-    }
-
-    @Override
-    public String getText() {
-        SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
-        Date currentTime = new Date();
-        return sdf.format(currentTime);
-    }
+class ModuleClock : AbstractModule() {
+    override val text: String
+        get() {
+            val sdf = SimpleDateFormat("HH:mm")
+            val currentTime = Date()
+            return sdf.format(currentTime)
+        }
 }

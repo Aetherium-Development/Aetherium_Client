@@ -1,16 +1,17 @@
-package club.aetherium.api.module.position;
+package club.aetherium.api.module.position
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.AllArgsConstructor
+import lombok.Getter
+import lombok.Setter
 
 /**
  * @author refactoring
  * @date 14-11-2023
  * @project Aetherium Client
  */
-@Getter
-@AllArgsConstructor
-public class ModulePosition {
-    @Setter public float x, y, width, height;
-}
+class ModulePosition(
+    @Setter var x: Float,
+    @Setter var y: Float,
+    @Setter var width: Float,
+    @Setter var height: Float
+)

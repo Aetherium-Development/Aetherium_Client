@@ -1,7 +1,7 @@
-package club.aetherium.client.module.general;
+package club.aetherium.client.module.general
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
 
 /**
  * @author refactoring
@@ -9,8 +9,4 @@ import club.aetherium.api.module.annotation.IMetadata;
  * @project Aetherium Client
  */
 @IMetadata(key = "minimalbobbing", category = IMetadata.Category.GENERAL)
-public class ModuleMinimalBobbing extends AbstractModule {
-    public ModuleMinimalBobbing() {
-        super();
-    }
-}
+class ModuleMinimalBobbing : AbstractModule() 

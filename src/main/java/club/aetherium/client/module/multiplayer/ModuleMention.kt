@@ -1,10 +1,10 @@
-package club.aetherium.client.module.multiplayer;
+package club.aetherium.client.module.multiplayer
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.client.event.EventChat;
-import club.aetherium.utils.SoundUtil;
-import io.github.nevalackin.radbus.Listen;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.client.event.EventChat
+import club.aetherium.utils.SoundUtil.ring
+import io.github.nevalackin.radbus.Listen
 
 /**
  * @author refactoring
@@ -12,20 +12,14 @@ import io.github.nevalackin.radbus.Listen;
  * @project Aetherium Client
  */
 @IMetadata(key = "mention", category = IMetadata.Category.MULTIPLAYER)
-public class ModuleMention extends AbstractModule {
-    private long lastTrigger;
-
-    public ModuleMention() {
-        super();
-    }
-
+class ModuleMention : AbstractModule() {
+    private val lastTrigger: Long = 0
     @Listen
-    public void onChat(EventChat ev) {
-        if (this.state()) {
-            String[] messageParts = ev.getMessage().getUnformattedText().split(" ", 2);
-
-            if (messageParts.length > 1 && messageParts[1].contains(mc.getSession().getUsername())) {
-                SoundUtil.ring();
+    fun onChat(ev: EventChat) {
+        if (state()) {
+            val messageParts = ev.message.unformattedText.split(" ".toRegex(), limit = 2).toTypedArray()
+            if (messageParts.size > 1 && messageParts[1].contains(mc.session.username)) {
+                ring()
             }
         }
     }

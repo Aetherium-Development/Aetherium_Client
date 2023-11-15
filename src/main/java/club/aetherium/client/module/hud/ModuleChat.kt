@@ -1,15 +1,13 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.api.setting.type.BooleanSetting;
-import club.aetherium.api.setting.type.ColorSetting;
-import club.aetherium.client.event.EventChat;
-import io.github.nevalackin.radbus.Listen;
-import net.minecraft.client.gui.GuiNewChat;
-import net.minecraft.util.EnumChatFormatting;
-
-import java.awt.*;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.api.setting.type.BooleanSetting
+import club.aetherium.api.setting.type.ColorSetting
+import club.aetherium.client.event.EventChat
+import io.github.nevalackin.radbus.Listen
+import net.minecraft.util.EnumChatFormatting
+import java.awt.Color
 
 /**
  * @author refactoring
@@ -17,55 +15,51 @@ import java.awt.*;
  * @project Aetherium Client
  */
 @IMetadata(key = "chat", category = IMetadata.Category.HUD)
-public class ModuleChat extends AbstractModule {
-    public static ModuleChat INSTANCE;
+class ModuleChat : AbstractModule() {
+    @JvmField
+    var color: ColorSetting?
+    @JvmField
+    var shadow: BooleanSetting?
+    var compactChat: BooleanSetting?
+    @JvmField
+    var smoothChat: BooleanSetting?
+    private var lastMessage = ""
+    private var line = 0
+    private var amount = 0
 
-    public ColorSetting color;
-    public BooleanSetting shadow;
-    public BooleanSetting compactChat;
-    public BooleanSetting smoothChat;
-
-    private String lastMessage = "";
-    private int line, amount;
-
-    public ModuleChat() {
-        super();
-
-        INSTANCE = this;
-
-        color = addSetting(new ColorSetting(new Color(0, 0, 0, 100), "color"));
-        shadow = addSetting(new BooleanSetting(true, "shadow"));
-        compactChat = addSetting(new BooleanSetting(true, "compactchat"));
-        smoothChat = addSetting(new BooleanSetting(true, "smoothchat"));
+    init {
+        INSTANCE = this
+        color = addSetting(ColorSetting(Color(0, 0, 0, 100), "color"))
+        shadow = addSetting(BooleanSetting(true, "shadow"))
+        compactChat = addSetting(BooleanSetting(true, "compactchat"))
+        smoothChat = addSetting(BooleanSetting(true, "smoothchat"))
     }
 
-
     @Listen
-    public void chat(EventChat event) {
-        if(!state()) return;
-        if(!compactChat.getValue()) return;
-
-        GuiNewChat guiNewChat = mc.ingameGUI.getChatGUI();
-        if (lastMessage.equals(event.getMessage().getUnformattedText())) {
-            guiNewChat.deleteChatLine(line);
-            amount++;
-            lastMessage = event.getMessage().getUnformattedText();
-            event.getMessage().appendText(EnumChatFormatting.GRAY + " (x" + amount + ")");
+    fun chat(event: EventChat) {
+        if (!state()) return
+        if (compactChat?.value?.equals(false) == true) return
+        val guiNewChat = mc.ingameGUI.chatGUI
+        if (lastMessage == event.message.unformattedText) {
+            guiNewChat.deleteChatLine(line)
+            amount++
+            lastMessage = event.message.unformattedText
+            event.message.appendText(EnumChatFormatting.GRAY.toString() + " (x" + amount + ")")
         } else {
-            amount = 1;
-            lastMessage = event.getMessage().getUnformattedText();
+            amount = 1
+            lastMessage = event.message.unformattedText
         }
-
-        line++;
-
-        if (!event.getCancelled()) {
-            guiNewChat.printChatMessageWithOptionalDeletion(event.getMessage(), line);
+        line++
+        if (!event.cancelled) {
+            guiNewChat.printChatMessageWithOptionalDeletion(event.message, line)
         }
-
         if (line > 256) {
-            line = 0;
+            line = 0
         }
+        event.cancelled = true
+    }
 
-        event.setCancelled(true);
+    companion object {
+        lateinit var INSTANCE: ModuleChat
     }
 }

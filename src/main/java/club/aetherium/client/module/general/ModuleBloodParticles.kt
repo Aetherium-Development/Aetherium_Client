@@ -1,14 +1,14 @@
-package club.aetherium.client.module.general;
+package club.aetherium.client.module.general
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.api.setting.type.BooleanSetting;
-import club.aetherium.api.setting.type.FloatSetting;
-import club.aetherium.client.event.EventAttack;
-import io.github.nevalackin.radbus.Listen;
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
-import net.minecraft.util.EnumParticleTypes;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.api.setting.type.BooleanSetting
+import club.aetherium.api.setting.type.FloatSetting
+import club.aetherium.client.event.EventAttack
+import io.github.nevalackin.radbus.Listen
+import net.minecraft.block.Block
+import net.minecraft.init.Blocks
+import net.minecraft.util.EnumParticleTypes
 
 /**
  * @author refactoring
@@ -16,24 +16,35 @@ import net.minecraft.util.EnumParticleTypes;
  * @project Aetherium Client
  */
 @IMetadata(key = "bloodparticles", category = IMetadata.Category.GENERAL)
-public class ModuleBloodParticles extends AbstractModule {
-    private final BooleanSetting enabled;
-    private final FloatSetting multiplier;
+class ModuleBloodParticles : AbstractModule() {
+    private val enabled: BooleanSetting?
+    private val multiplier: FloatSetting?
 
-    public ModuleBloodParticles() {
-        super();
-        this.enabled = addSetting(new BooleanSetting(true, "renderparticles"));
-        this.multiplier = addSetting(new FloatSetting(5.0f, 1.0f, 20.0f, "multiplier"));
+    init {
+        enabled = addSetting(BooleanSetting(true, "renderparticles"))
+        multiplier = addSetting(FloatSetting(5.0f, 1.0f, 20.0f, "multiplier"))
     }
 
     @Listen
-    public void onAttack(EventAttack event) {
-        if(!state()) return;
-
-        if(enabled.getValue()) {
-            for (int i = 0; i < ((FloatSetting)getSettings().get("Multiplier")).getValue(); i++) {
-                mc.theWorld.spawnParticle(EnumParticleTypes.BLOCK_CRACK, event.getTarget().posX, event.getTarget().posY + event.getTarget().height - 0.75, event.getTarget().posZ, 0, 0, 0, Block.getStateId(Blocks.redstone_block.getDefaultState()));
+    fun onAttack(event: EventAttack) {
+        if (!state()) return
+        if (enabled?.value?.equals(true) == true) {
+            for (i in 0 until (settings["Multiplier"] as FloatSetting).value) {
+                mc.theWorld.spawnParticle(
+                    EnumParticleTypes.BLOCK_CRACK,
+                    event.target.posX,
+                    event.target.posY + event.target.height - 0.75,
+                    event.target.posZ,
+                    0.0,
+                    0.0,
+                    0.0,
+                    Block.getStateId(Blocks.redstone_block.defaultState)
+                )
             }
         }
     }
+}
+
+private infix fun Int.until(value: Float?): IntRange {
+    return 0 until value
 }

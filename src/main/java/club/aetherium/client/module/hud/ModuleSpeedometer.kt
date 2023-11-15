@@ -1,8 +1,8 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.utils.PlayerUtil;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.utils.PlayerUtil.Companion.speed
 
 /**
  * @author refactoring
@@ -10,14 +10,7 @@ import club.aetherium.utils.PlayerUtil;
  * @project Aetherium Client
  */
 @IMetadata(key = "speedometer", category = IMetadata.Category.HUD)
-public class ModuleSpeedometer extends AbstractModule {
-
-    public ModuleSpeedometer() {
-        super();
-    }
-
-    @Override
-    public String getText() {
-        return String.format("%.1f", PlayerUtil.Companion.getSpeed()) + " m/s";
-    }
+class ModuleSpeedometer : AbstractModule() {
+    override val text: String
+        get() = String.format("%.1f", speed) + " m/s"
 }

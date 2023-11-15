@@ -1,8 +1,8 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import net.minecraft.client.Minecraft;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import net.minecraft.client.Minecraft
 
 /**
  * @author refactoring
@@ -10,13 +10,7 @@ import net.minecraft.client.Minecraft;
  * @project Aetherium Client
  */
 @IMetadata(key = "fps", category = IMetadata.Category.MISC)
-public class ModuleFPS extends AbstractModule {
-
-    public ModuleFPS() {
-        super();
-    }
-    @Override
-    public String getText() {
-        return "%s FPS".formatted(Minecraft.getDebugFPS());
-    }
+class ModuleFPS : AbstractModule() {
+    override val text: String
+        get() = "${Minecraft.getDebugFPS()} FPS"
 }

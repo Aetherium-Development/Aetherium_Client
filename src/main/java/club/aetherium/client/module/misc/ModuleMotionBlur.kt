@@ -1,11 +1,10 @@
-package club.aetherium.client.module.misc;
+package club.aetherium.client.module.misc
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
-import club.aetherium.api.setting.type.FloatSetting;
-import club.aetherium.client.core.Aetherium;
-import net.minecraft.client.Minecraft;
-import org.lwjgl.opengl.GL11;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
+import club.aetherium.api.setting.type.FloatSetting
+import club.aetherium.client.core.Aetherium
+import org.lwjgl.opengl.GL11
 
 /**
  * @author refactoring
@@ -13,49 +12,44 @@ import org.lwjgl.opengl.GL11;
  * @project Aetherium Client
  */
 @IMetadata(key = "motionblur", category = IMetadata.Category.MISC)
-public class ModuleMotionBlur extends AbstractModule {
-    public FloatSetting mBlurMultiplier;
-    
-    public static float f;      
+class ModuleMotionBlur : AbstractModule() {
+    var mBlurMultiplier: FloatSetting
 
-    public ModuleMotionBlur() {
-        super();
-        mBlurMultiplier = new FloatSetting(5.0F, 0.0F, 10.0F, "multiplier");
+    init {
+        mBlurMultiplier = FloatSetting(5.0f, 0.0f, 10.0f, "multiplier")
     }
 
-    public static void createAccumulation() {
-        float f = getAccumulationValue();
-        GL11.glAccum(GL11.GL_MULT, f);
-        GL11.glAccum(GL11.GL_ACCUM, 1.0F - f);
-        GL11.glAccum(GL11.GL_RETURN, 1.0F);
-    }
-
-    public static float getMultiplier() {
-        return Aetherium.moduleManager.getModule(ModuleMotionBlur.class).mBlurMultiplier.getValue() * 10;
-    }
-
-    public static float getAccumulationValue() {
-        f = getMultiplier() * 12.0F;
-        long lastTimestampInGame = System.currentTimeMillis();
-
-        if (f > 996.0F) {
-            f = 996.0F;
+    companion object {
+        var f = 0f
+        @JvmStatic
+        fun createAccumulation() {
+            val f = accumulationValue
+            GL11.glAccum(GL11.GL_MULT, f)
+            GL11.glAccum(GL11.GL_ACCUM, 1.0f - f)
+            GL11.glAccum(GL11.GL_RETURN, 1.0f)
         }
 
-        if (f > 990.0F) {
-            f = 990.0F;
-        }
-
-        long i = System.currentTimeMillis() - lastTimestampInGame;
-
-        if (i > 10000L) {
-            return 0.0F;
-        } else {
-            if (f < 0.0F) {
-                f = 0.0F;
+        val multiplier: Float
+            get() = Aetherium.moduleManager.getModule(ModuleMotionBlur::class.java)!!.mBlurMultiplier.value?.times(10)!!
+        val accumulationValue: Float
+            get() {
+                f = multiplier * 12.0f
+                val lastTimestampInGame = System.currentTimeMillis()
+                if (f > 996.0f) {
+                    f = 996.0f
+                }
+                if (f > 990.0f) {
+                    f = 990.0f
+                }
+                val i = System.currentTimeMillis() - lastTimestampInGame
+                return if (i > 10000L) {
+                    0.0f
+                } else {
+                    if (f < 0.0f) {
+                        f = 0.0f
+                    }
+                    f / 1000.0f
+                }
             }
-
-            return f / 1000.0F;
-        }
     }
 }

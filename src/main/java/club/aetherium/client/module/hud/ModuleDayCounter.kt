@@ -1,7 +1,7 @@
-package club.aetherium.client.module.hud;
+package club.aetherium.client.module.hud
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
 
 /**
  * @author refactoring
@@ -9,18 +9,12 @@ import club.aetherium.api.module.annotation.IMetadata;
  * @project Aetherium Client
  */
 @IMetadata(key = "daycounter", category = IMetadata.Category.HUD)
-public class ModuleDayCounter extends AbstractModule {
-    public ModuleDayCounter() {
-        super();
-    }
-
-    @Override
-    public String getText() {
-        if (mc.theWorld != null && mc.theWorld.getWorldInfo() != null) {
-            long time = mc.theWorld.getWorldInfo().getWorldTime() / 24000L;
-            return time + " Day" + (time != 1L ? "s" : "");
+class ModuleDayCounter : AbstractModule() {
+    override val text: String
+        get() = if (mc.theWorld != null && mc.theWorld.worldInfo != null) {
+            val time = mc.theWorld.worldInfo.worldTime / 24000L
+            time.toString() + " Day" + if (time != 1L) "s" else ""
         } else {
-            return "0 Days";
+            "0 Days"
         }
-    }
 }

@@ -1,7 +1,7 @@
-package club.aetherium.client.module.misc;
+package club.aetherium.client.module.misc
 
-import club.aetherium.api.module.AbstractModule;
-import club.aetherium.api.module.annotation.IMetadata;
+import club.aetherium.api.module.AbstractModule
+import club.aetherium.api.module.annotation.IMetadata
 
 /**
  * @author refactoring
@@ -9,9 +9,4 @@ import club.aetherium.api.module.annotation.IMetadata;
  * @project Aetherium Client
  */
 @IMetadata(key = "itemphysics", category = IMetadata.Category.MISC)
-public class ModuleItemPhysics extends AbstractModule {
-
-    public ModuleItemPhysics() {
-        super();
-    }
-}
+class ModuleItemPhysics : AbstractModule() 
