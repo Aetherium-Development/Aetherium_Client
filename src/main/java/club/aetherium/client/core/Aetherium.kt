@@ -4,7 +4,6 @@ import io.github.nevalackin.radbus.Listen
 import io.github.nevalackin.radbus.PubSub
 import club.aetherium.client.event.Event
 import club.aetherium.client.event.EventRender2D
-import club.aetherium.client.module.ModuleTest
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
 import club.aetherium.api.module.ModuleManager
@@ -24,7 +23,6 @@ object Aetherium {
     fun postInit() {
         bus.subscribe(this)
         UI.init()
-        moduleManager+ModuleTest()
     }
 
     @Listen

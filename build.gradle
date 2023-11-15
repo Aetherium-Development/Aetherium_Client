@@ -59,6 +59,7 @@ dependencies {
 	commonDependencies.forEach { d -> implementation(d)}
 	compiles.forEach { d -> compileOnly(d)}
 	annotPrcs.forEach { d -> annotationProcessor(d)}
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
 }
 
 processResources {
