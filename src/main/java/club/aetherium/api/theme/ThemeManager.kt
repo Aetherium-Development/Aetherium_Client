@@ -8,12 +8,10 @@ import club.aetherium.api.service.Service
  * @project Aetherium Client
  */
 class ThemeManager : Service() {
-    private var uiTheme: UITheme? = null
-    private var accentTheme: AccentTheme? = null
+    public var uiTheme: UITheme = UITheme.DEFAULT
+    public var accentTheme: AccentTheme = AccentTheme.BLUE
     override fun init() {
         // TODO load themes from config
-        uiTheme = UITheme.DEFAULT
-        accentTheme = AccentTheme.LIGHT_PINK
     }
 
     override fun shutdown() {

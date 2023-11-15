@@ -13,6 +13,7 @@
     "client.network.MixinNetHandlerPlayClient",
     "client.render.IMixinGuiIngame",
     "client.render.MixinGuiIngame",
+    "client.render.MixinGuiMainMenu",
     "client.render.MixinGuiNewChat",
     "client.renderer.MixinEntityRenderer",
     "client.renderer.entity.MixinRenderEntityItem",
