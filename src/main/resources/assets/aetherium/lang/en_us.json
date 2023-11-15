@@ -1,0 +1,8 @@
+{
+    "aetherium.binds.clickgui": "ClickGUI",
+    "aetherium.binds.category": "Aetherium",
+    "aetherium.category.general": "General",
+    "aetherium.category.hud": "HUD",
+    "aetherium.category.multiplayer": "Multiplayer",
+    "aetherium.category.misc": "Misc"
+}

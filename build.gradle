@@ -1,41 +1,64 @@
+import org.gradle.internal.os.OperatingSystem
+
 plugins {
 	id "fabric-loom" version "1.3-SNAPSHOT"
 	id "legacy-looming" version "1.3-SNAPSHOT" // Version must be the same as fabric-loom's
 	id "maven-publish"
+	id 'org.jetbrains.kotlin.jvm' version '1.9.20'
 }
+
+apply from: 'dependencies.gradle'
 
 base.archivesName = project.archives_base_name
 version = project.mod_version
 group = project.maven_group
 
 repositories {
-	maven {
-		name = "cursed-mappings"
-		url = "https://raw.githubusercontent.com/BleachDev/cursed-mappings/main/"
-	}
+	maven { url = 'https://jitpack.io' }
+	maven { url = "https://raw.githubusercontent.com/BleachDev/cursed-mappings/main/" }
+	mavenCentral()
 }
 
-loom {
-	// Only needed for versions not available from vanilla launcher by default.
-	// customMinecraftManifest.set("https://meta.legacyfabric.net/v2/manifest/${minecraft_version}")
-
-	// Required by 1.7.x
-	// runs {
-	// 	client {
-	// 		programArgs "--userProperties", "{}"
-	// 	}
-	// }
+def lwjglNatives = "";
+switch (OperatingSystem.current()) {
+	case OperatingSystem.LINUX:
+		def osArch = System.getProperty("os.arch")
+		lwjglNatives = osArch.startsWith("arm") || osArch.startsWith("aarch64")
+				? "natives-linux-${osArch.contains("64") || osArch.startsWith("armv8") ? "arm64" : "arm32"}"
+				: "natives-linux"
+		break
+	case OperatingSystem.MAC_OS:
+		lwjglNatives = System.getProperty("os.arch").startsWith("aarch64") ? "natives-macos-arm64" : "natives-macos"
+		break
+	case OperatingSystem.WINDOWS:
+		def osArch = System.getProperty("os.arch")
+		lwjglNatives = osArch.contains("64")
+				? "natives-windows${osArch.startsWith("aarch64") ? "-arm64" : ""}"
+				: "natives-windows-x86"
+		break
 }
+
+loom {}
 
 dependencies {
+	implementation platform("org.lwjgl:lwjgl-bom:3.3.2")
+	implementation("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
+	runtimeOnly "org.lwjgl:lwjgl::$lwjglNatives"
+	runtimeOnly "org.lwjgl:lwjgl-nanovg::$lwjglNatives"
+	runtimeOnly "org.lwjgl:lwjgl-stb::$lwjglNatives"
+
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings(legacy.yarn(project.minecraft_version, project.yarn_build))
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${project.fabric_version}"
 
-	// Client Dependencies
-	implementation 'org.projectlombok:lombok:1.18.24'
-	annotationProcessor 'org.projectlombok:lombok:1.18.24'
+	/**
+	 * Client dependencies
+	 * see dependencies.gradle
+	 */
+	commonDependencies.forEach { d -> implementation(d)}
+	compiles.forEach { d -> compileOnly(d)}
+	annotPrcs.forEach { d -> annotationProcessor(d)}
 }
 
 processResources {
@@ -47,23 +70,14 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	// Ensure that the encoding is set to UTF-8, no matter what the system default is
-	// this fixes some edge cases with special characters not displaying correctly
-	// see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
 	it.options.encoding = "UTF-8"
 
 	if (JavaVersion.current().isJava9Compatible()) {
-		it.options.release = 8
+		it.options.release = 17
 	}
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_1_8
-	targetCompatibility = JavaVersion.VERSION_1_8
-
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 }
 
@@ -73,7 +87,6 @@ jar {
 	}
 }
 
-// Configure the maven publication
 publishing {
 	publications {
 		mavenJava(MavenPublication) {
@@ -81,9 +94,8 @@ publishing {
 		}
 	}
 
-	// Select the repositories you want to publish to
-	repositories {
-		// Uncomment to publish to the local maven
-		// mavenLocal()
-	}
+	repositories {}
+}
+kotlin {
+	jvmToolchain(17)
 }

@@ -15,8 +15,8 @@
   "icon": "assets/modid/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "club.aetherium.client.core.Mod"
+    "client": [
+      "club.aetherium.client.core.ClientEntrypoint"
     ]
   },
   "mixins": [

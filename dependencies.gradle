@@ -1,0 +1,14 @@
+ext {
+    commonDependencies = [
+            'io.github.nevalackin:radbus:1.0.0'.toString(),
+            'org.jetbrains.kotlin:kotlin-stdlib-jdk8'.toString()
+    ]
+
+    compiles = [
+            'org.projectlombok:lombok:1.18.30'
+    ]
+
+    annotPrcs = [
+            'org.projectlombok:lombok:1.18.30'
+    ]
+}

@@ -4,9 +4,11 @@
   "package": "club.aetherium.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "lwjgl.MixinNanoVGGLConfig"
   ],
   "client": [
-    "ExampleMixin"
+    "client.MixinMinecraft",
+    "client.render.MixinGuiIngame"
   ],
   "injectors": {
     "defaultRequire": 1
