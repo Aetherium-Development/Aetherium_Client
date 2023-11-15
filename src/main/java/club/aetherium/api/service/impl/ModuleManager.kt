@@ -43,6 +43,7 @@ class ModuleManager : Service() {
         addModule(ModuleNoHurtCamera())
         addModule(ModuleTNTTimer())
         addModule(ModuleMotionBlur())
+        addModule(ModuleToggleSprintSneak())
     }
 
     fun addModule(m: AbstractModule) {
