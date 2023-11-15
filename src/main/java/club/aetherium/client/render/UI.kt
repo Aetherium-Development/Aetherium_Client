@@ -122,6 +122,39 @@ object UI {
         gradientPaint.free()
     }
 
+
+    fun glow(
+        x: Float,
+        y: Float,
+        width: Float,
+        height: Float,
+        radius: Float,
+        blur: Float,
+        spread: Float,
+        alpha: Paint
+    ) {
+        NVGPaint.calloc().use { paint ->
+            nvgBoxGradient(
+                cx,
+                x - spread,
+                y - spread,
+                width + spread * 2,
+                height + spread * 2,
+                radius,
+                blur,
+                nvgcolor(alpha.c1),
+                nvgcolor(Color(0x00000000)),
+                paint
+            )
+            nvgBeginPath(cx)
+            nvgRect(cx, x - 50, y - 50, width + 100, height + 100)
+            nvgRoundedRect(cx, x, y, width, height, radius)
+            nvgPathWinding(cx, NVG_HOLE)
+            nvgFillPaint(cx, paint)
+            nvgFill(cx)
+        }
+    }
+
     fun glImage(x:Float, y:Float, w:Float, h:Float, radius:Float, alpha:Float) {
         val image = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D)
         var ref: Int

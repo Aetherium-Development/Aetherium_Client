@@ -44,6 +44,7 @@ class ModuleManager : Service() {
         addModule(ModuleTNTTimer())
         addModule(ModuleMotionBlur())
         addModule(ModuleToggleSprintSneak())
+        addModule(ModuleKeystrokes())
     }
 
     fun addModule(m: AbstractModule) {

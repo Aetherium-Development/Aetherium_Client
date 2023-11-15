@@ -29,7 +29,7 @@ class ModuleBloodParticles : AbstractModule() {
     fun onAttack(event: EventAttack) {
         if (!state()) return
         if (enabled?.value?.equals(true) == true) {
-            for (i in 0 until (settings["Multiplier"] as FloatSetting).value) {
+            for (i in 0 until(settings["Multiplier"] as FloatSetting).value) {
                 mc.theWorld.spawnParticle(
                     EnumParticleTypes.BLOCK_CRACK,
                     event.target.posX,
@@ -45,6 +45,6 @@ class ModuleBloodParticles : AbstractModule() {
     }
 }
 
-private infix fun Int.until(value: Float?): IntRange {
-    return 0 until value
+private infix fun Number.until(value: Float?): IntRange {
+    return this.toInt() until value!!.toInt()
 }

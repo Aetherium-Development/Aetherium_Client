@@ -101,5 +101,5 @@ class ModuleTNTTimer : AbstractModule() {
 }
 
 private operator fun Int.div(number: Number): Number {
-    return this / number
+    return this.toFloat() / number.toFloat()
 }
