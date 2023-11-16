@@ -10,6 +10,7 @@ import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
 import club.aetherium.utils.ChatInjectUtil
 import club.aetherium.utils.MovementInputInjectHandlerUtil
+import dev.tr7zw.entityculling.EntityCullingMod
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
@@ -44,6 +45,8 @@ object Aetherium {
         bus.subscribe(MovementInputInjectHandlerUtil())
 
         Display.setTitle("Aetherium Client (v$version)")
+
+        bus.subscribe(EntityCullingMod.instance);
 
         Runtime.getRuntime().addShutdownHook(Thread { shutdown() })
     }

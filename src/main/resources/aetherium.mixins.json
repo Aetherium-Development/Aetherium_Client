@@ -6,20 +6,25 @@
   "mixins": [
     "entity.player.MixinEntityPlayer",
     "lwjgl.MixinNanoVGGLConfig",
-    "lwjgl.MixinWindowsDisplay"
+    "lwjgl.MixinWindowsDisplay",
+    "tileentity.CullableMixin"
   ],
   "client": [
     "client.MixinMinecraft",
     "client.entity.IMixinEntityPlayerSP",
     "client.entity.MixinEntityPlayerSP",
     "client.network.MixinNetHandlerPlayClient",
+    "client.render.DebugHudMixin",
     "client.render.IMixinGuiIngame",
     "client.render.MixinGuiIngame",
     "client.render.MixinGuiMainMenu",
     "client.render.MixinGuiNewChat",
     "client.renderer.MixinEntityRenderer",
+    "client.renderer.entity.EntityRendererMixin",
     "client.renderer.entity.MixinRenderEntityItem",
-    "client.renderer.entity.MixinRenderTNTPrimed"
+    "client.renderer.entity.MixinRenderTNTPrimed",
+    "client.renderer.entity.WorldRendererMixin",
+    "client.renderer.tileentity.BlockEntityRenderDispatcherMixin"
   ],
   "injectors": {
     "defaultRequire": 1

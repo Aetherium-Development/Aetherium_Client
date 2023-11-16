@@ -1,7 +1,8 @@
 ext {
     commonDependencies = [
             'io.github.nevalackin:radbus:1.0.0'.toString(),
-            'org.jetbrains.kotlin:kotlin-stdlib-jdk8'.toString()
+            'org.jetbrains.kotlin:kotlin-stdlib-jdk8'.toString(),
+            'com.logisticscraft:occlusionculling:0.0.5-SNAPSHOT'.toString()
     ]
 
     compiles = [
