@@ -21,5 +21,5 @@ class ModuleToggleSprintSneak : AbstractModule() {
     }
 
     override val text: String
-        get() = AetheriumMovementInput.INSTANCE.getDisplayText()
+        get() = AetheriumMovementInput.INSTANCE.displayText
 }
