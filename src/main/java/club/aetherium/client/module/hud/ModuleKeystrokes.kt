@@ -9,6 +9,7 @@ import club.aetherium.client.render.animation.Animation
 import club.aetherium.client.render.animation.Easing
 import club.aetherium.client.render.paint.Paint
 import club.aetherium.utils.ColorUtil
+import club.aetherium.utils.GridBuilder
 import io.github.nevalackin.radbus.Listen
 import net.minecraft.client.settings.GameSettings
 import net.minecraft.client.settings.KeyBinding
@@ -23,15 +24,27 @@ import java.awt.Color
 @IMetadata(key = "keystrokes", category = IMetadata.Category.MULTIPLAYER)
 class ModuleKeystrokes : AbstractModule {
     val keys: ArrayList<Key> = ArrayList()
+    private val gridBuilder = GridBuilder(60f, 60f, 6f, 3)
 
     constructor() {
         position.width = 60f * 3.2f
         position.height = 60f * 3.2f
 
-        keys.add(Key(position.width/2f-30f,0f,60f,60f,mc.gameSettings.keyBindForward,"W"))
-        keys.add(Key(0f,65f,60f,60f,mc.gameSettings.keyBindLeft,"A"))
-        keys.add(Key(65f,65f,60f,60f,mc.gameSettings.keyBindBack,"S"))
-        keys.add(Key(62f*2f+6f,65f,60f,60f,mc.gameSettings.keyBindRight,"D"))
+        gridBuilder.increment()
+        keys.add(Key(gridBuilder.offsetX,gridBuilder.offsetY,gridBuilder.width,gridBuilder.height,mc.gameSettings.keyBindForward,"W"))
+        gridBuilder.increment()
+        gridBuilder.increment()
+        keys.add(Key(gridBuilder.offsetX,gridBuilder.offsetY,gridBuilder.width,gridBuilder.height,mc.gameSettings.keyBindLeft,"A"))
+        gridBuilder.increment()
+        keys.add(Key(gridBuilder.offsetX,gridBuilder.offsetY,gridBuilder.width,gridBuilder.height,mc.gameSettings.keyBindBack,"S"))
+        gridBuilder.increment()
+        keys.add(Key(gridBuilder.offsetX,gridBuilder.offsetY,gridBuilder.width,gridBuilder.height,mc.gameSettings.keyBindRight,"D"))
+        gridBuilder.increment()
+        gridBuilder.spacing = 0f
+        gridBuilder.width = position.width
+        keys.add(Key(gridBuilder.offsetX,gridBuilder.offsetY,gridBuilder.width,gridBuilder.height,mc.gameSettings.keyBindJump,"Space"))
+        gridBuilder.spacing = 6f
+        gridBuilder.width = 60f
 
         keys.forEach {
             it.init()
@@ -62,22 +75,20 @@ class Key(var x:Float,var y:Float,var w:Float,var h:Float,val keyCode: KeyBindin
     }
 
     fun render() {
+        val renderer = MCTextRenderer()
+
         val animVal = anim.get()
 
         UI.render {
             UI.quad(x,y,w,h,0f,Paint.solid(ColorUtil.transition(Color(0,0,0,120),Color(255,255,255,120),animVal)))
         }
+        MCTextRenderer.drawString(renderer,GameSettings.getKeyDisplayString(this.keyCode.keyCode),x+w/2f+1f, y+h/2f+1f, 24f,
+            ColorUtil.transition(Color(255, 255, 255), Color(0, 0, 0), animVal))
 
-        val renderer = MCTextRenderer()
 
-        if(keyCode.isKeyDown) {
+        if(keyCode.isKeyDown)
             anim.setState(false)
-//            UI.text(GameSettings.getKeyDisplayString(this.keyCode.keyCode),x+w/2f,y+h/2f,"medium",30f,Color(0, 0, 0),UI.Alignment.CENTER_MIDDLE)
-            MCTextRenderer.drawString(renderer,GameSettings.getKeyDisplayString(this.keyCode.keyCode),x+w/2f+1f, y+h/2f+1f, 24f, Color(0, 0, 0))
-        } else {
+        else
             anim.setState(true)
-//            UI.text(GameSettings.getKeyDisplayString(this.keyCode.keyCode),x+w/2f,y+h/2f,"medium",30f,Color(255, 255, 255),UI.Alignment.CENTER_MIDDLE)
-            MCTextRenderer.drawString(renderer,GameSettings.getKeyDisplayString(this.keyCode.keyCode),x+w/2f+1f, y+h/2f+1f, 24f, Color(255, 255, 255))
-        }
     }
 }
