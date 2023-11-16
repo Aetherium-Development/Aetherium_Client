@@ -6,7 +6,7 @@ import java.awt.Color
 import java.io.IOException
 import java.nio.ByteBuffer
 
-object NVGHelper {
+object VGHelper {
     val imagesmap = HashMap<String, Int>()
     const val DRAW_STROKE = 0
     const val DRAW_FILL = 1

@@ -9,10 +9,11 @@ import club.aetherium.client.event.EventRender2D
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
 import club.aetherium.utils.ChatInjectUtil
+import club.aetherium.utils.MovementInputInjectHandlerUtil
 import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.settings.KeyBinding
-import org.lwjgl.util.Display
+import org.lwjgl.opengl.Display
 
 object Aetherium {
     val binds = HashMap<String,KeyBinding>()
@@ -40,8 +41,9 @@ object Aetherium {
         UI.init()
 
         bus.subscribe(ChatInjectUtil())
+        bus.subscribe(MovementInputInjectHandlerUtil())
 
-        org.lwjgl.opengl.Display.setTitle("Aetherium Client (v$version)")
+        Display.setTitle("Aetherium Client (v$version)")
 
         Runtime.getRuntime().addShutdownHook(Thread { shutdown() })
     }

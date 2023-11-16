@@ -6,6 +6,7 @@ import club.aetherium.client.core.Aetherium.bus
 import club.aetherium.client.module.general.*
 import club.aetherium.client.module.multiplayer.*
 import club.aetherium.client.module.hud.*
+import club.aetherium.client.module.hud.ModuleToggleSprintSneak
 import club.aetherium.client.module.misc.*
 import club.aetherium.client.render.UI.render
 import lombok.Getter

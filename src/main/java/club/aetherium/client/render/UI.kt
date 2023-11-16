@@ -2,14 +2,14 @@ package club.aetherium.client.render
 
 import club.aetherium.client.render.paint.FillMode
 import club.aetherium.client.render.paint.Paint
-import club.aetherium.client.render.util.NVGHelper.DRAW_FILL
-import club.aetherium.client.render.util.NVGHelper.initFont
-import club.aetherium.client.render.util.NVGHelper.nvgcolor
-import club.aetherium.client.render.util.NVGHelper.path
+import club.aetherium.client.render.util.VGHelper.DRAW_FILL
+import club.aetherium.client.render.util.VGHelper.nvgcolor
+import club.aetherium.client.render.util.VGHelper.path
 import club.aetherium.client.render.util.NVGWrapper.cx
 import club.aetherium.client.render.util.NVGWrapper.fillPaint
 import club.aetherium.client.render.util.NVGWrapper.imagePattern
 import club.aetherium.client.render.util.NVGWrapper.rrect
+import club.aetherium.client.render.util.VGHelper.initFont
 import net.minecraft.client.Minecraft
 import org.lwjgl.nanovg.NVGColor
 import org.lwjgl.nanovg.NVGPaint
