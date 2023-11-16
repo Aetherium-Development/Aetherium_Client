@@ -2,96 +2,69 @@ package club.aetherium.utils.movement
 
 import club.aetherium.client.core.Aetherium
 import club.aetherium.client.module.hud.ModuleToggleSprintSneak
-import club.aetherium.client.module.misc.ModuleMotionBlur
 import net.minecraft.client.Minecraft
 import net.minecraft.client.entity.EntityPlayerSP
 import net.minecraft.client.settings.GameSettings
 import net.minecraft.potion.Potion
 import net.minecraft.util.MovementInput
+import java.text.DecimalFormat
 
-class AetheriumMovementInput constructor(gameSettings: GameSettings) : MovementInput() {
-
+/**
+ * @author refactoring
+ * @date 15-11-2023
+ * @project Aetherium Client
+ */
+class AetheriumMovementInput(private val gameSettings: GameSettings) : MovementInput() {
     private var sprint = false
-    private val gameSettings: GameSettings
-    private var sneakWasPressed = 0
+    private val sneakWasPressed = 0
     private var sprintWasPressed = 0
-    private val player: EntityPlayerSP
-    private val mc = Minecraft.getMinecraft()
-
-    init {
-        this.gameSettings = gameSettings
-        this.player = mc.thePlayer
-    }
-
+    private var player: EntityPlayerSP? = null
+    private var originalFlySpeed = -1.0f
+    private var boostedFlySpeed = 1f
+    private val mc: Minecraft
     override fun updatePlayerMoveState() {
-        val module = Aetherium.moduleManager.getModule(ModuleToggleSprintSneak::class.java)
+        player = mc.thePlayer
         moveStrafe = 0.0f
         moveForward = 0.0f
-
         if (gameSettings.keyBindForward.isKeyDown) {
             moveForward++
         }
-
         if (gameSettings.keyBindBack.isKeyDown) {
             moveForward--
         }
-
         if (gameSettings.keyBindLeft.isKeyDown) {
             moveStrafe++
         }
-
         if (gameSettings.keyBindRight.isKeyDown) {
             moveStrafe--
         }
-
         jump = gameSettings.keyBindJump.isKeyDown
-
-        if (module?.state()?.equals(true) == true) {
-            if (gameSettings.keyBindSneak.isKeyDown) {
-                if (sneakWasPressed == 0) {
-                    if (sneak) {
-                        sneakWasPressed = -1
-                    }
-                    else if (player.isRiding || player.capabilities.isFlying) {
-                        sneakWasPressed = module.keyHoldTicks + 1
-                    } else {
-                        sneakWasPressed = 1
-                    }
-                    sneak = !sneak
-                }
-                else if (sneakWasPressed > 0) {
-                    sneakWasPressed++
-                }
-            }
-            else if ((module.keyHoldTicks > 0) && (sneakWasPressed > module.keyHoldTicks)) {
-                sneak = false
-            }
-            sneakWasPressed = 0
-        } else {
-            sneak = gameSettings.keyBindSneak.isKeyDown
-        }
-
+        sneak = gameSettings.keyBindSneak.isKeyDown
         if (sneak) {
             moveStrafe *= 0.3f
             moveForward *= 0.3f
         }
-
-        if (module?.state()?.equals(true) == true) {
+        if (Aetherium.moduleManager.getModule(ModuleToggleSprintSneak::class.java)!!.state()) {
             if (gameSettings.keyBindSprint.isKeyDown) {
                 if (sprintWasPressed == 0) {
-                    if (sprint) {
-                        sprintWasPressed = -1
-                    } else if (player.capabilities.isFlying) {
-                        sprintWasPressed = module.keyHoldTicks + 1
+                    sprintWasPressed = if (sprint) {
+                        -1
+                    } else if (player?.capabilities?.isFlying!!) {
+                        Aetherium.moduleManager.getModule(
+                            ModuleToggleSprintSneak::class.java
+                        )!!.keyHoldTicks + 1
                     } else {
-                        sprintWasPressed = 1
+                        1
                     }
-                }
-                else if(sprintWasPressed > 0) {
+                    sprint = !sprint
+                } else if (sprintWasPressed > 0) {
                     sprintWasPressed++
                 }
             } else {
-                if ((module.keyHoldTicks > 0) && (sprintWasPressed > module.keyHoldTicks)) {
+                if (Aetherium.moduleManager.getModule(ModuleToggleSprintSneak::class.java)!!.keyHoldTicks > 0 && sprintWasPressed > Aetherium.moduleManager.getModule(
+                        ModuleToggleSprintSneak::class.java
+                    )!!.keyHoldTicks
+                ) {
                     sprint = false
                 }
                 sprintWasPressed = 0
@@ -99,39 +72,71 @@ class AetheriumMovementInput constructor(gameSettings: GameSettings) : MovementI
         } else {
             sprint = false
         }
-
-        if (sprint && moveForward == 1.0F && player.onGround && !player.isUsingItem && !player.isPotionActive(Potion.blindness)) {
-            player.isSprinting = true
+        if (sprint && moveForward == 1.0f && player?.onGround!! && !player?.isUsingItem()!! && !player?.isPotionActive(Potion.blindness)!!) {
+            player?.setSprinting(true)
+        }
+        if (Aetherium.moduleManager.getModule(ModuleToggleSprintSneak::class.java)!!.flyBoost && player?.capabilities?.isCreativeMode!! && player?.capabilities?.isFlying!! && mc.renderViewEntity === player && sprint) {
+            if (originalFlySpeed < 0.0f || player?.capabilities?.flySpeed != boostedFlySpeed) {
+                originalFlySpeed = player?.capabilities?.flySpeed!!
+            }
+            boostedFlySpeed = originalFlySpeed * Aetherium.moduleManager.getModule(
+                ModuleToggleSprintSneak::class.java
+            )!!.flyBoostFactor
+            player?.capabilities?.flySpeed = boostedFlySpeed
+            if (sneak) {
+                player?.motionY = player?.motionY?.minus(
+                    0.15 * (Aetherium.moduleManager.getModule(
+                        ModuleToggleSprintSneak::class.java
+                    )!!.flyBoostFactor - 1.0f).toDouble()
+                )!!
+            }
+            if (jump) {
+                player?.motionY = player?.motionY?.plus(
+                    0.15 * (Aetherium.moduleManager.getModule(
+                        ModuleToggleSprintSneak::class.java
+                    )!!.flyBoostFactor - 1.0f).toDouble()
+                )!!
+            }
+        } else {
+            if (player?.capabilities?.flySpeed == boostedFlySpeed) {
+                player?.capabilities?.flySpeed = originalFlySpeed
+            }
+            originalFlySpeed = -1.0f
         }
     }
 
-    public fun getDisplayText(): String {
-        var displayText = ""
+    init {
+        mc = Minecraft.getMinecraft()
+    }
 
-        var isFlying = mc.thePlayer.capabilities.isFlying
-        var isHoldingSneak = gameSettings.keyBindSprint.isKeyDown
-        var isHoldingSprint = gameSettings.keyBindSprint.isKeyDown
-
-        if (isFlying) {
-            displayText += "[Flying] "
-        }
-
-        if (sneak) {
-            if (!isFlying) {
-                if (isHoldingSneak) {
-                    displayText += "[Sneaking (Key Held)] "
+    val displayText: String
+        get() {
+            var displayText = ""
+            val isFlying = mc.thePlayer.capabilities.isFlying
+            val isRiding = mc.thePlayer.isRiding
+            val isHoldingSneak = gameSettings.keyBindSneak.isKeyDown
+            val isHoldingSprint = gameSettings.keyBindSprint.isKeyDown
+            if (isFlying) {
+                displayText += if (originalFlySpeed > 0.0f) {
+                    "[Flying (" + df.format((boostedFlySpeed / originalFlySpeed).toDouble()) + "x Boost)]  "
                 } else {
-                    displayText += "[Sneaking (Toggled)] "
+                    "[Flying]  "
                 }
             }
-        } else if (sprint && !isFlying) {
-            if (isHoldingSprint) {
-                displayText += "[Sprinting (Key Held)]"
-            } else {
-                displayText += "[Sprinting (Toggled)]"
+            if (isRiding) {
+                displayText += "[Riding]  "
+            } else if (sprint && !isFlying && !isRiding) {
+                displayText += if (isHoldingSprint) {
+                    "[Sprinting (Key Held)]  "
+                } else {
+                    "[Sprinting (Toggled)]  "
+                }
             }
+            return displayText.trim { it <= ' ' }
         }
 
-        return displayText.trim()
+    companion object {
+        var INSTANCE = AetheriumMovementInput(Minecraft.getMinecraft().gameSettings)
+        private val df = DecimalFormat("#.0")
     }
 }
