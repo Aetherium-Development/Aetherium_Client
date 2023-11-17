@@ -24,11 +24,9 @@ public class Notification extends UIElement {
     private final SimpleAnimation animation = new SimpleAnimation(0);
     private final String message, detail;
     private final TimerUtil timer = new TimerUtil();
-    private boolean done = false;
 
-    public boolean isShown() {
-        return !this.isDone();
-    }
+    private boolean done = false;
+    private boolean visible = false;
 
     public Notification(NotificationType type, String message, String detail) {
         this.message = message;

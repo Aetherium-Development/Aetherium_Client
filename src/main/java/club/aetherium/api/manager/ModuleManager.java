@@ -72,6 +72,7 @@ public class ModuleManager {
         addModule(new MinimalBobbingModule());
         addModule(new ChunkBordersModule());
         addModule(new HitboxModule());
+        addModule(new SnaplookModule());
 
         AtomicInteger i = new AtomicInteger(1);
 

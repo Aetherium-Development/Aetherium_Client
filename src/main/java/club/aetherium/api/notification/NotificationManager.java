@@ -28,7 +28,6 @@ public class NotificationManager {
         }
 
         if(rendering != null) {
-            Logger.info(rendering.getMessage());
             rendering.renderElement(0, 0);
         }
     }

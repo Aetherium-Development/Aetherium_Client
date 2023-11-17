@@ -182,4 +182,8 @@ public abstract class Module {
     public ColorSetting getColorSetting(String name) {
         return (ColorSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
+
+    public ModeSetting getModeSetting(String name) {
+        return (ModeSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
 }
