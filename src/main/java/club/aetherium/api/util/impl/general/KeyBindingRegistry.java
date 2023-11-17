@@ -1,6 +1,7 @@
 package club.aetherium.api.util.impl.general;
 
 import club.aetherium.api.util.Utility;
+import net.legacyfabric.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 import net.minecraft.client.settings.KeyBinding;
 import org.apache.commons.lang3.ArrayUtils;
 
@@ -11,7 +12,6 @@ import org.apache.commons.lang3.ArrayUtils;
  */
 public class KeyBindingRegistry implements Utility {
     public static void register(KeyBinding key) {
-//        mc.gameSettings.keyBindings = ArrayUtils.add(mc.gameSettings.keyBindings, key);
+        KeyBindingRegistryImpl.registerKeyBinding(key);
     }
-
 }

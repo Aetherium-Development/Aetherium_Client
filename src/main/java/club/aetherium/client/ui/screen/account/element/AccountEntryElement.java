@@ -30,7 +30,7 @@ public class AccountEntryElement extends UIElement {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
+        NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
         NanoVGHelper.getInstance().drawImage(HeadRenderUtil.getHeadLocation(parent.getUsername()), parent.getUsername(), getX() + 10, getY() + 10, 64, 64, 7);
         NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, parent.getUsername(), getX() + 100, getY() + getHeight() / 2 - 7, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, parent.getRefreshToken().equalsIgnoreCase("CRACKED") ? "Cracked" : "Premium", getX() + 100, getY() + getHeight() / 2 + 15, 18, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
