@@ -4,6 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.general.*;
+import club.aetherium.client.modules.general.rawinput.RawInputModule;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.multiplayer.AutoFriendModule;
 import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
