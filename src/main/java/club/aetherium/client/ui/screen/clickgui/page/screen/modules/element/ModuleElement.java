@@ -49,10 +49,10 @@ public class ModuleElement extends UIElement {
         Bounding bounding = new Bounding(x + getWidth() - 180, y + 18, 120, 34);
 
         if(parent.isEnabled()) {
-            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 190));
+            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 220));
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Enabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         } else {
-            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 190));
+            NanoVGHelper.getInstance().drawRoundedRect(x + getWidth() - 180, y + 18, 120, 34, 10, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 200));
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Disabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         }
 
