@@ -28,7 +28,7 @@ public class ModuleElement extends UIElement {
 
     public ModuleElement(Module parent, float x, float y, float w) {
         this.parent = parent;
-        icon = new ResourceLocation("aetherium/icons/modules/" + parent.getName().toLowerCase() + "-52x52.png");
+        icon = new ResourceLocation("aetherium/icons/modules/" + parent.getName().toLowerCase().replaceAll(" ", "_") + "-52x52.png");
         this.x = (int)x;
         this.y = (int)y;
         setWidth((int)w).setHeight(70);
@@ -38,7 +38,11 @@ public class ModuleElement extends UIElement {
     public void renderElement(float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawRoundedRect(x, y, width, height, 10,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 255));
-        NanoVGHelper.getInstance().drawRoundedRect(x + 13, y + 11, 48, 48, 10, Color.GRAY);
+        try {
+            NanoVGHelper.getInstance().drawImage(icon, x + 13, y + 13, 44, 44, 10);
+        } catch (Exception ignored) {
+            NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/icons/modules/plugin.png"), x + 13, y + 13, 44, 44, 10);
+        }
         NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, parent.getName(), x + 75, y + 17 - 2, 23, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, parent.getDescription(), x + 75, y + 40 - 2, 20, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 

@@ -107,7 +107,6 @@ public class ModulesScreen extends UIScreen {
 
             float totalScroll = ((window.getHeight() - 70f) - multiplier.get());
 
-
             if (scroll2 < totalScroll) {
                 scroll2 = totalScroll;
             }
@@ -117,7 +116,6 @@ public class ModulesScreen extends UIScreen {
             }
 
             scrollAnimation2.setAnimation(scroll2, 20);
-
 
             settingElements.forEach(el -> {
                 el.setY((int) (el.getY() + scrollAnimation2.getValue()));
@@ -151,7 +149,7 @@ public class ModulesScreen extends UIScreen {
                 scroll += 70;
             }
 
-            float totalScroll = (moduleElements.size() - 6) * 90 * -1;
+            float totalScroll = (moduleElements.size() - 6.25f) * 90 * -1;
 
             if (scroll < totalScroll) {
                 scroll = totalScroll;

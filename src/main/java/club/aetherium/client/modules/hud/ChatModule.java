@@ -31,12 +31,12 @@ public class ChatModule extends Module {
     @Override
     public void init() {
         color = new ColorSetting("Color", new Color(0, 0, 0, 120));
-        color.setAlpha(120);
         this.shadow = new BooleanSetting("Shadow", true);
         this.compactChat = new BooleanSetting("Compact Chat", true);
+        addSetting(new BooleanSetting("Smooth Chat", true));
+        color.setAlpha(120);
         addSetting(color);
         addSetting(shadow);
-        addSetting(new BooleanSetting("Smooth Chat", true));
         addSetting(compactChat);
         ChatModule.instance = this;
     }

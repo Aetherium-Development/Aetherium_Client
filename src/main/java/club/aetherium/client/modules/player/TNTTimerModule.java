@@ -23,7 +23,7 @@ import java.text.DecimalFormat;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "TNTTimer", description = "Renders a timer above TNT", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "TNT Timer", description = "Renders a timer above TNT", category = MetaCategory.PLAYER, hud = false)
 public class TNTTimerModule extends Module {
     private boolean playingBedwars = false;
     private DecimalFormat timeFormatter = new DecimalFormat("0.00");
