@@ -1,0 +1,110 @@
+package club.aetherium.api.manager;
+
+import club.aetherium.api.module.Module;
+import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.modules.general.*;
+import club.aetherium.client.modules.hud.*;
+import club.aetherium.client.modules.multiplayer.AutoFriendModule;
+import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
+import club.aetherium.client.modules.multiplayer.MentionModule;
+import club.aetherium.client.modules.player.*;
+import club.aetherium.client.modules.multiplayer.AutoGGModule;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
+
+/**
+ * @author refactoring
+ * @date 30-10-2023
+ * @project Aetherium_Client
+ */
+
+public class ModuleManager {
+    private final HashMap<String, Module> moduleNameMap = new HashMap<>();
+    private final HashMap<Class<? extends Module>, Module> moduleClassMap = new HashMap<>();
+
+    public ModuleManager() {
+        addModule(new FPSModule());
+        addModule(new PingModule());
+        addModule(new MotionBlurModule());
+        addModule(new FreelookModule());
+        addModule(new CPSModule());
+        addModule(new ClockModule());
+        addModule(new CoordinatesModule());
+        addModule(new MemoryModule());
+        addModule(new DayCounterModule());
+        addModule(new ReachDisplayModule());
+        addModule(new ServerIPModule());
+        addModule(new ToggleSprintModule());
+        addModule(new ToggleSneakModule());
+        addModule(new NoPumpkinModule());
+        addModule(new SpotifyDisplayModule());
+        addModule(new KeystrokesModule());
+        addModule(new AutoGGModule());
+        addModule(new SaturationLevelModule());
+        addModule(new TimeChangerModule());
+        addModule(new HitColorModule());
+        addModule(new FullbrightModule());
+        addModule(new BlockOutlineModule());
+        addModule(new SpeedometerModule());
+        addModule(new WindowedFullscreenModule());
+        addModule(new AutoTipModule());
+        addModule(new ArmorStatusModule());
+        addModule(new HackOverlayModule());
+        addModule(new OldAnimationsModule());
+        addModule(new ChatModule());
+        addModule(new AutoGLHFModule());
+        addModule(new AutoFriendModule());
+        addModule(new MentionModule());
+        addModule(new ItemPhysicsModule());
+        addModule(new EntityCullingModule());
+        addModule(new HitDelayFixModule());
+        addModule(new NoHurtCameraModule());
+        addModule(new TNTTimerModule());
+        addModule(new ZoomModule());
+        addModule(new ParticlesModule());
+        addModule(new ComboCounterModule());
+        addModule(new BloodParticlesModule());
+        addModule(new PackDisplayModule());
+        addModule(new MinimalBobbingModule());
+        addModule(new ChunkBordersModule());
+        addModule(new HitboxModule());
+
+        AtomicInteger i = new AtomicInteger(1);
+
+        System.out.println(moduleClassMap.size() + " modules found.");
+
+        moduleClassMap.values().forEach(m -> {
+            System.out.println(i + ". " + m.getName());
+            AetheriumClient.getInstance().getEventManager().register(m);
+            i.getAndIncrement();
+        });
+
+        Logger.info("[Module Manager] " + moduleClassMap.size() + " modules loaded!");
+    }
+
+    private void addModule(Module module) {
+        moduleNameMap.put(module.getName(), module);
+        moduleClassMap.put(module.getClass(), module);
+    }
+
+    public ArrayList<Module> getEnabledModules() {
+        return moduleNameMap.values().stream().filter(Module::isEnabled).collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    public ArrayList<Module> getModules() {
+        return new ArrayList<>(moduleNameMap.values());
+    }
+
+    public Module getModule(String name) {
+        return moduleNameMap.get(name);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Module> T getModule(Class<T> clazz) {
+        return (T) moduleClassMap.get(clazz);
+    }
+}

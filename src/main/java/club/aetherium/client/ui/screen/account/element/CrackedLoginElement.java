@@ -1,0 +1,98 @@
+package club.aetherium.client.ui.screen.account.element;
+
+import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.ui.framework.UIElement;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiScreen;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.nanovg.NanoVG;
+
+import java.awt.*;
+
+/**
+ * @author refactoring
+ * @date 09-11-2023
+ * @project aetherium.client
+ */
+public class CrackedLoginElement extends UIElement {
+    private int caretPos = 0;
+    private final String text;
+    public String actualText = "";
+    private boolean selected = false;
+
+    public CrackedLoginElement(String text, float w, float x, float y) {
+        setX((int)x);
+        setY((int)y);
+        setWidth((int)w);
+        setHeight(50);
+        this.text = text;
+    }
+
+    @Override
+    public void renderElement(float mouseX, float mouseY) {
+        NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
+        float renderX = getX() + 15;
+
+        if(selected) {
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "|", renderX + NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, actualText), getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        } else {
+            if(text.isEmpty()) {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, text, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
+            } else {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            }
+        }
+    }
+
+    public void keyTyped(int keyCode, char typedChar) {
+        if(selected) {
+            if(keyCode == Keyboard.KEY_BACK) {
+                caretPos--;
+                if(caretPos < 0) {
+                    caretPos = 0;
+                }
+                actualText = actualText.substring(0, caretPos);
+            } else if(GuiScreen.isKeyComboCtrlV(keyCode)) {
+                actualText = actualText.substring(0, caretPos) + GuiScreen.getClipboardString();
+                caretPos += GuiScreen.getClipboardString().length();
+            } else {
+                char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
+
+                char code = ' ';
+
+                for (char temp : validCharacters) {
+                    if (typedChar == temp) {
+                        code = typedChar;
+                    }
+                }
+
+                if(code != ' ') {
+                    actualText = actualText.substring(0, caretPos) + code;
+                    caretPos++;
+                }
+
+                if(caretPos > 16) {
+                    caretPos = 16;
+                    actualText = actualText.substring(0, caretPos);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void mouseClicked(float mouseX, float mouseY, int button) {
+        if(mouseInside(mouseX, mouseY)) {
+            selected = true;
+        } else {
+            selected = false;
+        }
+    }
+
+    @Override
+    public void mouseReleased(float mouseX, float mouseY) {
+
+    }
+}

@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "club.aetherium.client.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "NanoVGGLConfigMixin",
+    "WindowsDisplayMixin"
+  ],
+  "client": [
+    "AbstractClientPlayerMixin",
+    "BlockEntityRenderDispatcherMixin",
+    "CullableMixin",
+    "DebugHudMixin",
+    "EntityPlayerMixin",
+    "EntityRendererMixin",
+    "GuiChatMixin",
+    "GuiIngameMixin",
+    "GuiMainMenuMixin",
+    "GuiNewChatMixin",
+    "IEntityLivingBaseMixin",
+    "IEntityRendererMixin",
+    "IGuiIngameMixin",
+    "IMinecraftMixin",
+    "IShaderGroupMixin",
+    "ItemRendererMixin",
+    "LayerArmorBaseMixin",
+    "MinecraftMixin",
+    "NetHandlerPlayClientMixin",
+    "RenderEntityItemMixin",
+    "RendererLivingEntityMixin",
+    "RenderGlobalMixin",
+    "RenderManagerMixin",
+    "RenderMixin",
+    "RenderTNTPrimedMixin",
+    "TileEntitySkullRendererMixin",
+    "WorldInfoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

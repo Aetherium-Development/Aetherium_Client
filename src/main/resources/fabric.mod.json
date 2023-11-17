@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "modid",
+  "id": "aetheriumclient",
   "version": "${version}",
-  "name": "Example Mod",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "name": "Aetherium Client",
+  "description": "A revolutionary PvP client.",
   "authors": [
-    "Me!"
+    "Aetherium Development Team"
   ],
   "contact": {
     "homepage": "https://legacyfabric.net/",
@@ -15,12 +15,12 @@
   "icon": "assets/modid/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "net.fabricmc.example.ExampleMod"
+    "client": [
+      "club.aetherium.ClientEntrypoint"
     ]
   },
   "mixins": [
-    "modid.mixins.json"
+    "aetherium.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.14.19",
