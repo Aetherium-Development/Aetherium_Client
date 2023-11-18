@@ -57,17 +57,19 @@ public class RenderGlobalMixin {
 
     @Inject(method = "drawSelectionBox", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderGlobal;drawSelectionBoundingBox(Lnet/minecraft/util/AxisAlignedBB;)V", shift = At.Shift.AFTER))
     private void drawSelectionBoxFill(EntityPlayer player, MovingObjectPosition movingObjectPositionIn, int p_72731_3_, float partialTicks, CallbackInfo ci) {
-        blockOutlineModule = AetheriumClient.getInstance().getModuleManager().getModule(BlockOutlineModule.class);
+        if(theWorld != null) {
+            blockOutlineModule = AetheriumClient.getInstance().getModuleManager().getModule(BlockOutlineModule.class);
 
-        if (blockOutlineModule.isEnabled() && blockOutlineModule.getBooleanSetting("Fill").getValue()) {
-            ColorUtil.setGLColor((blockOutlineModule.getColorSetting("Fill Color").getValue()));
+            if (blockOutlineModule.isEnabled() && blockOutlineModule.getBooleanSetting("Fill").getValue()) {
+                ColorUtil.setGLColor((blockOutlineModule.getColorSetting("Fill Color").getValue()));
 
-            double x = player.lastTickPosX + (player.posX - player.lastTickPosX) * (double)partialTicks;
-            double y = player.lastTickPosY + (player.posY - player.lastTickPosY) * (double)partialTicks;
-            double z = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * (double)partialTicks;
+                double x = player.lastTickPosX + (player.posX - player.lastTickPosX) * (double)partialTicks;
+                double y = player.lastTickPosY + (player.posY - player.lastTickPosY) * (double)partialTicks;
+                double z = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * (double)partialTicks;
 
-            BlockPos blockPos = movingObjectPositionIn.getBlockPos();
-            GLRenderUtil.drawFilledRect(this.theWorld.getBlockState(blockPos).getBlock().getSelectedBoundingBox(this.theWorld, blockPos).expand(0.0020000000949949026, 0.0020000000949949026, 0.0020000000949949026).offset(-x, -y, -z));
+                BlockPos blockPos = movingObjectPositionIn.getBlockPos();
+                GLRenderUtil.drawFilledRect(this.theWorld.getBlockState(blockPos).getBlock().getSelectedBoundingBox(this.theWorld, blockPos).expand(0.0020000000949949026, 0.0020000000949949026, 0.0020000000949949026).offset(-x, -y, -z));
+            }
         }
     }
 

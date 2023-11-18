@@ -50,13 +50,13 @@ import java.awt.*;
     private DiscordIPC discordIPC;
 
     // Keybindings
-    private KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
-    private KeyBinding perspective = new KeyBinding("Freelook Key", Keyboard.KEY_F, "Aetherium Client");
+    public static KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
 
     // Screens
     private ClickGUI clickGUI;
 
     private AetherSettings settings;
+
 
     /**
      * Starts the client.
@@ -65,6 +65,7 @@ import java.awt.*;
      */
     public void start() {
         instance = this;
+
         eventManager = new EventBus();
         settings = new AetherSettings();
         eventManager.register(instance);
@@ -128,7 +129,6 @@ import java.awt.*;
         eventManager.register(this.themeManager);
 
         // register keybindings
-        KeyBindingRegistry.register(this.modMenu);
 //        KeyBindingRegistry.register(this.perspective);
 
         Logger.info("Adding shutdown hooks");

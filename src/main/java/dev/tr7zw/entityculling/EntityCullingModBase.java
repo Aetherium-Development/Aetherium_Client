@@ -25,7 +25,6 @@ public abstract class EntityCullingModBase {
     public static boolean enabled = true; // public static to make it faster for the jvm
     public CullTask cullTask;
     private Thread cullThread;
-    protected KeyBinding keybind = new KeyBinding("key.entityculling.toggle", -1, "EntityCulling");
     protected boolean pressed = false;
 	
     public Config config;
@@ -80,27 +79,9 @@ public abstract class EntityCullingModBase {
     }
     
     public void clientTick() {
-        if (keybind.isKeyDown()) {
-            if (pressed)
-                return;
-            pressed = true;
-            enabled = !enabled;
-            EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
-            if(enabled) {
-                if (player != null) {
-                    player.addChatMessage(new ChatComponentText("Culling on"));
-                }
-            } else {
-                if (player != null) {
-                    player.addChatMessage(new ChatComponentText("Culling off"));
-                }
-            }
-        } else {
-            pressed = false;
-        }
+        enabled = true;
         cullTask.requestCull = true;
     }
 
     public abstract void initModloader();
-	
 }
