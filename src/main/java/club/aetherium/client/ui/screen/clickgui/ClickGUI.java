@@ -87,7 +87,6 @@ public class ClickGUI extends UIScreen {
             multiplier = multiplier + 1;
         }
 
-
         NanoVG.nvgGlobalAlpha(vg, opacityAnimation.getValue());
         NanoVG.nvgSave(vg);
         float centerX = window.getX() + window.getWidth() / 2;
@@ -112,7 +111,7 @@ public class ClickGUI extends UIScreen {
         });
 
         NanoVGHelper.getInstance().drawRoundedRect(window.getX() + 10, (float)pageElementAnimation.getValue(), 40, 40, 10,
-                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2(), 200));
+                ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 255));
 
         Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
 
