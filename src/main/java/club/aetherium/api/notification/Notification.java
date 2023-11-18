@@ -22,6 +22,7 @@ import java.awt.*;
 @Getter
 public class Notification extends UIElement {
     private final SimpleAnimation animation = new SimpleAnimation(0);
+
     private final String message, detail;
     private final TimerUtil timer = new TimerUtil();
 

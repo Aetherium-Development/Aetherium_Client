@@ -33,23 +33,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(RenderManager.class)
 public abstract class RenderManagerMixin {
     @Shadow public World worldObj;
-
     @Shadow public GameSettings options;
-
     @Shadow public Entity livingPlayer;
-
     @Shadow public Entity pointedEntity;
-
     @Shadow private FontRenderer textRenderer;
-
     @Shadow public float playerViewX;
-
     @Shadow public float playerViewY;
-
     @Shadow public double viewerPosX;
-
     @Shadow public double viewerPosY;
-
     @Shadow public double viewerPosZ;
 
 
@@ -65,7 +56,6 @@ public abstract class RenderManagerMixin {
                 EntityRendererInter<Entity> entityRenderer = (EntityRendererInter) getEntityRenderObject(entity);
                 if (EntityCullingModBase.instance.config.renderNametagsThroughWalls && entityRenderer.shadowShouldShowName(entity)) {
                     entityRenderer.shadowRenderNameTag(entity, p_doRenderEntity_2_, d1, d2);
-                    //entityRenderer.doRender(entity, entity.posX, entity.posY, entity.posZ, tickDelta, tickDelta);
                 }
                 EntityCullingModBase.instance.skippedEntities++;
                 info.cancel();

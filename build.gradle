@@ -38,6 +38,11 @@ javafx {
 	modules = [ 'javafx.controls', 'javafx.media', 'javafx.swing', 'javafx.web' ]
 }
 
+configurations {
+	impl
+	implementation.extendsFrom(impl)
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings(legacy.yarn(project.minecraft_version, project.yarn_build))
@@ -48,27 +53,27 @@ dependencies {
 	modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${project.fabric_version}"
 
 
-	implementation 'com.github.zhogoshi:java-animations:4.0'
-	implementation 'com.github.Wolfsurge:JavaAnimationSystem:1.1'
-	implementation 'com.github.Litarvan:OpenAuth:v1.1.6'
-	implementation("com.github.heni123321:LegacyLauncher:ac106bbe00") {
+	impl 'com.github.zhogoshi:java-animations:4.0'
+	impl 'com.github.Wolfsurge:JavaAnimationSystem:1.1'
+	impl 'com.github.Litarvan:OpenAuth:v1.1.6'
+	impl("com.github.heni123321:LegacyLauncher:ac106bbe00") {
 		transitive = false
 	}
-	implementation("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
-	implementation 'org.projectlombok:lombok:1.18.20'
+	impl("com.github.Sol-Client:LWJGL-Patched:bf1d105853")
+	impl 'org.projectlombok:lombok:1.18.20'
 	annotationProcessor 'org.projectlombok:lombok:1.18.20'
 	testCompileOnly 'org.projectlombok:lombok:1.18.20'
 	testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'
-	implementation fileTree(dir: "libs", include: ['*.jar'])
-	implementation fileTree(dir: "libs", include: "jcef.jar")
-	implementation 'com.github.CuteNyami:DiscordIPC-Buttons:main'
-	implementation 'com.github.LabyStudio:java-spotify-api:+:all'
-	implementation ("org.languagetool:language-en:4.6") {
+	impl fileTree(dir: "libs", include: ['*.jar'])
+	impl fileTree(dir: "libs", include: "jcef.jar")
+	impl 'com.github.CuteNyami:DiscordIPC-Buttons:main'
+	impl 'com.github.LabyStudio:java-spotify-api:+:all'
+	impl ("org.languagetool:language-en:4.6") {
 		exclude module: "asm"
 		exclude module: "guava"
 	}
-	implementation "com.logisticscraft:occlusionculling:0.0.5-SNAPSHOT"
-	implementation 'com.labymedia:ultralight-java-base:0.4.12'
+	impl "com.logisticscraft:occlusionculling:0.0.5-SNAPSHOT"
+	impl 'com.labymedia:ultralight-java-base:0.4.12'
 }
 
 processResources {
@@ -77,6 +82,16 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": project.version
 	}
+}
+
+task copyRuntimeDependencies(type: Copy) {
+	from(sourceSets.main.runtimeClasspath)
+	into('runtimeDependencies')
+}
+
+task copyJarDeps(type: Copy) {
+	from(configurations.impl)
+	into('jarDependencies')
 }
 
 tasks.withType(JavaCompile).configureEach {
