@@ -11,7 +11,7 @@ import org.lwjgl.input.Keyboard;
  * @date 02-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "ToggleSprint", description = "Allows you to keep sprinting without holding the sprint key")
+@ModuleMetadata(name = "ToggleSprint", description = "Allows you to keep sprinting without holding the sprint key", hud = false)
 public class ToggleSprintModule extends Module {
 
     private final KeyBinding sprintKey = Minecraft.getMinecraft().gameSettings.keyBindSprint;

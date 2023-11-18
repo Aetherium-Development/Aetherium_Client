@@ -11,7 +11,7 @@ import org.lwjgl.input.Keyboard;
  * @date 02-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "ToggleSneak", description = "Allows you to keep sneaking without holding the sneak key")
+@ModuleMetadata(name = "ToggleSneak", description = "Allows you to keep sneaking without holding the sneak key", hud = false)
 public class ToggleSneakModule extends Module {
 
     private final KeyBinding sneakKey = Minecraft.getMinecraft().gameSettings.keyBindSneak;

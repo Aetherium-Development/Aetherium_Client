@@ -10,7 +10,7 @@ import club.aetherium.api.util.impl.render.DisplayUtil;
  * @date 08-11-2023
  * @project aetherium.client
  */
-@ModuleMetadata(name = "Windowed Fullscreen", description = "Fullscreen but with windows", category = MetaCategory.GENERAL)
+@ModuleMetadata(name = "Windowed Fullscreen", description = "Fullscreen but with windows", category = MetaCategory.GENERAL, hud = false)
 public class WindowedFullscreenModule extends Module {
     private boolean wasFullScreen = false;
 

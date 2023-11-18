@@ -18,7 +18,7 @@ import java.awt.*;
  * @date 12-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Chat", description = "Allows you to customize the chatbox.")
+@ModuleMetadata(name = "Chat", description = "Allows you to customize the chatbox.", hud = false    )
 public class ChatModule extends Module {
     public ColorSetting color;
     public BooleanSetting shadow;

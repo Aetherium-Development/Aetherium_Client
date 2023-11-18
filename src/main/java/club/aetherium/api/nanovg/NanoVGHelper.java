@@ -74,6 +74,10 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void drawTooltip(String tooltipString, float mouseX, float mouseY) {
+        drawString(FontStorage.MEDIUM, tooltipString, mouseX + 15, mouseY + 15, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+    }
+
     public void drawRoundedGradient(float x, float y, float w, float h, float r, Color lC, Color rC) {
         NanoVG.nvgBeginPath(vg);
         NVGPaint paint = NVGPaint.calloc();

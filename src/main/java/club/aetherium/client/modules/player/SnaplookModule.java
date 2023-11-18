@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * @date 17-11-2023
  * @project AetheriumFB
  */
-@ModuleMetadata(name = "Snaplook", description = "Switch your perspective with a keybind", category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "Snaplook", description = "Switch your perspective with a keybind", category = MetaCategory.PLAYER, hud = false)
 public class SnaplookModule extends Module {
     private boolean active;
     private int previous;

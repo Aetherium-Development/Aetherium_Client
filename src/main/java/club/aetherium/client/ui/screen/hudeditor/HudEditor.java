@@ -3,6 +3,7 @@ package club.aetherium.client.ui.screen.hudeditor;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.AetheriumClient;
@@ -11,6 +12,7 @@ import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.client.ui.screen.hudeditor.util.SnapUtil;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
 import java.awt.*;
@@ -48,6 +50,13 @@ public class HudEditor extends UIScreen {
         }
 
         for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
+            if(module.isHud()) {
+                if(PositionUtil.isRectHovered(module.getBounding().getX(), module.getBounding().getY(), module.getBounding().getW(), module.getBounding().getH(), mouseX, mouseY)) {
+                    NanoVGHelper.getInstance().drawRect(module.getBounding().getX(), module.getBounding().getY(), module.getBounding().getW(), module.getBounding().getH(), new Color(0, 0, 0, 120));
+                    NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, module.getName(), module.getBounding().getX(), module.getBounding().getY() - 25f, 20f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, Color.WHITE);
+                }
+            }
+
             if(dragging != null && dragging != module) {
                 if(module.isHud()) {
                     snap(module);

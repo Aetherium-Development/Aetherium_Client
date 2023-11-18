@@ -13,7 +13,7 @@ import com.google.common.eventbus.Subscribe;
  * @date 08-11-2023
  * @project aetherium.client
  */
-@ModuleMetadata(name = "Auto Tip", description = "Automatically tips all the boosters on Hypixel.", category = MetaCategory.MULTIPLAYER)
+@ModuleMetadata(name = "Auto Tip", description = "Automatically tips all the boosters on Hypixel.", category = MetaCategory.MULTIPLAYER, hud = false)
 public class AutoTipModule extends Module {
     private final TimerUtil timer = new TimerUtil();
 

@@ -9,7 +9,7 @@ import club.aetherium.api.module.meta.ModuleMetadata;
  * @date 04-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "No Pumpkin", description = "Removes the pumpkin overlay", category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "No Pumpkin", description = "Removes the pumpkin overlay", category = MetaCategory.PLAYER, hud = false)
 public class NoPumpkinModule extends Module {
-    ;
+
 }

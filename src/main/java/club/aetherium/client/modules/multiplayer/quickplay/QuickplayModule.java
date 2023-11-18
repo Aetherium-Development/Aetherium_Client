@@ -16,16 +16,10 @@ import org.lwjgl.input.Keyboard;
 public class QuickplayModule extends Module {
     private final QuickplayModule INSTANCE;
 
-    private KeyBinding quickplayKey = new KeyBinding("Quickplay", Keyboard.KEY_G, "Aetherium Client");
-
 
     public QuickplayModule() {
         super();
         INSTANCE = this;
     }
 
-    @Override
-    public void init() {
-        KeyBindingRegistry.register(quickplayKey);
-    }
 }

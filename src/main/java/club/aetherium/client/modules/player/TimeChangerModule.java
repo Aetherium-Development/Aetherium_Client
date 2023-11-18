@@ -10,7 +10,7 @@ import club.aetherium.api.setting.config.FloatSetting;
  * @date 04-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "Time Changer", description = "Change the time of the world", category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "Time Changer", description = "Change the time of the world", category = MetaCategory.PLAYER, hud = false)
 public class TimeChangerModule extends Module {
     @Override
     public void init() {

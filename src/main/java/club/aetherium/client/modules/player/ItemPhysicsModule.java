@@ -9,5 +9,5 @@ import club.aetherium.api.module.meta.ModuleMetadata;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Item Physics", description = "Adds physics to dropped items.", category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "Item Physics", description = "Adds physics to dropped items.", category = MetaCategory.PLAYER, hud = false)
 public class ItemPhysicsModule extends Module { }

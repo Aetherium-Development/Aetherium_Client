@@ -1,6 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.FloatSetting;
 import org.lwjgl.opengl.GL11;
@@ -13,7 +14,7 @@ import org.lwjgl.opengl.GL11;
  * @project Aetherium_Client
  */
 
-@ModuleMetadata(name = "Motion Blur", description = "Makes camera movement smooth")
+@ModuleMetadata(name = "Motion Blur", description = "Makes camera movement smooth", category = MetaCategory.PLAYER, hud = false)
 public class MotionBlurModule extends Module {
 
     public static float value;
