@@ -46,7 +46,6 @@ public class IOUtil implements Utility {
     }
 
     public static ByteBuffer convertBufferedImage(BufferedImage image) throws IOException {
-        System.out.println(image.getHeight());
         ByteBuffer buffer;
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         try {

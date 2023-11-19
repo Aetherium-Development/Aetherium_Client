@@ -139,7 +139,7 @@ public class ModulesScreen extends UIScreen {
             } else {
                 AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
                     if(m.getName().toLowerCase().contains(crackedLoginElement.actualText.toLowerCase())) {
-                        moduleElements.add(new ModuleElement(m, (int) (window.getX() + 80), (int) (window.getY() + 80F + (90F * multiplier.get())), window.getWidth() - 105));
+                        moduleElements.add(new ModuleElement(m, (int) (window.getX() + 80), (int) (window.getY() + 80F + (90F * multiplier.get())), window.getWidth() - 130));
                         multiplier.set(multiplier.get() + 1);
                     }
                 });
@@ -162,12 +162,14 @@ public class ModulesScreen extends UIScreen {
             }
             scrollAnimation.setAnimation(scroll, 20);
             Rectangle scrollBar = new Rectangle((int) window.getX() + (int) window.getWidth() - 30, (int) window.getY() + 80, 15, (int) window.getHeight() - 100);
-            NanoVGHelper.getInstance().drawRoundedRect(scrollBar.x, scrollBar.y, scrollBar.width, scrollBar.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+            NanoVGHelper.getInstance().drawRoundedRect(scrollBar.x, scrollBar.y, scrollBar.width, scrollBar.height, 7, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
 
-            int handleHeight = Math.max(20, (int) (scrollBar.height * 0.1));
-            float handlePosition = (scroll / totalScroll) * (scrollBar.height - handleHeight);
-            Rectangle scrollHandle = new Rectangle(scrollBar.x, scrollBar.y + Math.round(handlePosition), scrollBar.width, handleHeight);
-            NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+//            int handleHeight = Math.max(20, (int) (scrollBar.height * 0.1));
+            float handleHeight = Math.min((float)5.75f / moduleElements.size() * (window.getHeight() - 100), scrollBar.height);
+            float handlePosition = (scrollAnimation.getValue() / totalScroll) * (scrollBar.height
+                    - handleHeight);
+            Rectangle scrollHandle = new Rectangle(scrollBar.x, scrollBar.y + Math.round(handlePosition), scrollBar.width, (int)handleHeight);
+            NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 7, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
 
             if(!Mouse.isButtonDown(0)) {
                 draggingScrollbar = false;
@@ -189,7 +191,7 @@ public class ModulesScreen extends UIScreen {
 
                 scrollAnimation.setAnimation(scroll, 20);
 
-                NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+                NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 7, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
             }
 
             moduleElements.forEach(el -> {
