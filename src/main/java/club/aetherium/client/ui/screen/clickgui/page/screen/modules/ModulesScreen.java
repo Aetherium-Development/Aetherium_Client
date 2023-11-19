@@ -22,6 +22,7 @@ import lombok.Setter;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -43,10 +44,11 @@ public class ModulesScreen extends UIScreen {
     private final SimpleAnimation scrollAnimation2 = new SimpleAnimation(0);
 
     private SearchElement crackedLoginElement;
-
     private Module selectedModule;
 
     private boolean hasInit = false;
+    private boolean draggingScrollbar = false;
+
     public void key(char typedChar, int keyCode) {
         settingElements.forEach(settingElement -> {
             if(settingElement instanceof KeybindSettingElement) {
@@ -131,7 +133,7 @@ public class ModulesScreen extends UIScreen {
 
             if(crackedLoginElement.actualText.isEmpty()) {
                 AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
-                    moduleElements.add(new ModuleElement(m, (int) (window.getX() + 80), (int) (window.getY() + 80F + (90F * multiplier.get())), window.getWidth() - 105));
+                    moduleElements.add(new ModuleElement(m, (int) (window.getX() + 80), (int) (window.getY() + 80F + (90F * multiplier.get())), window.getWidth() - 130));
                     multiplier.set(multiplier.get() + 1);
                 });
             } else {
@@ -144,12 +146,12 @@ public class ModulesScreen extends UIScreen {
             }
 
             if (wheel < 0) {
-                scroll -= 70;
+                scroll -= 100;
             } else if (wheel > 0) {
-                scroll += 70;
+                scroll += 100;
             }
 
-            float totalScroll = (moduleElements.size() - 6.25f) * 90 * -1;
+            float totalScroll = (moduleElements.size() - 5.75f) * 90 * -1;
 
             if (scroll < totalScroll) {
                 scroll = totalScroll;
@@ -158,8 +160,37 @@ public class ModulesScreen extends UIScreen {
             if (scroll > 0) {
                 scroll = 0;
             }
-
             scrollAnimation.setAnimation(scroll, 20);
+            Rectangle scrollBar = new Rectangle((int) window.getX() + (int) window.getWidth() - 30, (int) window.getY() + 80, 15, (int) window.getHeight() - 100);
+            NanoVGHelper.getInstance().drawRoundedRect(scrollBar.x, scrollBar.y, scrollBar.width, scrollBar.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+
+            int handleHeight = Math.max(20, (int) (scrollBar.height * 0.1));
+            float handlePosition = (scroll / totalScroll) * (scrollBar.height - handleHeight);
+            Rectangle scrollHandle = new Rectangle(scrollBar.x, scrollBar.y + Math.round(handlePosition), scrollBar.width, handleHeight);
+            NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
+            if(!Mouse.isButtonDown(0)) {
+                draggingScrollbar = false;
+            }
+
+            if(draggingScrollbar || PositionUtil.isRectHovered(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, mouseX, mouseY) && Mouse.isButtonDown(0)) {
+                draggingScrollbar = true;
+
+                float newHandlePosition = mouseY - scrollBar.y - handleHeight / 2;
+                scroll = (newHandlePosition / (scrollBar.height - handleHeight)) * totalScroll;
+
+                if (scroll < totalScroll) {
+                    scroll = totalScroll;
+                }
+
+                if (scroll > 0) {
+                    scroll = 0;
+                }
+
+                scrollAnimation.setAnimation(scroll, 20);
+
+                NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 3, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            }
 
             moduleElements.forEach(el -> {
                 el.setY(el.getY() + (int)scrollAnimation.getValue());
