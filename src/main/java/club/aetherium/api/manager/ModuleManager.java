@@ -18,16 +18,38 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
+ * Manages modules in the Aetherium Client.
+ *
+ * <p>This class is responsible for initializing, managing, and loading modules in the Aetherium Client.</p>
+ *
  * @author refactoring
- * @date 30-10-2023
+ * @since 30-10-2023
  * @project Aetherium_Client
  */
-
 public class ModuleManager {
     private final HashMap<String, Module> moduleNameMap = new HashMap<>();
     private final HashMap<Class<? extends Module>, Module> moduleClassMap = new HashMap<>();
 
+    /**
+     * Constructs a new ModuleManager instance and initializes modules.
+     */
     public ModuleManager() {
+        initModules();
+
+        AtomicInteger i = new AtomicInteger(1);
+
+        System.out.println(moduleClassMap.size() + " modules found.");
+
+        moduleClassMap.values().forEach(m -> {
+            System.out.println(i + ". " + m.getName());
+            AetheriumClient.getInstance().getEventManager().register(m);
+            i.getAndIncrement();
+        });
+
+        Logger.info("[Module Manager] " + moduleClassMap.size() + " modules loaded!");
+    }
+
+    private void initModules() {
         addModule(new FPSModule());
         addModule(new PingModule());
         addModule(new MotionBlurModule());
@@ -75,17 +97,8 @@ public class ModuleManager {
         addModule(new HitboxModule());
         addModule(new SnaplookModule());
 
-        AtomicInteger i = new AtomicInteger(1);
-
-        System.out.println(moduleClassMap.size() + " modules found.");
-
-        moduleClassMap.values().forEach(m -> {
-            System.out.println(i + ". " + m.getName());
-            AetheriumClient.getInstance().getEventManager().register(m);
-            i.getAndIncrement();
-        });
-
-        Logger.info("[Module Manager] " + moduleClassMap.size() + " modules loaded!");
+        // How to add modules
+        // addModule(new ModuleName());
     }
 
     private void addModule(Module module) {
@@ -93,18 +106,41 @@ public class ModuleManager {
         moduleClassMap.put(module.getClass(), module);
     }
 
+    /**
+     * Retrieves a list of enabled modules.
+     *
+     * @return List of enabled modules.
+     */
     public ArrayList<Module> getEnabledModules() {
         return moduleNameMap.values().stream().filter(Module::isEnabled).collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /**
+     * Retrieves a list of all modules.
+     *
+     * @return List of all modules.
+     */
     public ArrayList<Module> getModules() {
         return new ArrayList<>(moduleNameMap.values());
     }
 
+    /**
+     * Retrieves a module by its name.
+     *
+     * @param name The name of the module.
+     * @return The module with the specified name, or null if not found.
+     */
     public Module getModule(String name) {
         return moduleNameMap.get(name);
     }
 
+    /**
+     * Retrieves a module by its class.
+     *
+     * @param clazz The class of the module.
+     * @param <T>   The type of the module.
+     * @return The module with the specified class, or null if not found.
+     */
     @SuppressWarnings("unchecked")
     public <T extends Module> T getModule(Class<T> clazz) {
         return (T) moduleClassMap.get(clazz);

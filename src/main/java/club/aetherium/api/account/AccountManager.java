@@ -15,28 +15,38 @@ import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Manages accounts stored in accounts.json.
+ * Manages user accounts stored in accounts.json.
+ *
+ * <p>This class provides methods to manage user accounts, including adding, removing, saving, and loading accounts.
+ * It also handles interactions with the accounts.json file.</p>
  *
  * @author refactoring
- * @date 07-11-2023
+ * @since 07-11-2023
  * @project Aetherium_Client
  */
-@Getter @Setter
+@Getter
+@Setter
 public class AccountManager {
+
     private ArrayList<Account> accounts;
     private final Gson gson;
     private File accountsFile;
     private Account previous;
 
+    /**
+     * Default constructor for AccountManager.
+     * Loads the accounts from the file.
+     */
     public AccountManager() {
-        this.accounts = new ArrayList<Account>();
+        this.accounts = new ArrayList<>();
         this.gson = new GsonBuilder().setPrettyPrinting().create();
         this.accountsFile = new File(new File(new File(System.getProperty("user.home"), ".aetherium"), "settings"), "accounts.json");
         this.load();
     }
 
     /**
-     * Add an account to the accounts list.
+     * Adds an account to the accounts list.
+     *
      * @param account The account to add.
      */
     public void createAccount(Account account) {
@@ -44,9 +54,8 @@ public class AccountManager {
         this.getAccounts().add(account);
     }
 
-
     /**
-     * Save the accounts
+     * Saves the accounts to the accounts.json file.
      */
     public void save() {
         if (this.accountsFile == null) {
@@ -61,14 +70,13 @@ public class AccountManager {
             PrintWriter printWriter = new PrintWriter(this.accountsFile);
             printWriter.write(this.gson.toJson(this.toJson()));
             printWriter.close();
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
 
     /**
-     * Load the accounts
+     * Loads the accounts from the accounts.json file.
      */
     public void load() {
         if (!this.accountsFile.exists()) {
@@ -76,27 +84,26 @@ public class AccountManager {
             return;
         }
 
-
         try {
             JsonObject json = new JsonParser().parse(new FileReader(this.accountsFile)).getAsJsonObject();
             this.fromJson(json);
 
-            if(previous != null) {
+            if (previous != null) {
                 if (previous.getRefreshToken().equals("CRACKED")) {
                     SessionChanger.getInstance().setUserOffline(previous.getUsername());
                 } else {
                     SessionChanger.getInstance().setUserMicrosoft(previous.getRefreshToken(), previous.getUsername());
                 }
             }
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
 
     /**
-     * Convert the accounts into a {@link com.google.gson.JsonObject}
-     * @return The accounts as a {@link com.google.gson.JsonObject}
+     * Converts the accounts into a {@link com.google.gson.JsonObject}.
+     *
+     * @return The accounts as a {@link com.google.gson.JsonObject}.
      */
     public JsonObject toJson() {
         JsonObject jsonObject = new JsonObject();
@@ -110,7 +117,8 @@ public class AccountManager {
     }
 
     /**
-     * Load the accounts from the {@link com.google.gson.JsonObject}.
+     * Loads the accounts from the {@link com.google.gson.JsonObject}.
+     *
      * @param json The {@link com.google.gson.JsonObject} containing the accounts.
      */
     public void fromJson(JsonObject json) {
@@ -129,16 +137,19 @@ public class AccountManager {
     }
 
     /**
-     * Remove an account
-     * @param username The username of the account
+     * Removes an account by its username.
+     *
+     * @param username The username of the account to remove.
      */
     public void remove(String username) {
         this.getAccounts().removeIf(account -> account.getUsername().equalsIgnoreCase(username));
     }
 
     /**
-     * Check if an account exists
-     * @param username
+     * Checks if an account with the given username exists.
+     *
+     * @param username The username to check.
+     * @return True if the account exists, false otherwise.
      */
     public boolean exists(String username) {
         AtomicBoolean bl = new AtomicBoolean(false);
@@ -149,9 +160,10 @@ public class AccountManager {
     }
 
     /**
-     * Get an account by its name
-     * @param name The name of the account
-     * @return The account
+     * Retrieves an account by its username.
+     *
+     * @param name The username of the account to retrieve.
+     * @return The account with the specified username, or null if not found.
      */
     public Account getAccountByName(String name) {
         for (Account account : this.getAccounts()) {
