@@ -1,11 +1,14 @@
 package club.aetherium.api.util.impl.mc;
 
 import club.aetherium.api.util.Utility;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
+
+import java.util.Iterator;
 
 /**
  * Utility to get information about the player.
@@ -33,12 +36,17 @@ public class PlayerUtil implements Utility {
     public static int countHealingPotions() {
         int count = 0;
 
-        if(mc.thePlayer != null && mc.thePlayer.inventory != null && mc.thePlayer.inventory.mainInventory != null) {
-            for (ItemStack itemStack : mc.thePlayer.inventory.mainInventory) {
-                if (itemStack.getItem() instanceof ItemPotion) {
-                    for (PotionEffect potionEffect : ((ItemPotion) itemStack.getItem()).getEffects(itemStack)) {
-                        if (potionEffect.getPotionID()  == Potion.heal.id) {
-                            count++;
+        for (int i = 1; i < 45; ++i) {
+            if (mc.thePlayer.inventoryContainer.getSlot(i).getHasStack()) {
+                ItemStack is = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+                Item item = is.getItem();
+
+                if (item instanceof ItemPotion) {
+                    if (((ItemPotion)item).getEffects(is) != null) {
+                        for (PotionEffect o : ((ItemPotion)item).getEffects(is)) {
+                            if (o.getPotionID() == Potion.heal.id) {
+                                ++count;
+                            }
                         }
                     }
                 }

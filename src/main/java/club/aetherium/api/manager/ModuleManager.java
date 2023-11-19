@@ -96,6 +96,8 @@ public class ModuleManager {
         addModule(new ChunkBordersModule());
         addModule(new HitboxModule());
         addModule(new SnaplookModule());
+        addModule(new ArrowCounterModule());
+        addModule(new PotionCounterModule());
 
         // How to add modules
         // addModule(new ModuleName());

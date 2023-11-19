@@ -13,7 +13,6 @@ import club.aetherium.api.util.impl.mc.PlayerUtil;
 public class PotionCounterModule extends Module {
     @Override
     public String getText() {
-        return "0"; // fix
-//        return PlayerUtil.countHealingPotions() + " Pots";
+        return PlayerUtil.countHealingPotions() + " Pots";
     }
 }
