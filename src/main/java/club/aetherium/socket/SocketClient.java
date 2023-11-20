@@ -2,13 +2,19 @@ package club.aetherium.socket;
 
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
-import club.aetherium.socket.packet.impl.serverbound.LoginResultPacket;
-import club.aetherium.socket.packet.impl.serverbound.PublicKeyPacket;
+import club.aetherium.socket.packet.impl.clienttoserver.UpdateInfoPacket;
+import club.aetherium.socket.packet.impl.servertoclient.LoginResultPacket;
+import club.aetherium.socket.packet.impl.servertoclient.PublicKeyPacket;
+import club.aetherium.socket.packet.impl.servertoclient.UserInfoPacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayer;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.security.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SocketClient {
 
@@ -23,12 +29,16 @@ public class SocketClient {
     private PrivateKey inPrivateKey;
     private boolean encrypted = false;
 
+    private Map<String, String> userCapeList = new HashMap<>();
+    private long lastRefresh;
+
     public void connect() throws Exception {
         socket = new Socket("127.0.0.1", 2382);
         inputStream = new ObjectInputStream(socket.getInputStream());
         outputStream = new ObjectOutputStream(socket.getOutputStream());
         listen();
         exchange();
+        updateUserInfo();
     }
 
     public void listen() {
@@ -45,8 +55,18 @@ public class SocketClient {
                     else if(packet instanceof LoginResultPacket) {
                         if(((LoginResultPacket) packet).isSuccess()) {
                             this.loggedIn = true;
+                            this.sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(Minecraft.getMinecraft().getSession().getUsername()));
                         }
                         System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
+                    }
+
+                    else if(packet instanceof UserInfoPacket) {
+                        if(userCapeList.containsKey(((UserInfoPacket) packet).getMcUsername())) {
+                            userCapeList.replace(((UserInfoPacket) packet).getMcUsername(), ((UserInfoPacket) packet).getEquippedCape());
+                        }
+                        else{
+                            userCapeList.put(((UserInfoPacket) packet).getMcUsername(), ((UserInfoPacket) packet).getEquippedCape());
+                        }
                     }
 
                 }
@@ -58,8 +78,36 @@ public class SocketClient {
         listenThread.start();
     }
 
+    public void updateUserInfo() {
+        Thread userInfoThread = new Thread(() -> {
+            while(true) {
+                if(loggedIn) {
+                    if((System.currentTimeMillis() - lastRefresh) > 30000) {
+                        try {
+                            if(Minecraft.getMinecraft().theWorld != null) {
+                                if(Minecraft.getMinecraft().theWorld.playerEntities.size() > 1) {
+                                    for(EntityPlayer player : Minecraft.getMinecraft().theWorld.playerEntities) {
+                                        if(!player.isUser()) {
+                                            sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(player.getGameProfile().getName()));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        catch(Exception e){
+                            e.printStackTrace();
+                        }
+
+                        lastRefresh = System.currentTimeMillis();
+                    }
+                }
+            }
+        });
+        userInfoThread.start();
+    }
+
     public void sendPacket(AetheriumPacket packet) {
-        if(packet.getDirection() == PacketDirection.CLIENTBOUND) {
+        if(packet.getDirection() == PacketDirection.CLIENT_TO_SERVER) {
             try {
                 outputStream.writeObject(packet);
                 outputStream.flush();
@@ -75,7 +123,7 @@ public class SocketClient {
         gen.initialize(2048);
         KeyPair pair = gen.generateKeyPair();
         this.inPrivateKey = pair.getPrivate();
-        this.sendPacket(new club.aetherium.socket.packet.impl.clientbound.PublicKeyPacket(pair.getPublic()));
+        this.sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.PublicKeyPacket(pair.getPublic()));
     }
 
     public boolean isLoggedIn() {
@@ -86,4 +134,7 @@ public class SocketClient {
         return outPublicKey;
     }
 
+    public Map<String, String> getUserCapeList() {
+        return userCapeList;
+    }
 }

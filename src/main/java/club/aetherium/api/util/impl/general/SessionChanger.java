@@ -4,14 +4,11 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
-import club.aetherium.api.notification.Notification;
-import club.aetherium.api.notification.NotificationManager;
-import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.IMinecraftMixin;
-import club.aetherium.socket.packet.impl.clientbound.UpdateInfoPacket;
+import club.aetherium.socket.packet.impl.clienttoserver.UpdateInfoPacket;
 import com.mojang.authlib.Agent;
 import com.mojang.authlib.AuthenticationService;
 import com.mojang.authlib.UserAuthentication;

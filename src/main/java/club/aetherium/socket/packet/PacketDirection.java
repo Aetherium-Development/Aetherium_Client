@@ -1,6 +1,6 @@
 package club.aetherium.socket.packet;
 
 public enum PacketDirection {
-    CLIENTBOUND,
-    SERVERBOUND
+    CLIENT_TO_SERVER,
+    SERVER_TO_CLIENT
 }

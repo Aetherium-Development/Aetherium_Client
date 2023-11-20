@@ -25,8 +25,9 @@ public abstract class AbstractClientPlayerMixin {
         NetworkPlayerInfo networkPlayerInfo = this.getPlayerInfo();
 
         if (networkPlayerInfo != null) {
-            if(networkPlayerInfo.getGameProfile().getName().equalsIgnoreCase("refactoring")) {
-                cir.setReturnValue(new ResourceLocation("aetherium/capes/sunset.png"));
+            if(AetheriumClient.getInstance().getSocketClient().getUserCapeList().containsKey(networkPlayerInfo.getGameProfile().getName())) {
+                String cape = AetheriumClient.getInstance().getSocketClient().getUserCapeList().get(networkPlayerInfo.getGameProfile().getName());
+                cir.setReturnValue(new ResourceLocation("aetherium/capes/" + cape + ".png"));
             }
         }
     }

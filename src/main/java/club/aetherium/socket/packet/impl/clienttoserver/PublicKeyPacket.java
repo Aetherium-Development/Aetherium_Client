@@ -1,4 +1,4 @@
-package club.aetherium.socket.packet.impl.serverbound;
+package club.aetherium.socket.packet.impl.clienttoserver;
 
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
@@ -10,7 +10,7 @@ public class PublicKeyPacket extends AetheriumPacket {
     private PublicKey publicKey;
 
     public PublicKeyPacket(PublicKey publicKey) {
-        super(PacketDirection.SERVERBOUND);
+        super(PacketDirection.CLIENT_TO_SERVER);
         this.publicKey = publicKey;
     }
 
