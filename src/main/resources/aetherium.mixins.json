@@ -19,6 +19,7 @@
     "client.render.MixinGuiIngame",
     "client.render.MixinGuiMainMenu",
     "client.render.MixinGuiNewChat",
+    "client.renderer.MixinRenderGlobal",
     "client.renderer.MixinEntityRenderer",
     "client.renderer.entity.EntityRendererMixin",
     "client.renderer.entity.MixinRenderEntityItem",

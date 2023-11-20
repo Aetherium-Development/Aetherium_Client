@@ -59,5 +59,7 @@
     "aetherium.setting.smoothchat": "Smooth chat",
     "aetherium.menu.button.singleplayer": "SINGLEPLAYER",
     "aetherium.menu.button.multiplayer": "MULTIPLAYER",
-    "aetherium.menu.button.options": "OPTIONS"
+    "aetherium.menu.button.options": "OPTIONS",
+    "aetherium.clickgui.modules": "Modules",
+    "aetherium.shlickgui.donottranslatethisthereisliterallynoreasontotranslatethisthisshouldnotbechangedpleasekeepitasis": "X"
 }
