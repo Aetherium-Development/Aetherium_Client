@@ -10,6 +10,6 @@ import org.lwjgl.opengl.Display;
  * @project Aetherium_Client
  */
 public class WindowUtil {
-    @Getter @Setter private static float x = Display.getWidth() / 2 - 1100 / 2, y = Display.getHeight() / 2 - 600 / 2;
+    @Getter @Setter private static float x = Display.getWidth() / 2 - 1030 / 2, y = Display.getHeight() / 2 - 600 / 2;
     @Getter @Setter private static float oX, oY;
 }

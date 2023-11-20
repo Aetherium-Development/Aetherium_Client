@@ -15,7 +15,7 @@ public class Window {
     public Window(float width, float height) {
         this.x = WindowUtil.getX();
         this.y = WindowUtil.getY();
-        this.width = 1100;
+        this.width = 1030;
         this.height = 600;
     }
 }
