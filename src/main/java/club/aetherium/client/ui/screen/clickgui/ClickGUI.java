@@ -3,6 +3,7 @@ package club.aetherium.client.ui.screen.clickgui;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
+import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.api.util.impl.general.ColorUtil;
@@ -45,6 +46,8 @@ public class ClickGUI extends UIScreen {
     private SimpleAnimation blurAnimation = new SimpleAnimation(0);
     private SimpleAnimation scaleAnimation = new SimpleAnimation(0);
     private SimpleAnimation opacityAnimation = new SimpleAnimation(0);
+
+    private PrimaryTheme primaryTheme;
 
     private boolean dragging = false;
 
