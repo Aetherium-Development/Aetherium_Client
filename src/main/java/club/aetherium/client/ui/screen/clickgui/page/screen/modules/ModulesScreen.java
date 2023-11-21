@@ -52,6 +52,8 @@ public class ModulesScreen extends UIScreen {
     private boolean hasInit = false;
     private boolean draggingScrollbar = false;
 
+    private float scrollOffsetY = 0f;
+
     public void key(char typedChar, int keyCode) {
         settingElements.forEach(settingElement -> {
             if(settingElement instanceof KeybindSettingElement) {
@@ -187,9 +189,33 @@ public class ModulesScreen extends UIScreen {
             }
 
             if(draggingScrollbar || PositionUtil.isRectHovered(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, mouseX, mouseY) && Mouse.isButtonDown(0)) {
+                if(!draggingScrollbar) {
+                    scrollOffsetY = mouseY - scrollHandle.y;
+                }
+
                 draggingScrollbar = true;
 
+                float newHandlePosition = mouseY - scrollBar.y - scrollOffsetY;
+
+                scroll = (newHandlePosition / (scrollBar.height - handleHeight)) * totalScroll;
+
+                if (scroll < totalScroll) {
+                    scroll = totalScroll;
+                }
+
+                if (scroll > 0) {
+                    scroll = 0;
+                }
+
+                scrollAnimation.setAnimation(scroll, 20);
+
+                NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 7, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
+            }
+
+
+            if(PositionUtil.isRectHovered(scrollBar.x, scrollBar.y, scrollBar.width, scrollBar.height, mouseX, mouseY) && Mouse.isButtonDown(0) && !draggingScrollbar) {
                 float newHandlePosition = mouseY - scrollBar.y - handleHeight / 2;
+
                 scroll = (newHandlePosition / (scrollBar.height - handleHeight)) * totalScroll;
 
                 if (scroll < totalScroll) {
