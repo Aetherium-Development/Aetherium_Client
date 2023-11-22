@@ -7,6 +7,7 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.AccountsScreen;
+import club.aetherium.client.ui.screen.aetheriumaccount.AetheriumAccountsScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiMultiplayer;
@@ -38,6 +39,7 @@ public class MainMenu extends UIScreen {
     private final BasicButton options = new BasicButton("Options");
     private final BasicButton close = new BasicButton("x");
     private final BasicButton acc = new BasicButton("a");
+    private final BasicButton aetheriumacc = new BasicButton("A");
 //    private final CefApp     cefApp_;
 //    private final CefClient  client_;
 
@@ -91,6 +93,7 @@ public class MainMenu extends UIScreen {
         this.options.renderElement(mouseX, mouseY);
         this.close.renderElement(mouseX, mouseY);
         this.acc.renderElement(mouseX, mouseY);
+        this.aetheriumacc.renderElement(mouseX, mouseY);
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client 1.8.9 | v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
@@ -111,6 +114,7 @@ public class MainMenu extends UIScreen {
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
         this.close.setX(Display.getWidth() - 55).setY(5).setWidth(50).setHeight(50);
         this.acc.setX(Display.getWidth() - 110).setY(5).setWidth(50).setHeight(50);
+        this.aetheriumacc.setX(Display.getWidth() - 165).setY(5).setWidth(50).setHeight(50);
     }
 
     @Override
@@ -129,6 +133,9 @@ public class MainMenu extends UIScreen {
         }
         if(this.acc.mouseInside(mouseX, mouseY)) {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
+        }
+        if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
+            Minecraft.getMinecraft().displayGuiScreen(new AetheriumAccountsScreen());
         }
     }
 
