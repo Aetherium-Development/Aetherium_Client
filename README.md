@@ -65,7 +65,3 @@ Additional tutorials and tips can be found in the [wiki](https://github.com/Lega
 For more detailed setup instructions please see the [fabric wiki](https://fabricmc.net/wiki/tutorial:setup).
 
 If you are new to fabric or Minecraft modding in general then [this wiki page](https://fabricmc.net/wiki/tutorial:primer) may help you.
-
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.

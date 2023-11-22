@@ -25,7 +25,7 @@ public class BloodParticlesModule extends Module {
     @Override
     public void init() {
         this.addSetting(new BooleanSetting("Blood Particles", true));
-        this.addSetting(new FloatSetting("Multiplier", 2f, 1, 10));
+        this.addSetting(new FloatSetting("Multiplier", 2f, 1, 30));
     }
 
 

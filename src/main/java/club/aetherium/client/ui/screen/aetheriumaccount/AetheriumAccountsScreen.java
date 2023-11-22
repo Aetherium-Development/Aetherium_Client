@@ -11,6 +11,8 @@ import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.AccountScreenType;
 import club.aetherium.client.ui.screen.account.element.CrackedLoginElement;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
+import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
+import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
@@ -27,9 +29,8 @@ import java.util.Objects;
 public class AetheriumAccountsScreen extends UIScreen {
     private final ArrayList<UIElement> accountElements = new ArrayList<UIElement>();
     private BasicButton button = new BasicButton("+");
-    private CrackedLoginElement username = new CrackedLoginElement("Username", 200, 0, 0);
-    private CrackedLoginElement password = new CrackedLoginElement("Password", 200, 0, 0);
-    private CrackedLoginElement selectedTextBox;
+    private TextBoxElement username = new TextBoxElement("Username", 200, 0, 0);
+    private PasswordBoxElement password = new PasswordBoxElement("Password", 200, 0, 0);
     private BasicButton login = new BasicButton("Login");
     private BasicButton back = new BasicButton("Back");
     private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
@@ -77,18 +78,17 @@ public class AetheriumAccountsScreen extends UIScreen {
 
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {
-        if(username.mouseInside(mouseX, mouseY)) {
-            username.mouseClicked(mouseX, mouseY, button);
-            password.mouseReleased(mouseX, mouseY);
-        }
-        if(password.mouseInside(mouseX, mouseY)) {
-            password.mouseClicked(mouseX, mouseY, button);
-            username.mouseReleased(mouseX, mouseY);
+        username.mouseClicked(mouseX, mouseY, button);
+        password.mouseClicked(mouseX, mouseY, button);
+
+        if(login.mouseInside(mouseX, mouseY)) {
         }
     }
 
     @Override
     public void mouseReleased(float mouseX, float mouseY) {
+        password.mouseReleased(mouseX, mouseY);
+        username.mouseReleased(mouseX, mouseY);
     }
 
     @Override
