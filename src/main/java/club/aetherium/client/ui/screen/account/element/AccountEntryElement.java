@@ -13,6 +13,8 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import org.lwjgl.nanovg.NanoVG;
 
+import java.util.Iterator;
+
 /**
  * @author refactoring
  * @date 07-11-2023
@@ -51,13 +53,15 @@ public class AccountEntryElement extends UIElement {
                 parent.setRefreshToken(newRefreshToken);
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             }
-        } else if (button == 1) {
-            AetheriumClient.getInstance().getAccountManager().getAccounts().forEach((ex) -> {
-                if(ex.getUsername().equals(parent.getUsername())) {
-                    AetheriumClient.getInstance().getAccountManager().getAccounts().remove(AetheriumClient.getInstance().getAccountManager().getAccounts().indexOf(ex));
+        } else if (mouseInside(mouseX, mouseY) && button == 1) {
+            for (Iterator<Account> iterator = AetheriumClient.getInstance().getAccountManager().getAccounts().iterator(); iterator.hasNext(); ) {
+                Account value = iterator.next();
+                System.out.println(parent.getUsername());
+                if(value.getUsername().equalsIgnoreCase(parent.getUsername())) {
+                    iterator.remove();
+                    break;
                 }
-            });
-
+            }
         }
     }
 
