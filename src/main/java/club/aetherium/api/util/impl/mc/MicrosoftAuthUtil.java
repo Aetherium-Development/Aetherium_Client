@@ -86,6 +86,10 @@ public class MicrosoftAuthUtil extends JFrame {
                                 } catch (ParseException | IOException e) {
                                     e.printStackTrace();
                                 }
+
+                                if(future.isDone()) {
+                                    setVisible(false);
+                                }
                             }
                         }
                     }
@@ -221,7 +225,7 @@ public class MicrosoftAuthUtil extends JFrame {
         }
     }
 
-    private void XSTSToken(String XBLAccessToken) throws ClientProtocolException, IOException {
+    private void XSTSToken(String XBLAccessToken) throws     IOException {
 
         String[] token = { XBLAccessToken };
 
@@ -298,7 +302,7 @@ public class MicrosoftAuthUtil extends JFrame {
     }
 
     private void checkMcStore(String mcAccessToken)
-            throws IOException, JSONException, ParseException, ClassNotFoundException, SQLException {
+            throws IOException, JSONException {
 
         boolean gameInStore = sendItemsGet(mcAccessToken);
 
@@ -307,8 +311,7 @@ public class MicrosoftAuthUtil extends JFrame {
         }
     }
 
-    private boolean sendItemsGet(String mcAccessToken) throws ClientProtocolException, IOException {
-
+    private boolean sendItemsGet(String mcAccessToken) throws IOException {
         CloseableHttpClient httpClient = HttpClients.createDefault();
 
         HttpGet request = new HttpGet(Const.MC_STORE_URL);
@@ -331,14 +334,13 @@ public class MicrosoftAuthUtil extends JFrame {
     }
 
     private void checkMcProfile(String mcAccessToken)
-            throws JSONException, ParseException, IOException, ClassNotFoundException, SQLException {
+            throws JSONException, IOException {
         CloseableHttpClient httpClient = HttpClients.createDefault();
 
         HttpGet request = new HttpGet(Const.MC_PROFILE_URL);
         request.addHeader("Authorization", "Bearer " + mcAccessToken);
 
         try (CloseableHttpResponse response = httpClient.execute(request)) {
-
             HttpEntity entity = response.getEntity();
             Header headers = entity.getContentType();
 
@@ -351,7 +353,6 @@ public class MicrosoftAuthUtil extends JFrame {
             ((IMinecraftMixin)Minecraft.getMinecraft()).setSession(session);
             this.future.complete(result);
             completed = true;
-            mainPane.getScene().getWindow().hide();
         }
     }
 
@@ -372,6 +373,7 @@ public class MicrosoftAuthUtil extends JFrame {
         });
 
         Platform.runLater(() -> this.init());
+
         return this.future;
     }
 

@@ -39,28 +39,27 @@ public class Notification extends UIElement {
         this.message = message;
         this.detail = detail;
         this.type = type;
-        animation2 = new Animate(1f, 0, 430, Easing.EASE_IN_OUT_CUBIC);
-        setWidth(((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 20, message) + 60));
-        setHeight(170);
+        setWidth(((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 20, message) + 290));
+        animation2 = new Animate(1f, 0, getWidth() + 30, Easing.EASE_IN_OUT_CUBIC);
         timer.reset();
     }
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        setWidth(400);
         setHeight(100);
         NanoVGHelper.getInstance().render((vg) -> {
             setX(Display.getWidth() - ((int)animation2.getValue()));
             setY(Display.getHeight() - getHeight() - 30);
             NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
-            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, getMessage(), (getX() + 25), (getY() + getHeight() / 2) - 15, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, getDetail(), (getX() + 25), (getY() + getHeight() / 2) + 25, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.LINE_AWESOME, type.getIcon(), (getX() + 15), (getY() + getHeight() / 2), 70, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , type.getColor());
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, getMessage(), (getX() + 100), (getY() + getHeight() / 2) - 17 + 2, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, "Success", (getX() + 100), (getY() + getHeight() / 2) + 17 + 2, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         });
 
         if(timer.getElapsedTime() >= 2000) {
             if(!isCreated()) {
                 setCreated(true);
-                animation2 = new Animate(1f, 430, 0, Easing.EASE_IN_OUT_CUBIC);
+                animation2 = new Animate(1f, getWidth() + 30, 0, Easing.EASE_IN_OUT_CUBIC);
             }
             this.visible = true;
         } else {

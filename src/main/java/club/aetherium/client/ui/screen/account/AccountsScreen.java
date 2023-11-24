@@ -39,7 +39,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class AccountsScreen extends UIScreen {
     private final ArrayList<UIElement> accountElements = new ArrayList<UIElement>();
-    private BasicButton button = new BasicButton("+");
+    private BasicButton button = new BasicButton("Cracked");
+    private BasicButton button1 = new BasicButton("Microsoft");
     private CrackedLoginElement crackedLoginElement = new CrackedLoginElement("Username", 200, 0, 0);
     private BasicButton login = new BasicButton("Login");
     private BasicButton back = new BasicButton("Back");
@@ -53,16 +54,16 @@ public class AccountsScreen extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
         accountElements.clear();
-        customWindow = new CustomWindow(700, 450);
-        button.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 60);
-        button.setY((int)customWindow.getY() + 20);
-        button.setWidth(40);
+        customWindow = new CustomWindow(800, 470);
+        button.setX((int)customWindow.getX() + 30);
+        button.setY((int)customWindow.getY() + (int)customWindow.getHeight() - 70);
+        button.setWidth(140);
         button.setHeight(40);
 
-        iconButtonElement.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 120);
-        iconButtonElement.setY((int)customWindow.getY() + 20);
-        iconButtonElement.setWidth(40);
-        iconButtonElement.setHeight(40);
+        button1.setX((int)customWindow.getX() + 30 + 160);
+        button1.setY((int)customWindow.getY() + (int)customWindow.getHeight() - 70);
+        button1.setWidth(140);
+        button1.setHeight(40);
 
         crackedLoginElement.setX((int)customWindow.getX() + 25);
         crackedLoginElement.setY((int)customWindow.getY() + 100);
@@ -74,13 +75,13 @@ public class AccountsScreen extends UIScreen {
         login.setHeight(40);
 
         NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
-        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 20, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Account Manager", customWindow.getX() + 30, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         if (Objects.requireNonNull(type) == AccountScreenType.SELECT) {
             AtomicInteger multiplier = new AtomicInteger();
 
             AetheriumClient.getInstance().getAccountManager().getAccounts().forEach(account -> {
-                accountElements.add(new AccountEntryElement(account, customWindow.getX() + 20, customWindow.getY() + 100 + (multiplier.get() * 100), customWindow.getWidth() - 40));
+                accountElements.add(new AccountEntryElement(account, customWindow.getX() + 30, customWindow.getY() + 80 + (multiplier.get() * 100), customWindow.getWidth() - 60));
                 multiplier.getAndIncrement();
             });
 
@@ -92,7 +93,7 @@ public class AccountsScreen extends UIScreen {
                 scroll += 35;
             }
 
-            float totalScroll = ((customWindow.getHeight() - 100F) - (multiplier.get() * 100));
+            float totalScroll = ((customWindow.getHeight() - 170f) - (multiplier.get() * 100));
 
 
             if (scroll < totalScroll) {
@@ -105,7 +106,7 @@ public class AccountsScreen extends UIScreen {
 
             scrollAnimation.setAnimation(scroll, 20);
 
-            NanoVGHelper.getInstance().scissor(customWindow.getX() , customWindow.getY() + 90, customWindow.getWidth(), customWindow.getHeight() - 90);
+            NanoVGHelper.getInstance().scissor(customWindow.getX() , customWindow.getY() + 80, customWindow.getWidth(), customWindow.getHeight() - 180);
 
             accountElements.forEach(account -> {
                 account.setY(account.getY() + (int)scrollAnimation.getValue());
@@ -114,10 +115,10 @@ public class AccountsScreen extends UIScreen {
 
             NanoVGHelper.getInstance().clearScissors();
 
-            button.setText("+");
+            button.setText("Cracked");
             button.renderElement(mouseX, mouseY);
 
-            iconButtonElement.renderElement(mouseX, mouseY);
+            button1.renderElement(mouseX, mouseY);
         } else if(Objects.requireNonNull(type) == AccountScreenType.ACCOUNT_CRACK) {
             crackedLoginElement.renderElement(mouseX, mouseY);
             login.renderElement(mouseX, mouseY);
@@ -138,16 +139,14 @@ public class AccountsScreen extends UIScreen {
 //                    AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as TestN", ""));
                     type = AccountScreenType.ACCOUNT_CRACK;
                 }
-                if(iconButtonElement.mouseInside(mouseX, mouseY)) {
-                    MicrosoftAuthenticator authenticator = new MicrosoftAuthenticator();
+                if(button1.mouseInside(mouseX, mouseY)) {
                     try {
                         AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logging in", ""));
                         MicrosoftAuthUtil authUtil = new MicrosoftAuthUtil();
                         authUtil.start().thenAccept((MSAuthResult result) -> {
                             Account account = new Account(result.getUsername(), result.getRefreshToken());
                             AetheriumClient.getInstance().getAccountManager().createAccount(account);
-                            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), ""));
-                            System.out.println(account.getRefreshToken());
+                            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), "Successfully logged in."));
                         });
                     } catch (Exception e) {
                         throw new RuntimeException(e);
@@ -160,7 +159,7 @@ public class AccountsScreen extends UIScreen {
                         SessionChanger.getInstance().setUserOffline(crackedLoginElement.actualText);
                         Account account = new Account(text, "CRACKED");
                         AetheriumClient.getInstance().getAccountManager().createAccount(account);
-                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, String.format("Logged in as %s", text), ""));
+                        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, String.format("Logged in as %s", text), "Successfully logged in."));
                         type = AccountScreenType.SELECT;
                     }
                 }
