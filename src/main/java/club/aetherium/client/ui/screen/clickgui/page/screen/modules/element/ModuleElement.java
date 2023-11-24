@@ -52,12 +52,18 @@ public class ModuleElement extends UIElement {
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Enabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         } else {
             NanoVGHelper.getInstance().drawVariedRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 0, 0, 10, 10,
-                    ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 50));
+                    ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 60));
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Disabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         }
 
         Bounding bounding1 = new Bounding(x + getWidth() - 45, y + height - 50,  34, 34);
-        NanoVGHelper.getInstance().drawIcon(IconHelper.cog, bounding1.getX() + bounding1.getW() / 2, bounding1.getY() + bounding.getH() / 2, 27, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
+        if(PositionUtil.isRectHovered(bounding1.getX(), bounding1.getY(), bounding1.getW(), bounding1.getH(), Platform.getMouse().getX(), Platform.getMouse().getY())) {
+            parent.getSettingsHover().setAnimation(32f, 20f);
+        } else {
+            parent.getSettingsHover().setAnimation(27f, 20f);
+        }
+        NanoVGHelper.getInstance().drawIcon(IconHelper.cog, bounding1.getX() + bounding1.getW() / 2, bounding1.getY() + bounding.getH() / 2, parent.getSettingsHover().getValue(), AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
     }
 
     @Override

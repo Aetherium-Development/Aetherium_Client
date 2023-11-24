@@ -1,3 +1,4 @@
+
 package club.aetherium.client.ui.screen.account.element;
 
 import club.aetherium.api.account.Account;
@@ -51,7 +52,12 @@ public class AccountEntryElement extends UIElement {
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             }
         } else if (button == 1) {
-            AetheriumClient.getInstance().getAccountManager().getAccounts().remove(parent);
+            AetheriumClient.getInstance().getAccountManager().getAccounts().forEach((ex) -> {
+                if(ex.getUsername().equals(parent.getUsername())) {
+                    AetheriumClient.getInstance().getAccountManager().getAccounts().remove(AetheriumClient.getInstance().getAccountManager().getAccounts().indexOf(ex));
+                }
+            });
+
         }
     }
 
