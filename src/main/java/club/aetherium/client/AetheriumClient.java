@@ -170,6 +170,15 @@ import java.awt.*;
      * @return The version
      */
     public static String getVersion() {
-        return "2023.3.a";
+        return "2023.3";
+    }
+
+    /**
+     * Returns the client version hash.
+     *
+     * @return The version hash
+     */
+    public static String getVersionHash() {
+        return String.valueOf(getVersion().hashCode());
     }
 }

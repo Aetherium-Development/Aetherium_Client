@@ -11,6 +11,7 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.GLUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
+import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
@@ -47,6 +48,7 @@ public abstract class Module {
     private final Bounding bounding = new Bounding(10, 10, 100, 50);
     private float offsetX, offsetY;
 
+    private final SimpleAnimation settingsHover = new SimpleAnimation(0f);
 
     // Metadata of the Module
     private final MetaCategory category = this.getClass().getAnnotation(ModuleMetadata.class).category();

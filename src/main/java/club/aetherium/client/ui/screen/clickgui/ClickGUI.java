@@ -86,7 +86,7 @@ public class ClickGUI extends UIScreen {
         pageSelectorElements.clear();
 
         for (Page value : Page.values()) {
-            pageSelectorElements.add(new PageSelectorElement(value, (int) (window.getX() + 10F), (int) (window.getY() + 0F + (window.getWidth() / 2 - 350) + (50 * multiplier))));
+            pageSelectorElements.add(new PageSelectorElement(value, (int) (window.getX() + 10F), (int) (window.getY() + (window.getWidth() / 2 - ((Page.values().length / 2) * 160) + (50 * multiplier)))));
             multiplier = multiplier + 1;
         }
 
