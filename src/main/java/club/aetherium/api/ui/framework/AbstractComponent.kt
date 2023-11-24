@@ -16,6 +16,7 @@ abstract class AbstractComponent(var text:String, var x:Float, var y:Float, var 
     open fun action(button: Int) {}
     open fun release() {}
     open fun close() {}
+    open fun key(character: Char, keycode: Int) {}
 
     open fun click(btn: Int) {
         if(hovered()) {

@@ -52,4 +52,7 @@ class ScreenMainMenu : Screen() {
             it.close()
         }
     }
+
+    override fun key(character: Char, keycode: Int) {
+    }
 }

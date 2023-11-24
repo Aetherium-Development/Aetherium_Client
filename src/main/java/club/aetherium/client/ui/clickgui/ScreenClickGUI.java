@@ -10,6 +10,7 @@ import club.aetherium.client.render.animation.FloatFunction;
 import club.aetherium.client.render.paint.Paint;
 import club.aetherium.client.ui.clickgui.components.IconButtonComponent;
 import club.aetherium.client.ui.clickgui.components.TextButtonComponent;
+import club.aetherium.client.ui.clickgui.components.TextFieldComponent;
 import net.minecraft.client.gui.GuiScreen;
 import club.aetherium.client.render.util.NVGWrapper;
 import java.awt.*;
@@ -47,6 +48,7 @@ public class ScreenClickGUI extends Screen {
     int toTab = 0;
     public float animationProgress = 0;
 
+    private TextFieldComponent searchField;
     public HashMap<Integer,List<AbstractComponent>> tabs = new HashMap<Integer,List<AbstractComponent>>();
     private FloatFunction customEasing;
     public ScreenClickGUI(GuiScreen previous, float x, float y) {
@@ -67,6 +69,8 @@ public class ScreenClickGUI extends Screen {
         container.add(new TextButtonComponent(Translator.translate("shlickgui.donottranslatethisthereisliterallynoreasontotranslatethisthisshouldnotbechangedpleasekeepitasis"),x + 1107,y + 22, () -> {
             close();
         }));
+        searchField = new TextFieldComponent("Search...", x + width - 305 - 60,y + (topbarHeight / 2) - ((float) 45/2),305,45,() -> {});
+        container.add(searchField);
         List<AbstractComponent> placeholder = new ArrayList<AbstractComponent>();
         List<AbstractComponent> modulesContainer = new ArrayList<AbstractComponent>();
         tabs.put(0,modulesContainer);
@@ -77,7 +81,7 @@ public class ScreenClickGUI extends Screen {
         int startY = height/2 - (tabs.size() * 70) / 2;
         for (int i = 0; i < tabs.size(); i++) {
             final int currentIteration = i;
-            container.add(new IconButtonComponent(x + 10,y + startY + (70 * i), () -> {
+            container.add(new IconButtonComponent(x + sidebarWidth/2 - 55/2,y + startY + (70 * i), () -> {
                 titleAnimInit(currentIteration);
                 tab = currentIteration;
             }));
@@ -114,27 +118,6 @@ public class ScreenClickGUI extends Screen {
             component.render();
         }
     }
-    long lastTime = 0;
-    //sets the partialTab variable based on the tab, fromTab, and toTab
-    public void refreshTitle() {
-        if (toTab != tab && animationProgress == 0 || animationProgress == 1) {
-            fromTab = (int) partialTab;
-            toTab = tab;
-        }
-        if (partialTab != toTab && animationProgress == 0 || animationProgress == 1) {
-            animationProgress = 0;
-        }
-        if (partialTab != toTab) {
-            animationProgress += (float) (System.currentTimeMillis() - lastTime) / (250f * Math.abs(toTab - fromTab));
-            animationProgress = Math.min(animationProgress, 1);
-        }
-        float easedProgress = customEasing.get(animationProgress);
-        partialTab = fromTab + (toTab - fromTab) * easedProgress;
-        if (animationProgress >= 1) {
-            partialTab = toTab;
-        }
-        lastTime = System.currentTimeMillis();
-    }
     public void click(float x, float y, int btn) {
         for (AbstractComponent component : container) {
             component.click(btn);
@@ -143,6 +126,11 @@ public class ScreenClickGUI extends Screen {
     public void release(float x, float y, int btn) {
         for (AbstractComponent component : container) {
             component.release();
+        }
+    }
+    public void key(char character, int keycode) {
+        for (AbstractComponent component : container) {
+            component.key(character,keycode);
         }
     }
     public void close() {
@@ -166,5 +154,26 @@ public class ScreenClickGUI extends Screen {
                 return "exemple en francais";
         }
         return "smth got fucked up idk what to say man";
+    }
+    long lastTime = 0;
+    //sets the partialTab variable based on the tab, fromTab, and toTab
+    public void refreshTitle() {
+        if (toTab != tab && animationProgress == 0 || animationProgress == 1) {
+            fromTab = (int) partialTab;
+            toTab = tab;
+        }
+        if (partialTab != toTab && animationProgress == 0 || animationProgress == 1) {
+            animationProgress = 0;
+        }
+        if (partialTab != toTab) {
+            animationProgress += (float) (System.currentTimeMillis() - lastTime) / (250f * Math.abs(toTab - fromTab));
+            animationProgress = Math.min(animationProgress, 1);
+        }
+        float easedProgress = customEasing.get(animationProgress);
+        partialTab = fromTab + (toTab - fromTab) * easedProgress;
+        if (animationProgress >= 1) {
+            partialTab = toTab;
+        }
+        lastTime = System.currentTimeMillis();
     }
 }
