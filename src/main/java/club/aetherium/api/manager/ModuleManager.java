@@ -12,8 +12,7 @@ import club.aetherium.client.modules.multiplayer.MentionModule;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
