@@ -2,6 +2,8 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.client.events.Tick;
+import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
@@ -17,7 +19,24 @@ public class ToggleSprintModule extends Module {
     private final KeyBinding sprintKey = Minecraft.getMinecraft().gameSettings.keyBindSprint;
     private boolean toggled = false;
     private boolean wasPressed = false;
-    private String renderString = "";
+    private String renderString = "rtritirtw";
+
+    @Subscribe
+    public void onTickModule(Tick tick) {
+        if(!this.isEnabled()) {
+            if (toggled) {
+                KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
+            }
+            if (Keyboard.isKeyDown(sprintKey.getKeyCode()) && !wasPressed) {
+                toggled = !toggled;
+                wasPressed = true;
+                KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
+            }
+            if (!Keyboard.isKeyDown(sprintKey.getKeyCode()) && wasPressed) {
+                wasPressed = false;
+            }
+        }
+    }
 
     @Override
     public String getText() {
