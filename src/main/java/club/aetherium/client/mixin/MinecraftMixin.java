@@ -7,13 +7,20 @@ import club.aetherium.client.events.Tick;
 import club.aetherium.client.modules.player.HitDelayFixModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.main.GameConfiguration;
 import net.minecraft.client.resources.DefaultResourcePack;
+import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.ResourceLocation;
+import org.apache.logging.log4j.Logger;
+import org.lwjgl.LWJGLException;
 import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.Display;
+import org.lwjgl.opengl.DisplayMode;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -31,7 +38,7 @@ import java.io.InputStream;
  * @project Aetherium_Client
  */
 @Mixin(Minecraft.class)
-public class MinecraftMixin {
+public abstract class MinecraftMixin {
     @Inject(method = "<init>", at = @At("RETURN"))
     public void init$RETURN(GameConfiguration config, CallbackInfo ci) {
         DisplayUtil.tempDisplayHeight = config.displayInfo.height;
@@ -80,7 +87,40 @@ public class MinecraftMixin {
         KeyBinding.setKeyBindState(keybind, state);
     }
 
+
+    @Inject(method = "toggleFullscreen", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;setFullscreen(Z)V", shift = At.Shift.BY))
+    private void aetherium$toggleFullscreen(CallbackInfo ci) {
+        if (!this.fullscreen) {
+            Display.setResizable(false);
+            Display.setResizable(true);
+        }
+    }
+
     @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;
+
+    @Shadow private boolean fullscreen;
+
+    @Shadow public GameSettings gameSettings;
+
+    @Shadow public int displayWidth;
+
+    @Shadow public int displayHeight;
+
+    @Shadow protected abstract void updateDisplayMode() throws LWJGLException;
+
+    @Shadow private int tempDisplayWidth;
+
+    @Shadow private int tempDisplayHeight;
+
+    @Shadow public GuiScreen currentScreen;
+
+    @Shadow protected abstract void resize(int p_71370_0_, int width);
+
+    @Shadow protected abstract void updateFramebufferSize();
+
+    @Shadow public abstract void updateDisplay();
+
+    @Shadow @Final private static Logger logger;
 
     @Redirect(method = "runTick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;getEventDWheel()I"))
     public int onScroll() {
