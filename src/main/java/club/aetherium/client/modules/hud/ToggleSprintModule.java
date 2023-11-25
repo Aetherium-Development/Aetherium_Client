@@ -23,16 +23,18 @@ public class ToggleSprintModule extends Module {
 
     @Subscribe
     public void onTickModule(Tick tick) {
-        if (toggled) {
-            KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
-        }
-        if (Keyboard.isKeyDown(sprintKey.getKeyCode()) && !wasPressed) {
-            toggled = !toggled;
-            wasPressed = true;
-            KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
-        }
-        if (!Keyboard.isKeyDown(sprintKey.getKeyCode()) && wasPressed) {
-            wasPressed = false;
+        if(!this.isEnabled()) {
+            if (toggled) {
+                KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
+            }
+            if (Keyboard.isKeyDown(sprintKey.getKeyCode()) && !wasPressed) {
+                toggled = !toggled;
+                wasPressed = true;
+                KeyBinding.setKeyBindState(sprintKey.getKeyCode(), true);
+            }
+            if (!Keyboard.isKeyDown(sprintKey.getKeyCode()) && wasPressed) {
+                wasPressed = false;
+            }
         }
     }
 

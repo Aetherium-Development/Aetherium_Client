@@ -23,16 +23,19 @@ public class ToggleSneakModule extends Module {
 
     @Subscribe
     public void onTickModule(Tick tick) {
-        if (toggled) {
-            KeyBinding.setKeyBindState(sneakKey.getKeyCode(), true);
-        }
-        if (Keyboard.isKeyDown(sneakKey.getKeyCode()) && !wasPressed) {
-            toggled = !toggled;
-            wasPressed = true;
-            KeyBinding.setKeyBindState(sneakKey.getKeyCode(), true);
-        }
-        if (!Keyboard.isKeyDown(sneakKey.getKeyCode()) && wasPressed) {
-            wasPressed = false;
+        if(!this.isEnabled()) return;
+        {
+            if (toggled) {
+                KeyBinding.setKeyBindState(sneakKey.getKeyCode(), true);
+            }
+            if (Keyboard.isKeyDown(sneakKey.getKeyCode()) && !wasPressed) {
+                toggled = !toggled;
+                wasPressed = true;
+                KeyBinding.setKeyBindState(sneakKey.getKeyCode(), true);
+            }
+            if (!Keyboard.isKeyDown(sneakKey.getKeyCode()) && wasPressed) {
+                wasPressed = false;
+            }
         }
     }
 
