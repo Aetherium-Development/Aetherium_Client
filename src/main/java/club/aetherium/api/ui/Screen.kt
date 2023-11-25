@@ -12,6 +12,7 @@ abstract class Screen(val pauseGame:Boolean = false) : GuiScreen() {
     abstract fun click(mx:Float,my:Float,btn:Int)
     abstract fun release(mx:Float,my:Float,btn:Int)
     abstract fun close()
+    abstract fun key(character: Char, keycode: Int)
 
     override fun initGui() {
         super.initGui()
@@ -39,6 +40,11 @@ abstract class Screen(val pauseGame:Boolean = false) : GuiScreen() {
         val mouseX = Mouse.getX().toFloat()
         val mouseY = Display.getHeight() - Mouse.getY().toFloat()
         release(mouseX,mouseY,btn)
+    }
+
+    override fun keyTyped(p_73869_0_: Char, typedChar: Int) {
+        super.keyTyped(p_73869_0_, typedChar)
+        key(p_73869_0_,typedChar)
     }
 
     override fun onGuiClosed() {

@@ -8,6 +8,7 @@ import club.aetherium.client.event.Event
 import club.aetherium.client.event.EventRender2D
 import club.aetherium.client.render.UI
 import club.aetherium.client.ui.ScreenEditor
+import club.aetherium.client.ui.clickgui.ScreenClickGUI
 import club.aetherium.utils.ChatInjectUtil
 import club.aetherium.utils.MovementInputInjectHandlerUtil
 import dev.tr7zw.entityculling.EntityCullingMod
@@ -60,7 +61,8 @@ object Aetherium {
     fun renderEvent(e: EventRender2D) {
         moduleManager.render();
         if(binds["clickgui"]!!.isPressed) {
-            mc.displayGuiScreen(ScreenEditor())
+            //mc.displayGuiScreen(ScreenEditor())
+            mc.displayGuiScreen(ScreenClickGUI(mc.currentScreen))
         }
     }
 }

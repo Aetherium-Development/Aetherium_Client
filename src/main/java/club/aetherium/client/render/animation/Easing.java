@@ -39,7 +39,7 @@ public enum Easing {
     BOUNCE_IN_OUT(in -> (float) (in < 0.5 ? (1-bounceOut(1-in*2)/2) : (1+bounceOut(in*2+1)/2)));
 
     @Getter
-    private FloatFunction func;
+    public FloatFunction func;
     Easing(FloatFunction func) {
         this.func = func;
     }

@@ -52,4 +52,8 @@ class ScreenEditor : Screen() {
     override fun close() {
 
     }
+
+    override fun key(character: Char, keycode: Int) {
+
+    }
 }

@@ -9,12 +9,8 @@ import club.aetherium.api.ui.framework.AbstractComponent
  * @project Aetherium Client
  */
 
-abstract class UIContainer(
-    val x: Float,
-    val y: Float,
-    val width: Float,
-    val height: Float
-) {
+abstract class UIContainer(x:Float, y:Float, width:Float, height:Float) : AbstractComponent("", x, y, width, height, Runnable({}))
+{
     val children = mutableListOf<AbstractComponent>()
 
     abstract fun performLayout()

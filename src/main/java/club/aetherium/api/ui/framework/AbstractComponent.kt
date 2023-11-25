@@ -11,11 +11,12 @@ import org.lwjgl.opengl.Display
  */
 abstract class AbstractComponent(var text:String, var x:Float, var y:Float, var width:Float, var height:Float, val onClick:Runnable) {
 
-    abstract fun init()
-    abstract fun render()
-    abstract fun action(button: Int)
-    abstract fun release()
-    abstract fun close()
+    open fun init() {}
+    open fun render() {}
+    open fun action(button: Int) {}
+    open fun release() {}
+    open fun close() {}
+    open fun key(character: Char, keycode: Int) {}
 
     open fun click(btn: Int) {
         if(hovered()) {
