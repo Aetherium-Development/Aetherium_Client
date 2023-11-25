@@ -88,7 +88,7 @@ public abstract class MinecraftMixin {
     }
 
 
-    @Inject(method = "toggleFullscreen", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;setFullscreen(Z)V", shift = At.Shift.BY))
+    @Inject(method = "toggleFullscreen", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;setFullscreen(Z)V", shift = At.Shift.BEFORE))
     private void aetherium$toggleFullscreen(CallbackInfo ci) {
         if (!this.fullscreen) {
             Display.setResizable(false);
