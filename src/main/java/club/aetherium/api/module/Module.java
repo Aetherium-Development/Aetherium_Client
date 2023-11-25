@@ -102,7 +102,9 @@ public abstract class Module {
                 NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
             });
         } else {
-                TextRenderer.drawString(getText(), bounding.getX() + bounding.getW() / 2 + 2F, bounding.getY() + bounding.getH() / 2 + 2F, 20, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+            NanoVGHelper.getInstance().render((vg) -> {
+                NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+            });
         }
 
 //        if(getBooleanSetting("Background").getValue()) {
@@ -129,21 +131,24 @@ public abstract class Module {
                 bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
             }
         } else {
-            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 80);
+            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 30)) {
+                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText()) + 30);
             }
         }
 
-        float scaleFactor = 1;
-        int x = (int) ((getBounding().getX()) / scaleFactor);
-        int y = (int) ((getBounding().getY()) / scaleFactor);
-        int width = (int) (getBounding().getW() / scaleFactor);
-        int height = (int) (getBounding().getH() / scaleFactor);
-        GlStateManager.pushMatrix();
-        ScaledResolution window = new ScaledResolution(mc);
-        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
-        Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
-        GlStateManager.popMatrix();
+//        float scaleFactor = 1;
+//        int x = (int) ((getBounding().getX()) / scaleFactor);
+//        int y = (int) ((getBounding().getY()) / scaleFactor);
+//        int width = (int) (getBounding().getW() / scaleFactor);
+//        int height = (int) (getBounding().getH() / scaleFactor);
+//        GlStateManager.pushMatrix();
+//        ScaledResolution window = new ScaledResolution(mc);
+//        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
+//        Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
+//        GlStateManager.popMatrix();
+        NanoVGWrapper.startFrame();
+        NanoVGHelper.getInstance().upToDownGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        NanoVGWrapper.endFrame();
     }
 
     public void setEnabled(boolean enabled) {
