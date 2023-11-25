@@ -9,7 +9,6 @@ import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.AccountScreenType;
-import club.aetherium.client.ui.screen.account.element.CrackedLoginElement;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
