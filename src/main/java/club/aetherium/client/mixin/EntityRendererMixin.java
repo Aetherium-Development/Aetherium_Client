@@ -198,7 +198,7 @@ public abstract class EntityRendererMixin<T extends Entity> implements EntityRen
 
         ShaderGroup motionBlur = MotionBlurShader.getInstance().getShader();
 
-        if(AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).isEnabled()) {
+        if(AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).isEnabled() && AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).getModeSetting("Blur Mode").getValue().equalsIgnoreCase("Shader")) {
             if (motionBlur != null){
                 shaders.add(motionBlur);
             }

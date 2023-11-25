@@ -45,11 +45,11 @@ public class AccountEntryElement extends UIElement {
         if(mouseInside(mouseX, mouseY) && button == 0) {
             if (parent.getRefreshToken().equals("CRACKED")) {
                 SessionChanger.getInstance().setUserOffline(parent.getUsername());
-                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), ""));
+                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), "Successfully logged in."));
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             } else {
                 String newRefreshToken = SessionChanger.getInstance().setUserMicrosoft(parent.getRefreshToken(), parent.getUsername());
-                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), ""));
+                AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + parent.getUsername(), "Successfully logged in."));
                 parent.setRefreshToken(newRefreshToken);
                 AetheriumClient.getInstance().getAccountManager().setPrevious(parent);
             }

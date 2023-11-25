@@ -3,8 +3,11 @@ package club.aetherium.client.modules.general;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
@@ -27,6 +30,11 @@ public class FreelookModule extends Module {
     private int previousPerspective;
     private boolean perspectiveToggled;
 
+
+    @Override
+    public void onEnable() {
+        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "This mod may be banned on a few servers."));
+    }
 
     @Override
     public void init() {

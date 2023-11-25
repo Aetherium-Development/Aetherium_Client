@@ -124,7 +124,6 @@ public class AccountsScreen extends UIScreen {
             login.renderElement(mouseX, mouseY);
         }
 
-        AetheriumClient.getInstance().getNotificationManager().hook$render();
     }
     @Override
     public void mousePressed(float mouseX, float mouseY, int button) {

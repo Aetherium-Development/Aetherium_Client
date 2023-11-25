@@ -53,7 +53,7 @@ public class MinecraftMixin {
         AetheriumClient.getInstance().getEventManager().post(new Tick());
     }
 
-    @Inject(method = "updateDisplay", at = @At("RETURN"))
+    @Inject(method = "updateDisplay", at = @At("HEAD"))
     public void updateDisplay$RETURN(CallbackInfo ci) {
         if(AetheriumClient.getInstance() != null) {
             AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
@@ -109,6 +109,9 @@ public class MinecraftMixin {
         return mcDefaultResourcePack.getInputStream(new ResourceLocation("aetherium/icons/window/aetherium32.png"));
     }
 
-
+    @Inject(method = "runGameLoop", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;updateDisplay()V", shift = At.Shift.BEFORE))
+    public void runGameLoop$INVOKE(CallbackInfo ci) {
+        AetheriumClient.getInstance().getNotificationManager().hook$render();
+    }
 }
 

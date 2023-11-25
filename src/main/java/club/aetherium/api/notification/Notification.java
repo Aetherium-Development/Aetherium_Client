@@ -39,7 +39,10 @@ public class Notification extends UIElement {
         this.message = message;
         this.detail = detail;
         this.type = type;
-        setWidth(((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 20, message) + 290));
+        setWidth(((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 25, message) + 120));
+        if((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 20, detail) + 140 > getWidth()) {
+            setWidth((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.SEMI_BOLD, 20, detail) + 120);
+        }
         animation2 = new Animate(1f, 0, getWidth() + 30, Easing.EASE_IN_OUT_CUBIC);
         timer.reset();
     }
@@ -52,8 +55,8 @@ public class Notification extends UIElement {
             setY(Display.getHeight() - getHeight() - 30);
             NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
             NanoVGHelper.getInstance().drawString(FontStorage.LINE_AWESOME, type.getIcon(), (getX() + 15), (getY() + getHeight() / 2), 70, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , type.getColor());
-            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, getMessage(), (getX() + 100), (getY() + getHeight() / 2) - 17 + 2, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, "Success", (getX() + 100), (getY() + getHeight() / 2) + 17 + 2, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, getMessage(), (getX() + 100), (getY() + getHeight() / 2) - 17 + 4, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, detail, (getX() + 100), (getY() + getHeight() / 2) + 17, 20, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         });
 
         if(timer.getElapsedTime() >= 2000) {
