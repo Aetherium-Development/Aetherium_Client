@@ -12,6 +12,7 @@ import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
 import club.aetherium.client.modules.multiplayer.MentionModule;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.multiplayer.AutoGGModule;
+import club.aetherium.client.modules.player.screenshots.ScreenshotsModule;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -99,6 +100,7 @@ public class ModuleManager {
         addModule(new ArrowCounterModule());
         addModule(new PotionCounterModule());
         addModule(new CrosshairModule());
+        addModule(new ScreenshotsModule());
 
         // How to add modules
         // addModule(new ModuleName());

@@ -33,6 +33,7 @@
     "RenderManagerMixin",
     "RenderMixin",
     "RenderTNTPrimedMixin",
+    "ScreenShotHelperMixin",
     "TileEntitySkullRendererMixin",
     "WorldInfoMixin"
   ],
