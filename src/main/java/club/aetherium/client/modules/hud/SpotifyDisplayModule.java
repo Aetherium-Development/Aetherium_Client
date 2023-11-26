@@ -104,9 +104,13 @@ public class SpotifyDisplayModule extends Module {
                 getBounding().setW(350);
             }
         }
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
 
-
-        NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        if (mode.equals("Gradient")) {
+            NanoVGHelper.getInstance().upToDownGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        } else if (mode.equals("Vanilla")) {
+            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 60));
+        }
 
         if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
             previous = spotify.getTrack().getName();
@@ -118,14 +122,27 @@ public class SpotifyDisplayModule extends Module {
         }
 
         if(image != null) {
-            NanoVGHelper.getInstance().drawImage(image, track.getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 10);
+            if(mode.equals("Gradient")) {
+                NanoVGHelper.getInstance().drawImage(image, track.getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 10);
+            } else {
+                NanoVGHelper.getInstance().drawImage(image, track.getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 0);
+            }
         }
 
-        if(spotify.hasTrack()) {
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 8, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
-            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 14, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+        if(mode.equals("Gradient")) {
+            if(spotify.hasTrack()) {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 8, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+                NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 14, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            } else {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Nothing Playing", getBounding().getX() + 85, (getBounding().getY() + getBounding().getH() / 2), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            }
         } else {
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Nothing Playing", getBounding().getX() + 85, (getBounding().getY() + getBounding().getH() / 2), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            if(spotify.hasTrack()) {
+                NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, spotify.getTrack().getName(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) - 8, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+                NanoVGHelper.getInstance().drawString(FontStorage.MC_BOLD, spotify.getTrack().getArtist().toUpperCase(), getBounding().getX() + 110, (getBounding().getY() + getBounding().getH() / 2) + 14, 17, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            } else {
+                NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, "Nothing Playing", getBounding().getX() + 85, (getBounding().getY() + getBounding().getH() / 2), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
+            }
         }
     }
 }

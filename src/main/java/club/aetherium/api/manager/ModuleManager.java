@@ -6,6 +6,7 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.general.*;
 import club.aetherium.client.modules.general.rawinput.RawInputModule;
 import club.aetherium.client.modules.hud.*;
+import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
 import club.aetherium.client.modules.multiplayer.AutoFriendModule;
 import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
 import club.aetherium.client.modules.multiplayer.MentionModule;
@@ -97,6 +98,7 @@ public class ModuleManager {
         addModule(new SnaplookModule());
         addModule(new ArrowCounterModule());
         addModule(new PotionCounterModule());
+        addModule(new CrosshairModule());
 
         // How to add modules
         // addModule(new ModuleName());

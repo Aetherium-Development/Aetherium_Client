@@ -14,4 +14,7 @@ public class Render2D extends Event {
     public static class Render3D extends Event {
         private float partialTicks;
     }
+
+    public static class Crosshair extends Event {
+    }
 }

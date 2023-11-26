@@ -9,8 +9,10 @@ import club.aetherium.client.modules.player.NoPumpkinModule;
 import net.minecraft.client.gui.GuiIngame;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 
@@ -20,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @project Aetherium_Client
  */
 @Mixin(GuiIngame.class)
-public class GuiIngameMixin {
+public abstract class GuiIngameMixin {
 
     @Inject(method = "renderGameOverlay", at = @At("RETURN"))
     public void injectRenderGameOverlay(float partialTicks, CallbackInfo ci) {
@@ -43,6 +45,16 @@ public class GuiIngameMixin {
 
         Render2D render2D = new Render2D();
         AetheriumClient.getInstance().getEventManager().post(render2D);
+    }
+
+    @Shadow
+    public abstract boolean showCrosshair();
+
+    @Redirect(method = "renderGameOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiIngame;showCrosshair()Z"))
+    public boolean preRenderCrosshair(GuiIngame guiIngame) {
+        Render2D.Crosshair event = new Render2D.Crosshair();
+        AetheriumClient.getInstance().getEventManager().post(event);
+        return !event.isCanceled() && showCrosshair();
     }
 
     @Inject(method = "renderPumpkinOverlay", at = @At("RETURN"), cancellable = true)
