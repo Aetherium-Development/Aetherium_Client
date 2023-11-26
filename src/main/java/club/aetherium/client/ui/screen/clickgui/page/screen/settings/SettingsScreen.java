@@ -2,9 +2,7 @@ package club.aetherium.client.ui.screen.clickgui.page.screen.settings;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.Setting;
-import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
+import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.api.util.impl.render.Window;
@@ -12,9 +10,7 @@ import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.BooleanSettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.ColorSettingElement;
-import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.FloatSettingElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.*;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 
@@ -49,6 +45,12 @@ public class SettingsScreen extends UIScreen {
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof FloatSetting) {
                     settingElements.add(new FloatSettingElement((FloatSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+                } else if(s instanceof KeybindSetting) {
+                    settingElements.add(new KeybindSettingElement((KeybindSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+                } else if(s instanceof ModeSetting) {
+                    settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 }
 

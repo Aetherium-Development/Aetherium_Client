@@ -2,9 +2,7 @@ package club.aetherium.api.profile;
 
 
 import club.aetherium.api.setting.Setting;
-import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
+import club.aetherium.api.setting.config.*;
 import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.client.AetheriumClient;
 import com.google.gson.*;
@@ -116,6 +114,10 @@ public final class ProfileManager {
                     ((ColorSetting) setting).setChroma(chroma);
                 } else if (setting instanceof BooleanSetting) {
                     settingObject.addProperty("value", (Boolean) setting.getValue());
+                } else if(setting instanceof KeybindSetting) {
+                    settingObject.addProperty("value", ((KeybindSetting) setting).getValue());
+                } else if(setting instanceof ModeSetting) {
+                    settingObject.addProperty("value", ((ModeSetting) setting).getValue());
                 }
 
                 settingsArray.add(settingObject);
@@ -196,6 +198,10 @@ public final class ProfileManager {
                         }
                     } else if (setting instanceof BooleanSetting) {
                         ((BooleanSetting) setting).setValue(value.getAsBoolean());
+                    }else if (setting instanceof KeybindSetting) {
+                        ((KeybindSetting) setting).setValue(value.getAsInt());
+                    } else if (setting instanceof ModeSetting) {
+                        ((ModeSetting) setting).setValue(value.getAsString());
                     }
                 }
 

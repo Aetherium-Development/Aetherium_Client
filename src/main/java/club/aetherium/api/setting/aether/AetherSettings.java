@@ -1,10 +1,7 @@
 package club.aetherium.api.setting.aether;
 
 import club.aetherium.api.setting.Setting;
-import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.api.setting.config.IntegerSetting;
+import club.aetherium.api.setting.config.*;
 import com.google.common.collect.Sets;
 import lombok.Getter;
 import lombok.Setter;
@@ -45,5 +42,9 @@ public class AetherSettings {
 
     public ColorSetting getColorSetting(String name) {
         return (ColorSetting) this.settings.values().stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+    public ModeSetting getModeSetting(String name) {
+        return (ModeSetting) this.settings.values().stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 }

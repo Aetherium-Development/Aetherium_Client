@@ -26,19 +26,20 @@ public class GuiIngameMixin {
     public void injectRenderGameOverlay(float partialTicks, CallbackInfo ci) {
         // stencil 4 blur
 
-        GL11.glEnable(GL11.GL_STENCIL_TEST);
-        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
-        GL11.glStencilOp(GL11.GL_KEEP, GL11.GL_REPLACE, GL11.GL_REPLACE);
-        GL11.glClear(GL11.GL_STENCIL_BUFFER_BIT);
-
+        // disabled cuz it's useless
+//        GL11.glEnable(GL11.GL_STENCIL_TEST);
+//        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
+//        GL11.glStencilOp(GL11.GL_KEEP, GL11.GL_REPLACE, GL11.GL_REPLACE);
+//        GL11.glClear(GL11.GL_STENCIL_BUFFER_BIT);
+//
         AetheriumClient.getInstance().getEventManager().post(new Blur2D());
-
-        GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);   // only draw where stencil value is 1
-        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Blur").getValue()) {
-            BlurShader.renderBlur(AetheriumClient.getInstance().getSettings().getFloatSetting("Blur Radius").getValue());
-        }
-        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
-        GL11.glDisable(GL11.GL_STENCIL_TEST);
+//
+//        GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);   // only draw where stencil value is 1
+//        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Blur").getValue()) {
+//            BlurShader.renderBlur(AetheriumClient.getInstance().getSettings().getFloatSetting("Blur Radius").getValue());
+//        }
+//        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
+//        GL11.glDisable(GL11.GL_STENCIL_TEST);
 
         Render2D render2D = new Render2D();
         AetheriumClient.getInstance().getEventManager().post(render2D);

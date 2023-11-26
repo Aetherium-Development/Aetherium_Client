@@ -8,6 +8,7 @@ import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.setting.config.FloatSetting;
+import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.KeyBindingRegistry;
@@ -29,6 +30,7 @@ import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 /**
  * @author refactoring
@@ -71,11 +73,10 @@ import java.awt.*;
         eventManager.register(instance);
         eventManager.register(new ChatInjectHandler());
 
-        settings.addSetting(new ColorSetting("Mods Background", new Color(0, 0, 0, 60)));
-        settings.addSetting(new ColorSetting("Mods Text Color", new Color(255, 255, 255)));
-        settings.addSetting(new BooleanSetting("Modern Font", true));
-        settings.addSetting(new BooleanSetting("Blur", true));
-        settings.addSetting(new FloatSetting("Blur Radius", 20.0f, 1, 100));
+        ArrayList<String> opt = new ArrayList<>();
+        opt.add("Gradient");
+        opt.add("Vanilla");
+        settings.addSetting(new ModeSetting("Mods Design", "Gradient", opt));
         settings.addSetting(new BooleanSetting("Better GUI", true));
         settings.addSetting(new BooleanSetting("Show own nametag", true));
         settings.addSetting(new BooleanSetting("Don't render armor stands", false));
