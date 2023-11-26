@@ -1,7 +1,9 @@
 package club.aetherium.socket;
 
+import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
+import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
 import club.aetherium.socket.packet.impl.clienttoserver.UpdateInfoPacket;
 import club.aetherium.socket.packet.impl.servertoclient.LoginResultPacket;
 import club.aetherium.socket.packet.impl.servertoclient.PublicKeyPacket;
@@ -30,7 +32,7 @@ public class SocketClient {
     private boolean encrypted = false;
 
     private Map<String, String> userCapeList = new HashMap<>();
-    private long lastRefresh;
+    private long lastRefresh = 0;
 
     public void connect() throws Exception {
         socket = new Socket("127.0.0.1", 2382);
@@ -38,7 +40,6 @@ public class SocketClient {
         outputStream = new ObjectOutputStream(socket.getOutputStream());
         listen();
         exchange();
-        updateUserInfo();
     }
 
     public void listen() {
@@ -50,12 +51,14 @@ public class SocketClient {
                     if(packet instanceof PublicKeyPacket) {
                         this.outPublicKey = ((PublicKeyPacket) packet).getPublicKey();
                         this.encrypted = true;
+                        this.sendPacket(new LoginPacket("thepython", CipherUtil.encrypt("hello", outPublicKey)));
                     }
 
                     else if(packet instanceof LoginResultPacket) {
                         if(((LoginResultPacket) packet).isSuccess()) {
                             this.loggedIn = true;
-                            this.sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(Minecraft.getMinecraft().getSession().getUsername()));
+                            this.sendPacket(new UpdateInfoPacket(Minecraft.getMinecraft().getSession().getUsername()));
+                            this.updateUserInfo();
                         }
                         System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
                     }
@@ -81,15 +84,12 @@ public class SocketClient {
     public void updateUserInfo() {
         Thread userInfoThread = new Thread(() -> {
             while(true) {
-                if(loggedIn) {
-                    if((System.currentTimeMillis() - lastRefresh) > 30000) {
+                    if((System.currentTimeMillis() - lastRefresh) > 15000) {
                         try {
                             if(Minecraft.getMinecraft().theWorld != null) {
-                                if(Minecraft.getMinecraft().theWorld.playerEntities.size() > 1) {
+                                if(Minecraft.getMinecraft().theWorld.playerEntities.size() >= 1) {
                                     for(EntityPlayer player : Minecraft.getMinecraft().theWorld.playerEntities) {
-                                        if(!player.isUser()) {
-                                            sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(player.getGameProfile().getName()));
-                                        }
+                                        sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(player.getGameProfile().getName()));
                                     }
                                 }
                             }
@@ -101,7 +101,6 @@ public class SocketClient {
                         lastRefresh = System.currentTimeMillis();
                     }
                 }
-            }
         });
         userInfoThread.start();
     }
