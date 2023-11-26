@@ -46,9 +46,6 @@ public class MainMenu extends UIScreen {
 //    private CefBrowserOsrLwjgl cefBrowser;
 
     public MainMenu() {
-        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
-            Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
-        }
 //
 //        CefApp.addAppHandler(new CefAppHandlerAdapter(null) {
 //            @Override
@@ -84,6 +81,7 @@ public class MainMenu extends UIScreen {
 //        cefBrowser = new CefBrowserOsrLwjgl(client_, "https://aetherium.club", true, client_);
     }
 
+
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
@@ -109,6 +107,9 @@ public class MainMenu extends UIScreen {
 
     @Override
     public void initGui() {
+        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
+            Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
+        }
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
