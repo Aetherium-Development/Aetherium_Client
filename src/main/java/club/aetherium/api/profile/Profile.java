@@ -3,6 +3,7 @@ package club.aetherium.api.profile;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
+import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -46,33 +47,37 @@ public class Profile {
             jsonObject.get("modules").getAsJsonArray().forEach(jsonElement -> {
                 JsonObject jsonObj = jsonElement.getAsJsonObject();
 
-                Module m = AetheriumClient.getInstance().getModuleManager().getModule(jsonObj.get("name").getAsString());
-                m.setEnabled(jsonObj.get("enabled").getAsBoolean());
+                try {
+                    Module m = AetheriumClient.getInstance().getModuleManager().getModule(jsonObj.get("name").getAsString());
+                    m.setEnabled(jsonObj.get("enabled").getAsBoolean());
 
-                if (m.isHud()) {
-                    m.getBounding().setX(jsonObj.get("x").getAsFloat());
-                    m.getBounding().setY(jsonObj.get("y").getAsFloat());
-                }
-
-                jsonObj.get("settings").getAsJsonArray().forEach(jsonElement2 -> {
-                    JsonObject jsonElement3 = jsonElement2.getAsJsonObject();
-                    Setting s = m.getSettingsMap().get(jsonElement3.get("name").getAsString());
-
-                    if (s instanceof BooleanSetting) {
-                        ((BooleanSetting) s).setValue(jsonElement3.get("value").getAsBoolean());
-                    } else if (s instanceof ColorSetting) {
-                        ((ColorSetting) s).setValue(new Color(jsonElement3.get("value").getAsInt()));
-                        ((ColorSetting) s).setAlpha(jsonElement3.get("alpha").getAsInt());
-                    } else if (s instanceof FloatSetting) {
-                        ((FloatSetting) s).setValue(jsonElement3.get("value").getAsFloat());
-                    } else if (s instanceof KeybindSetting) {
-                        ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
-                    } else if (s instanceof ModeSetting) {
-                        ((ModeSetting) s).setValue(jsonElement3.get("value").getAsString());
-                    } else if (s instanceof CellSetting) {
-                        s.setValue(loadBooleanArrayFromJsonObject(jsonElement3.get("value").getAsJsonArray()));
+                    if (m.isHud()) {
+                        m.getBounding().setX(jsonObj.get("x").getAsFloat());
+                        m.getBounding().setY(jsonObj.get("y").getAsFloat());
                     }
-                });
+
+                    jsonObj.get("settings").getAsJsonArray().forEach(jsonElement2 -> {
+                        JsonObject jsonElement3 = jsonElement2.getAsJsonObject();
+                        Setting s = m.getSettingsMap().get(jsonElement3.get("name").getAsString());
+
+                        if (s instanceof BooleanSetting) {
+                            ((BooleanSetting) s).setValue(jsonElement3.get("value").getAsBoolean());
+                        } else if (s instanceof ColorSetting) {
+                            ((ColorSetting) s).setValue(new Color(jsonElement3.get("value").getAsInt()));
+                            ((ColorSetting) s).setAlpha(jsonElement3.get("alpha").getAsInt());
+                        } else if (s instanceof FloatSetting) {
+                            ((FloatSetting) s).setValue(jsonElement3.get("value").getAsFloat());
+                        } else if (s instanceof KeybindSetting) {
+                            ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
+                        } else if (s instanceof ModeSetting) {
+                            ((ModeSetting) s).setValue(jsonElement3.get("value").getAsString());
+                        } else if (s instanceof CellSetting) {
+                            s.setValue(loadBooleanArrayFromJsonObject(jsonElement3.get("value").getAsJsonArray()));
+                        }
+                    });
+                } catch (Exception e) {
+                    Logger.info("Failed to apply configuration: " + e.getMessage());
+                }
             });
         } catch (Exception e) {
             e.printStackTrace();

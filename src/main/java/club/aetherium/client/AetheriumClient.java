@@ -31,6 +31,7 @@ import org.lwjgl.opengl.Display;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Date;
 
 /**
  * @author refactoring
@@ -47,6 +48,7 @@ import java.util.ArrayList;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
+    private Date startTime;
 
     // Other
     private DiscordIPC discordIPC;
@@ -72,6 +74,7 @@ import java.util.ArrayList;
         settings = new AetherSettings();
         eventManager.register(instance);
         eventManager.register(new ChatInjectHandler());
+        startTime = new Date();
 
         ArrayList<String> opt = new ArrayList<>();
         opt.add("Gradient");

@@ -4,14 +4,10 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.general.*;
-import club.aetherium.client.modules.general.rawinput.RawInputModule;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
-import club.aetherium.client.modules.multiplayer.AutoFriendModule;
-import club.aetherium.client.modules.multiplayer.AutoGLHFModule;
-import club.aetherium.client.modules.multiplayer.MentionModule;
+import club.aetherium.client.modules.multiplayer.*;
 import club.aetherium.client.modules.player.*;
-import club.aetherium.client.modules.multiplayer.AutoGGModule;
 import club.aetherium.client.modules.player.MenuBlurModule;
 import club.aetherium.client.modules.player.screenshots.ScreenshotsModule;
 
@@ -103,6 +99,7 @@ public class ModuleManager {
         addModule(new CrosshairModule());
         addModule(new ScreenshotsModule());
         addModule(new MenuBlurModule());
+        addModule(new PlayTimeModule());
 
         // How to add modules
         // addModule(new ModuleName());

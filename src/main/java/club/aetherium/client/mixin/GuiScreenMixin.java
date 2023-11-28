@@ -23,13 +23,15 @@ public abstract class GuiScreenMixin extends Gui {
 
     @Shadow public abstract void drawBackground(int p_146278_0_);
 
+    @Shadow public int width;
+
     @Overwrite
     public void drawWorldBackground(int tint) {
         if (this.mc.theWorld != null) {
             if(AetheriumClient.getInstance().getModuleManager().getModule(MenuBlurModule.class).isEnabled()) {
                 BlurShader.renderBlur(20f);
             }
-            this.drawGradientRect(0, 0, this.height, this.height, new Color(-1072689136).getRGB(), new Color(0xE9101010, true).getRGB());
+            this.drawGradientRect(0, 0, this.width, this.height, new Color(0x61000000, true).getRGB(), new Color(0xCA3B3B3B, true).getRGB());
         } else {
             this.drawBackground(tint);
         }
