@@ -18,6 +18,7 @@
     "GuiIngameMixin",
     "GuiMainMenuMixin",
     "GuiNewChatMixin",
+    "GuiScreenMixin",
     "IEntityLivingBaseMixin",
     "IEntityRendererMixin",
     "IGuiIngameMixin",

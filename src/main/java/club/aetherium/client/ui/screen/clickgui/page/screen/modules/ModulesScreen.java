@@ -103,6 +103,9 @@ public class ModulesScreen extends UIScreen {
                 } else if(s instanceof ModeSetting) {
                     settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+                } else if(s instanceof CellSetting) {
+                    settingElements.add(new CellSettingElement((CellSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 }
 
                 settingElement[0] = s;
@@ -126,15 +129,15 @@ public class ModulesScreen extends UIScreen {
 
             scrollAnimation2.setAnimation(scroll2, 20);
 
-            settingElements.forEach(el -> {
-                el.setY((int) (el.getY() + scrollAnimation2.getValue()));
-                el.renderElement(mouseX, mouseY);
-            });
-
-            NanoVGHelper.getInstance().clearScissors();
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, selectedModule.getName(), window.getX() + window.getWidth() - 45, window.getY() + 55 / 2 + 3.5F, 23, NanoVG.NVG_ALIGN_RIGHT | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
             NanoVGHelper.getInstance().drawIcon(IconHelper.times, window.getX() + window.getWidth() - 25, window.getY() + 55 / 2 + 3.5F, 23, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
             NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
+
+            settingElements.forEach(el -> {
+                NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
+                el.setY((int) (el.getY() + scrollAnimation2.getValue()));
+                el.renderElement(mouseX, mouseY);
+            });
         } else {
             AtomicInteger multiplier = new AtomicInteger(0);
 
@@ -230,6 +233,7 @@ public class ModulesScreen extends UIScreen {
 
                 NanoVGHelper.getInstance().drawRoundedRect(scrollHandle.x, scrollHandle.y, scrollHandle.width, scrollHandle.height, 7, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1());
             }
+
 
             moduleElements.forEach(el -> {
                 el.setY(el.getY() + (int)scrollAnimation.getValue());

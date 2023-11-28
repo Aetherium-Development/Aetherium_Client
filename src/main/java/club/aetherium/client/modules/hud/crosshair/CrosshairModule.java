@@ -4,9 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.api.setting.config.ModeSetting;
+import club.aetherium.api.setting.config.*;
 import club.aetherium.client.events.Render2D;
 import com.google.common.eventbus.Subscribe;
 import org.lwjgl.opengl.Display;
@@ -33,6 +31,8 @@ public class CrosshairModule extends Module {
           i.getAndIncrement();
         }));
         addSetting(new ModeSetting("Preset", "0", list));
+        addSetting(new CellSetting("Custom Draw", layoutManager.getLayout(0)));
+        addSetting(new BooleanSetting("Custom", false));
     }
 
     @Subscribe
@@ -65,8 +65,14 @@ public class CrosshairModule extends Module {
                 float cellWidth = cellSize;
                 float cellHeight = cellSize;
 
-                float x = (Display.getWidth() / 2 - 5 + col * (cellWidth + cellSpacing));
-                float y = (Display.getHeight() / 2 - 5 + row * (cellHeight + cellSpacing));
+                int numRows = getCells().length;    // Total number of rows in the grid
+                int numCols = getCells()[0].length; // Total number of columns in the grid
+
+                float totalWidth = numCols * (cellWidth + cellSpacing) - cellSpacing;
+                float totalHeight = numRows * (cellHeight + cellSpacing) - cellSpacing;
+
+                float x = (Display.getWidth() - totalWidth) / 2 + col * (cellWidth + cellSpacing);
+                float y = (Display.getHeight() - totalHeight) / 2 + row * (cellHeight + cellSpacing);
 
                 Color color = getColorSetting("Color").getValue();
                 NanoVGHelper.getInstance().drawRect(x, y, cellWidth, cellHeight, color);
@@ -78,6 +84,10 @@ public class CrosshairModule extends Module {
 
 
     private boolean[][] getCells() {
-        return layoutManager.getLayout(Integer.parseInt(getModeSetting("Preset").getValue()));
+        if(getBooleanSetting("Custom").getValue()) {
+            return ((CellSetting)getSettingsMap().get("Custom Draw")).getValue();
+        } else {
+            return layoutManager.getLayout(Integer.parseInt(getModeSetting("Preset").getValue()));
+        }
     }
 }

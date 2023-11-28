@@ -21,7 +21,9 @@ import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.nanovg.NanoVG;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
@@ -48,11 +50,7 @@ public class PackDisplayModule extends Module {
         packs = resourcePackRepository.getRepositoryEntries();
         pack = this.getCurrentPack();
         if(!getBooleanSetting("Advanced").getValue()) {
-            if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
-                return removeColors(getCurrentPack().getPackName());
-            } else {
-                return getCurrentPack().getPackName().replace(".zip", "");
-            }
+            return removeColors(pack.getPackName()).replace(".zip", "");
         } else {
             return "0";
         }
@@ -65,26 +63,26 @@ public class PackDisplayModule extends Module {
         getBounding().setH(100);
         getBounding().setW(300);
 
-        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
-            if (getBounding().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
-                getBounding().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30 + 130);
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
+        if (mode.equals("Gradient")) {
+            if (getBounding().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText() + 30)) {
+                getBounding().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText())  + 30 + 130);
             }
-        } else {
-            if (getBounding().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
-                getBounding().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 80 + 130);
+        } else if (mode.equals("Vanilla")) {
+            if (getBounding().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 30)) {
+                getBounding().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText())  + 30 + 130);
             }
         }
 
-        float scaleFactor = 1;
-        int x = (int) ((getBounding().getX()) / scaleFactor);
-        int y = (int) ((getBounding().getY()) / scaleFactor);
-        int width = (int) (getBounding().getW() / scaleFactor);
-        int height = (int) (getBounding().getH() / scaleFactor);
-        GlStateManager.pushMatrix();
-        ScaledResolution window = new ScaledResolution(mc);
-        GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
-        Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
-        GlStateManager.popMatrix();
+        NanoVGWrapper.startFrame();
+
+        if (mode.equals("Gradient")) {
+            NanoVGHelper.getInstance().upToDownGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        } else if (mode.equals("Vanilla")) {
+            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 60));
+        }
+
+        NanoVGWrapper.endFrame();
     }
 
     @Subscribe
@@ -99,7 +97,13 @@ public class PackDisplayModule extends Module {
         }
         NanoVGWrapper.endFrame();
 
-        TextRenderer.drawUncentered(getCurrentPack().getPackName().replace(".zip", ""), getBounding().getX() + 120, getBounding().getY() + getBounding().getH() / 2 + 2f, 20, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Text Color").getValue());
+
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
+        if (mode.equals("Gradient")) {
+            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, removeColors(pack.getPackName()).replace(".zip", ""), getBounding().getX() + 120, getBounding().getY() + getBounding().getH() / 2 + 5, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
+        } else if (mode.equals("Vanilla")) {
+            NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, removeColors(pack.getPackName()).replace(".zip", ""), getBounding().getX() + 120, getBounding().getY() + getBounding().getH() / 2 + 5, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
+        }
     }
 
     private String removeColors(String text) {

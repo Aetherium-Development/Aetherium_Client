@@ -69,10 +69,44 @@ public class Profile {
                         ((KeybindSetting) s).setValue(jsonElement3.get("value").getAsInt());
                     } else if (s instanceof ModeSetting) {
                         ((ModeSetting) s).setValue(jsonElement3.get("value").getAsString());
+                    } else if (s instanceof CellSetting) {
+                        s.setValue(loadBooleanArrayFromJsonObject(jsonElement3.get("value").getAsJsonArray()));
                     }
                 });
             });
-        } catch (Exception e) {}
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static JsonArray convertBooleanArrayToJsonObject(boolean[][] booleanArray) {
+        JsonArray outerArray = new JsonArray();
+        for (boolean[] innerArray : booleanArray) {
+            JsonArray innerJsonArray = new JsonArray();
+            for (boolean value : innerArray) {
+                innerJsonArray.add(value);
+            }
+            outerArray.add(innerJsonArray);
+        }
+
+        return outerArray;
+    }
+
+    private static boolean[][] loadBooleanArrayFromJsonObject(JsonArray outerArray) {
+        int numRows = outerArray.size();
+        boolean[][] loadedBooleanArray = new boolean[numRows][];
+
+        for (int i = 0; i < numRows; i++) {
+            JsonArray innerArray = outerArray.get(i).getAsJsonArray();
+            int numCols = innerArray.size();
+            loadedBooleanArray[i] = new boolean[numCols];
+
+            for (int j = 0; j < numCols; j++) {
+                loadedBooleanArray[i][j] = innerArray.get(j).getAsBoolean();
+            }
+        }
+
+        return loadedBooleanArray;
     }
 
     @SneakyThrows
@@ -117,6 +151,8 @@ public class Profile {
                     settingJson.addProperty("value", ((KeybindSetting) setting).getValue());
                 } else if(setting instanceof ModeSetting) {
                     settingJson.addProperty("value", ((ModeSetting) setting).getValue());
+                } else if (setting instanceof CellSetting) {
+                    settingJson.add("value", convertBooleanArrayToJsonObject(((CellSetting)setting).getValue()));
                 }
 
                 settings.add(settingJson);
