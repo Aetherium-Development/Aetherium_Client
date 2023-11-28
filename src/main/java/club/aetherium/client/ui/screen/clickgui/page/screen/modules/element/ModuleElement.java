@@ -52,7 +52,7 @@ public class ModuleElement extends UIElement {
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Enabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         } else {
             NanoVGHelper.getInstance().drawVariedRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 0, 0, 10, 10,
-                    ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 60));
+                    ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground(), 30));
             NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Disabled", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 20, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         }
 

@@ -4,6 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.platform.Platform;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
@@ -56,6 +57,7 @@ public class ModulesScreen extends UIScreen {
 
     private boolean hasInit = false;
     private boolean draggingScrollbar = false;
+    private boolean wasMouseDown = false;
 
     private float scrollOffsetY = 0f;
 
@@ -93,24 +95,27 @@ public class ModulesScreen extends UIScreen {
             AtomicInteger multiplier = new AtomicInteger(0);
             final Setting<?>[] settingElement = {null};
 
+            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, selectedModule.getName(), window.getX() + 80, window.getY() + 80f, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, selectedModule.getDescription(), window.getX() + 80, window.getY() + 110f, 20f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
             selectedModule.getSettings().forEach(s -> {
                 if(s instanceof BooleanSetting) {
-                    settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof ColorSetting) {
-                    settingElements.add(new ColorSettingElement((ColorSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new ColorSettingElement((ColorSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof FloatSetting) {
-                    settingElements.add(new FloatSettingElement((FloatSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new FloatSettingElement((FloatSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof KeybindSetting) {
-                    settingElements.add(new KeybindSettingElement((KeybindSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new KeybindSettingElement((KeybindSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof ModeSetting) {
-                    settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 } else if(s instanceof CellSetting) {
-                    settingElements.add(new CellSettingElement((CellSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                    settingElements.add(new CellSettingElement((CellSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 }
 
@@ -123,7 +128,7 @@ public class ModulesScreen extends UIScreen {
                 scroll2 += 15;
             }
 
-            float totalScroll = ((window.getHeight() - 70f) - multiplier.get());
+            float totalScroll = ((window.getHeight() - 165f) - multiplier.get());
 
             if (scroll2 < totalScroll) {
                 scroll2 = totalScroll;
@@ -139,11 +144,29 @@ public class ModulesScreen extends UIScreen {
             NanoVGHelper.getInstance().drawIcon(IconHelper.times, window.getX() + window.getWidth() - 25, window.getY() + 55 / 2 + 3.5F, 23, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
             NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
 
+            Bounding bounding = new Bounding(window.getX() + window.getWidth() - 120, window.getY() + 82, 100, 40);
+            NanoVGHelper.getInstance().drawRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Back", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2, 20f, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
+            if(!wasMouseDown && Mouse.isButtonDown(0) && PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), Mouse.getX(), Platform.getMouse().getY())) {
+                selectedModule = null;
+            } else if(Mouse.isButtonDown(0)) {
+                wasMouseDown = true;
+            }
+
+            if(!Mouse.isButtonDown(0)) {
+                wasMouseDown = false;
+            }
+
             settingElements.forEach(el -> {
                 NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
                 el.setY((int) (el.getY() + scrollAnimation2.getValue()));
                 el.renderElement(mouseX, mouseY);
             });
+
+            if(settingElements.isEmpty()) {
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "No settings found", window.getX() + 80, window.getY() + 180, 20f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            }
         } else {
             AtomicInteger multiplier = new AtomicInteger(0);
 

@@ -15,7 +15,7 @@ public enum MetaCategory {
     GENERAL("General"),
     HUD("HUD"),
     MULTIPLAYER("Multiplayer"),
-    PLAYER("Miscellaneous");
+    PLAYER("Player");
 
     MetaCategory(String category) {
         this.string = category;

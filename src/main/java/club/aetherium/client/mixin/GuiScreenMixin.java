@@ -31,7 +31,7 @@ public abstract class GuiScreenMixin extends Gui {
             if(AetheriumClient.getInstance().getModuleManager().getModule(MenuBlurModule.class).isEnabled()) {
                 BlurShader.renderBlur(20f);
             }
-            this.drawGradientRect(0, 0, this.width, this.height, new Color(0x61000000, true).getRGB(), new Color(0xCA3B3B3B, true).getRGB());
+            this.drawGradientRect(0, 0, this.width, this.height, new Color(0x61000000, true).getRGB(), new Color(0xEC000000, true).getRGB());
         } else {
             this.drawBackground(tint);
         }

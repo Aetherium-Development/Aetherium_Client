@@ -95,7 +95,6 @@ public class PackDisplayModule extends Module {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        NanoVGWrapper.endFrame();
 
 
         String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
@@ -104,6 +103,7 @@ public class PackDisplayModule extends Module {
         } else if (mode.equals("Vanilla")) {
             NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, removeColors(pack.getPackName()).replace(".zip", ""), getBounding().getX() + 120, getBounding().getY() + getBounding().getH() / 2 + 5, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
         }
+        NanoVGWrapper.endFrame();
     }
 
     private String removeColors(String text) {
