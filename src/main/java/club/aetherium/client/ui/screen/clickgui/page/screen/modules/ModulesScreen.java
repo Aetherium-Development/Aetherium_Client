@@ -117,6 +117,9 @@ public class ModulesScreen extends UIScreen {
                 } else if(s instanceof CellSetting) {
                     settingElements.add(new CellSettingElement((CellSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
                     multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+                } else if(s instanceof CrosshairPreviewSetting) {
+                    settingElements.add(new CrosshairPreviewElement((CrosshairPreviewSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 170) + multiplier.get(), window.getWidth() - 105));
+                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
                 }
 
                 settingElement[0] = s;
@@ -159,7 +162,7 @@ public class ModulesScreen extends UIScreen {
             }
 
             settingElements.forEach(el -> {
-                NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
+                NanoVGHelper.getInstance().scissor(window.getX(), (window.getY() + 170), window.getWidth(), window.getHeight() - 58);
                 el.setY((int) (el.getY() + scrollAnimation2.getValue()));
                 el.renderElement(mouseX, mouseY);
             });

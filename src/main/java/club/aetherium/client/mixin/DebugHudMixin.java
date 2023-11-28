@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import dev.tr7zw.entityculling.EntityCullingModBase;
+import club.aetherium.client.util.culling.EntityCullingModBase;
 import net.minecraft.client.gui.GuiOverlayDebug;
 
 @Mixin(GuiOverlayDebug.class)

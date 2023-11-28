@@ -23,6 +23,7 @@ import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
+import org.lwjgl.util.Display;
 import ru.hogoshi.Animation;
 import ru.hogoshi.util.Easings;
 
@@ -58,6 +59,8 @@ public class ClickGUI extends UIScreen {
         }
 
         super.keyTyped(typedChar, keyCode);
+
+        
     }
 
     @Override

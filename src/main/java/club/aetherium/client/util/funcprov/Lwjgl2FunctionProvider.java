@@ -1,4 +1,4 @@
-package me.djtheredstoner.lwjgl;
+package club.aetherium.client.util.funcprov;
 
 import org.lwjgl.opengl.GLContext;
 import org.lwjgl.system.FunctionProvider;

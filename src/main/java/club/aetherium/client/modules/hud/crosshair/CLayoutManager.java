@@ -1,5 +1,7 @@
 package club.aetherium.client.modules.hud.crosshair;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 
 /**
@@ -7,6 +9,7 @@ import java.util.ArrayList;
  */
 public class CLayoutManager {
 
+    @Getter
     private ArrayList<boolean[][]> layoutList = new ArrayList<>();
 
     public CLayoutManager() {
@@ -37,10 +40,6 @@ public class CLayoutManager {
 
     public void addLayout(boolean[][] layout) {
         layoutList.add(layout);
-    }
-
-    public ArrayList<boolean[][]> getLayoutList() {
-        return layoutList;
     }
 
     private final boolean[][] preset1 = new boolean[][]{

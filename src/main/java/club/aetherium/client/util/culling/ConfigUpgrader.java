@@ -1,4 +1,4 @@
-package dev.tr7zw.entityculling;
+package club.aetherium.client.util.culling;
 
 public class ConfigUpgrader {
 

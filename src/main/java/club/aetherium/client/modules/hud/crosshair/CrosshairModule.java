@@ -30,6 +30,7 @@ public class CrosshairModule extends Module {
           list.add(String.valueOf(i.get()));
           i.getAndIncrement();
         }));
+        addSetting(new CrosshairPreviewSetting("Preview"));
         addSetting(new ModeSetting("Preset", "0", list));
         addSetting(new CellSetting("Custom Draw", layoutManager.getLayout(0)));
         addSetting(new BooleanSetting("Custom", false));
@@ -83,7 +84,7 @@ public class CrosshairModule extends Module {
     }
 
 
-    private boolean[][] getCells() {
+    public boolean[][] getCells() {
         if(getBooleanSetting("Custom").getValue()) {
             return ((CellSetting)getSettingsMap().get("Custom Draw")).getValue();
         } else {

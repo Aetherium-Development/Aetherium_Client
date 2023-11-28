@@ -1,4 +1,4 @@
-package dev.tr7zw.entityculling.access;
+package club.aetherium.client.util.culling.access;
 
 import net.minecraft.entity.Entity;
 

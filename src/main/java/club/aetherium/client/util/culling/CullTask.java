@@ -1,13 +1,13 @@
-package dev.tr7zw.entityculling;
+package club.aetherium.client.util.culling;
 
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.Set;
 
+import club.aetherium.client.util.culling.access.Cullable;
 import com.logisticscraft.occlusionculling.OcclusionCullingInstance;
 import com.logisticscraft.occlusionculling.util.Vec3d;
 
-import dev.tr7zw.entityculling.access.Cullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityArmorStand;
@@ -15,7 +15,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.Vec3;
-import net.minecraft.world.chunk.Chunk;
 
 public class CullTask implements Runnable {
 
