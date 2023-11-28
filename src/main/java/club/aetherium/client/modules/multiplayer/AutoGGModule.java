@@ -2,6 +2,7 @@ package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
@@ -20,7 +21,7 @@ import java.util.regex.Pattern;
  */
 
 // Forked from old Aetherium Code - zslddd
-@ModuleMetadata(name = "Auto GG", description = "Automatically sends GG when you finish a game", hud = false)
+@ModuleMetadata(name = "Auto GG", description = "Automatically sends GG when you finish a game", category = MetaCategory.MULTIPLAYER, hud = false)
 public class AutoGGModule extends Module {
     private long lastTrigger;
 

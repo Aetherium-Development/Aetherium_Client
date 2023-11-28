@@ -11,6 +11,7 @@ import lombok.Getter;
  */
 @Getter
 public enum MetaCategory {
+    ALL("All"),
     GENERAL("General"),
     HUD("HUD"),
     MULTIPLAYER("Multiplayer"),

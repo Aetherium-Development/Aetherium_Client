@@ -1,6 +1,7 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.modules;
 
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.Setting;
@@ -16,9 +17,11 @@ import club.aetherium.client.ui.framework.component.layout.GridBuilder;
 import club.aetherium.client.ui.screen.account.element.CrackedLoginElement;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.element.SearchElement;
+import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.MetaCategoryElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.ModuleElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.*;
+import lombok.Getter;
 import lombok.Setter;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
@@ -33,10 +36,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @date 31-10-2023
  * @project Aetherium_Client
  */
-@Setter
+@Setter @Getter
 public class ModulesScreen extends UIScreen {
     private Window window;
     private final ArrayList<ModuleElement> moduleElements = new ArrayList<>();
+    private final ArrayList<MetaCategoryElement> catElements = new ArrayList<>();
     private final ArrayList<SettingElement<?>> settingElements = new ArrayList<>();
 
     private float scroll = 0.0f;
@@ -48,6 +52,7 @@ public class ModulesScreen extends UIScreen {
 
     private SearchElement crackedLoginElement;
     private Module selectedModule;
+    private MetaCategory selected = MetaCategory.ALL    ;
 
     private boolean hasInit = false;
     private boolean draggingScrollbar = false;
@@ -82,6 +87,7 @@ public class ModulesScreen extends UIScreen {
 
         moduleElements.clear();
         settingElements.clear();
+        catElements.clear();
 
         if(selectedModule != null) {
             AtomicInteger multiplier = new AtomicInteger(0);
@@ -141,33 +147,68 @@ public class ModulesScreen extends UIScreen {
         } else {
             AtomicInteger multiplier = new AtomicInteger(0);
 
-            if(crackedLoginElement.actualText.isEmpty()) {
-                AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
-                    ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 80F + gridBuilder.getOffsetY()), gridBuilder.getWidth());
-                    element.setHeight((int)gridBuilder.getHeight());
-                    moduleElements.add(element);
-                    multiplier.set(multiplier.get() + 1);
-                    gridBuilder.increment();
-                });
-            } else {
-                AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
-                    if(m.getName().toLowerCase().contains(crackedLoginElement.actualText.toLowerCase())) {
-                        ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 80F + gridBuilder.getOffsetY()), gridBuilder.getWidth());
-                        element.setHeight((int)gridBuilder.getHeight());
-                        moduleElements.add(element);
-                        multiplier.set(multiplier.get() + 1);
-                        gridBuilder.increment();
-                    }
-                });
+
+            float mp = 0;
+
+            for (MetaCategory value : MetaCategory.values()) {
+                catElements.add(new MetaCategoryElement(value, window.getX() + 80 + mp, window.getY() + 80f));
+                mp += NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25f, value.getString()) + 30;
             }
 
-            if (wheel < 0) {
-                scroll -= 100;
-            } else if (wheel > 0) {
-                scroll += 100;
-            }
+                if(crackedLoginElement.actualText.isEmpty()) {
+                    AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
+                        if(!selected.equals(MetaCategory.ALL)) {
+                            if(selected.equals(m.getCategory())) {
+                                ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
+                                element.setHeight((int)gridBuilder.getHeight());
+                                moduleElements.add(element);
+                                multiplier.set(multiplier.get() + 1);
+                                gridBuilder.increment();
+                            }
+                        } else {
+                            ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
+                            element.setHeight((int)gridBuilder.getHeight());
+                            moduleElements.add(element);
+                            multiplier.set(multiplier.get() + 1);
+                            gridBuilder.increment();
+                        }
+                    });
+                } else {
+                    AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
+                        if(!selected.equals(MetaCategory.ALL)) {
+                            if(selected.equals(m.getCategory())) {
+                                if(m.getName().toLowerCase().contains(crackedLoginElement.actualText.toLowerCase())) {
+                                    ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
+                                    element.setHeight((int)gridBuilder.getHeight());
+                                    moduleElements.add(element);
+                                    multiplier.set(multiplier.get() + 1);
+                                    gridBuilder.increment();
+                                }
+                            }
+                        } else {
+                            if(m.getName().toLowerCase().contains(crackedLoginElement.actualText.toLowerCase())) {
+                                    ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
+                                element.setHeight((int)gridBuilder.getHeight());
+                                moduleElements.add(element);
+                                multiplier.set(multiplier.get() + 1);
+                                gridBuilder.increment();
+                            }
+                        }
+                    });
+                }
 
-            float totalScroll = (moduleElements.size() - 4.10f) * 90 * -1;
+                if (wheel < 0) {
+                    scroll -= 100;
+                } else if (wheel > 0) {
+                    scroll += 100;
+                }
+            int rowHeight = 250 + 30;
+
+            int totalRows = (int) Math.ceil((float) moduleElements.size() / 3);
+
+            float totalHeight = totalRows * rowHeight;
+
+            float totalScroll = (totalHeight - (window.getHeight() - 120f)) * -1;
 
             if (scroll < totalScroll) {
                 scroll = totalScroll;
@@ -235,11 +276,15 @@ public class ModulesScreen extends UIScreen {
             }
 
 
+            catElements.forEach(el -> {
+                el.renderElement(mouseX, mouseY);
+            });
+            NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 120, window.getWidth(), window.getHeight() - 120);
+
             moduleElements.forEach(el -> {
                 el.setY(el.getY() + (int)scrollAnimation.getValue());
                 el.renderElement(mouseX, mouseY);
             });
-
             NanoVGHelper.getInstance().clearScissors();
             crackedLoginElement.renderElement(mouseX, mouseY);
             NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
@@ -262,7 +307,9 @@ public class ModulesScreen extends UIScreen {
             moduleElements.forEach(el -> {
                 el.mouseClicked(mouseX, mouseY, button);
             });
-
+            catElements.forEach(el -> {
+                el.mouseClicked(mouseX, mouseY, button);
+            });
             if(crackedLoginElement != null) {
                 crackedLoginElement.mouseClicked(mouseX, mouseY, button);
             }

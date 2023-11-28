@@ -2,6 +2,7 @@ package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.util.impl.general.SoundUtil;
 import com.google.common.eventbus.Subscribe;
@@ -16,7 +17,7 @@ import net.minecraft.client.Minecraft;
  *
  */
 
-@ModuleMetadata(name = "Mention", description = "Plays a sound when you are mentioned in chat", hud = false)
+@ModuleMetadata(name = "Mention", description = "Plays a sound when you are mentioned in chat", hud = false, category = MetaCategory.MULTIPLAYER)
 public class MentionModule extends Module {
     private long lastTrigger;
 

@@ -2,6 +2,7 @@ package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.api.event.PlayerEvent;
 import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
@@ -13,7 +14,7 @@ import javax.swing.*;
  * @date 12-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Auto GLHF", description = "Automatically sends GLHF before a game in Hypixel.", hud = false)
+@ModuleMetadata(name = "Auto GLHF", description = "Automatically sends GLHF before a game in Hypixel.", category = MetaCategory.MULTIPLAYER, hud = false)
 public class AutoGLHFModule extends Module {
     private long lastTrigger;
     private boolean shouldSend;
