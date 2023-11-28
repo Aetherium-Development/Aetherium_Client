@@ -126,9 +126,9 @@ public class ModulesScreen extends UIScreen {
             });
 
             if (wheel < 0) {
-                scroll2 -= 15;
+                scroll2 -= 40;
             } else if (wheel > 0) {
-                scroll2 += 15;
+                scroll2 += 40;
             }
 
             float totalScroll = ((window.getHeight() - 165f) - multiplier.get());

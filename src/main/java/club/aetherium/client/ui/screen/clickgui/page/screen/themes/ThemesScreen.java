@@ -45,7 +45,7 @@ public class ThemesScreen extends UIScreen {
         int multiplierY2 = 0;
 
         for (AccentTheme value : AetheriumClient.getInstance().getThemeManager().getAccents().values()) {
-            accentThemeElements.add(new AccentThemeElement(value, window.getX() + 90F + (multiplierX2 * 150), window.getY() + 200F + (multiplierY2 * 80)));
+            accentThemeElements.add(new AccentThemeElement(value, window.getX() + 90F + (multiplierX2 * 150), window.getY() + 320F + (multiplierY2 * 80)));
             multiplierX2++;
             if (multiplierX2 >= 5) {
                 multiplierX2 = 0;
