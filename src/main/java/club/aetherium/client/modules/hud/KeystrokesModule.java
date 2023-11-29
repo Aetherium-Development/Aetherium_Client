@@ -4,11 +4,16 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
+import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
+import club.aetherium.api.setting.config.FloatSetting;
+import club.aetherium.api.setting.config.ModeSetting;
+import club.aetherium.api.theme.AccentTheme;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.GLUtil;
 import club.aetherium.api.util.impl.render.TextRenderer;
+import club.aetherium.api.util.impl.render.animation.Animate;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Blur2D;
@@ -23,6 +28,9 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 /**
  * Keystrokes Module
@@ -34,13 +42,20 @@ import java.awt.*;
 
 @ModuleMetadata(name = "Keystrokes", description = "Display the keys you press on the screen")
 public class KeystrokesModule extends Module {
+    private KeystrokesMode mode = KeystrokesMode.WASD_MOUSE;
 
     @Override
     public void init() {
-        addSetting(new ColorSetting("Pressed Overlay", new Color(255, 255, 255)));
+//        addSetting(new ColorSetting("Pressed Overlay", new Color(255, 255, 255)));
+        ArrayList<String> list = new ArrayList<>();
+        for (KeystrokesMode value : KeystrokesMode.values()) {
+            list.add(value.toString());
+        }
+        addSetting(new ModeSetting("Keystrokes Mode", "WASD", list));
+        addSetting(new FloatSetting("Fade Duration", 0.1f, 0.1f, 1f));
     }
 
-    private static enum KeystrokesMode {
+    private enum KeystrokesMode {
         WASD(
                 new Key("W", Keyboard.KEY_W, 42 * 1.4F, 2 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("A", Keyboard.KEY_A, 2 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
@@ -60,8 +75,17 @@ public class KeystrokesModule extends Module {
                 new Key("A", Keyboard.KEY_A, 2 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("S", Keyboard.KEY_S, 42 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
-                new Key("━━━━━━━", Keyboard.KEY_SPACE, 2 * 1.4F, 82 * 1.4F, 36 * 1.4F, 36 * 1.4F)
-        );;
+                new Key("--------", Keyboard.KEY_SPACE, 2 * 1.4F, 82 * 1.4F, 36 * 4.5F, 36 * 1.4F)
+        ),
+        WASD_MOUSE_SPACE(
+                new Key("W", Keyboard.KEY_W, 42 * 1.4F, 2 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("A", Keyboard.KEY_A, 2 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("S", Keyboard.KEY_S, 42 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
+                new Key("LMB", -100, 2 * 1.4F, 82 * 1.4F, ((float) 112 / 2) * 1.4F, 36 * 1.4F),
+                new Key("RMB", -101, 62 * 1.4F, 82 * 1.4F, ((float) 112 / 2) * 1.4F, 36 * 1.4F),
+                new Key("--------", Keyboard.KEY_SPACE, 2 * 1.4F, (82 + 40) * 1.4F, 36 * 4.5F, 36 * 1.4F)
+        );
 
 
 
@@ -101,14 +125,6 @@ public class KeystrokesModule extends Module {
     private static class Key {
         @Getter
         private final String name;
-        private final SimpleAnimation animation[] = {
-                new SimpleAnimation(0),
-                new SimpleAnimation(0),
-                new SimpleAnimation(0)};
-        private final SimpleAnimation animations[] = {
-                new SimpleAnimation(0),
-                new SimpleAnimation(0),
-                new SimpleAnimation(0)};
         private final int keyCode;
         @Getter
         private final float x;
@@ -122,6 +138,8 @@ public class KeystrokesModule extends Module {
         private final Color textColor;
         @Getter
         private final Color keyColor;
+        @Getter
+        private final SimpleAnimation animate = new SimpleAnimation(0f);
 
         public Key(String name, int keyCode, float x, float y, float width, float height) {
             this.name = name;
@@ -139,8 +157,6 @@ public class KeystrokesModule extends Module {
         }
 
     }
-
-    private KeystrokesMode mode = KeystrokesMode.WASD_MOUSE;
 
     public void setMode(KeystrokesMode mode) {
         this.mode = mode;
@@ -160,29 +176,7 @@ public class KeystrokesModule extends Module {
                 String keyName = key.getName();
                 NanoVGWrapper.startFrame();
 
-                float centerX = getBounding().getX() + key.getX() + key.getWidth() / 2;
-                float centerY = getBounding().getY() + key.getY() + key.getHeight() / 2;
                 String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
-
-                if (mode.equals("Gradient")) {
-                    NanoVGHelper.getInstance().drawRoundedRect(
-                            (int) (centerX - key.animation[0].getValue() / 2),
-                            (int) (centerY - key.animation[1].getValue() / 2),
-                            (int) (key.animation[0].getValue()),
-                            (int) (key.animation[1].getValue()),
-                            10,
-                            ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
-                    );
-                } else if (mode.equals("Vanilla")) {
-                    NanoVGHelper.getInstance().drawRect(
-                            (int) (centerX - key.animation[0].getValue() / 2),
-                            (int) (centerY - key.animation[1].getValue() / 2),
-                            (int) (key.animation[0].getValue()),
-                            (int) (key.animation[1].getValue()),
-                            ColorUtil.editAlpha(getColorSetting("Pressed Overlay").getValue(), 120)
-                    );
-                }
-
 
                 if (mode.equals("Gradient")) {
                     NanoVGHelper.getInstance().drawString(
@@ -192,7 +186,7 @@ public class KeystrokesModule extends Module {
                             (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
                             25,
                             NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
-                            Color.WHITE
+                            ColorUtil.transition(Color.BLACK,Color.WHITE,  key.getAnimate().getValue())
                     );
                 } else if (mode.equals("Vanilla")) {
                     NanoVGHelper.getInstance().drawString(
@@ -202,21 +196,11 @@ public class KeystrokesModule extends Module {
                             (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
                             25,
                             NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
-                            Color.WHITE
+                            ColorUtil.transition(Color.BLACK,Color.WHITE,  key.getAnimate().getValue())
                     );
                 }
 
                 NanoVGWrapper.endFrame();
-
-                if(key.isDown()) {
-                    key.animation[0].setAnimation(key.getWidth(), 20);
-                    key.animation[1].setAnimation(key.getHeight(), 20);
-                    key.animation[2].setAnimation(1, 28);
-                } else {
-                    key.animation[0].setAnimation(0, 20);
-                    key.animation[1].setAnimation(0, 20);
-                    key.animation[2].setAnimation(0, 10);
-                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -226,6 +210,8 @@ public class KeystrokesModule extends Module {
     @Subscribe
     public void onBlur(Blur2D event) {
         if(!isEnabled()) return;
+
+        mode = KeystrokesMode.valueOf(getModeSetting("Keystrokes Mode").getValue());
 
         try {
             for (Key key : mode.getKeys()) {
@@ -238,21 +224,25 @@ public class KeystrokesModule extends Module {
                 int width = (int) (key.getWidth() / scaleFactor);
                 int height = (int) (key.getHeight() / scaleFactor);
 
+                if(key.isDown()) {
+                    key.getAnimate().setAnimation(1.0f, 20);
+                } else {
+                    key.getAnimate().setAnimation(0f, 20);
+                }
                 NanoVGWrapper.startFrame();
                 String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
 
                 if (mode.equals("Gradient")) {
-                    NanoVGHelper.getInstance().upToDownGradient(x, y, width, height, 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+                    AccentTheme theme = AetheriumClient.getInstance().getThemeManager().getAccentTheme();
+                    NanoVGHelper.getInstance().drawRoundedGradient(x, y, width, height, 10,
+                            ColorUtil.transition(theme.getColor1(), theme.getColor2(), key.getAnimate().getValue()),
+                            ColorUtil.transition(theme.getColor2(), theme.getColor1(), key.getAnimate().getValue()));
                 } else if (mode.equals("Vanilla")) {
-                    NanoVGHelper.getInstance().drawRect(x, y, width, height, new Color(0, 0, 0, 60));
+                    NanoVGHelper.getInstance().drawRect(x, y, width, height,
+                            ColorUtil.transition(new Color(255, 255, 255, 120), new Color(0, 0, 0, 120), key.getAnimate().getValue()));
                 }
 
                 NanoVGWrapper.endFrame();
-//                GlStateManager.pushMatrix();
-//                ScaledResolution window = new ScaledResolution(mc);
-//                GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
-//                Gui.drawRect(x, y, x + width, y + height, AetheriumClient.getInstance().getSettings().getColorSetting("Mods Background").getValue().getRGB());
-//                GlStateManager.popMatrix();
             }
         } catch (Exception e) {
             e.printStackTrace();

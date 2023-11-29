@@ -1,11 +1,14 @@
 package club.aetherium.api.util.impl.render.animation;
 
+import lombok.Setter;
+
 /**
  * Used to get a changing value, independent from how often it gets called and when
  * This eliminates discrepancies with different framerates
  *
  * @author SIMULATAN (github.com/SIMULATAN)
  */
+@Setter
 public class Animate {
 
     /**
@@ -127,10 +130,20 @@ public class Animate {
     }
 
     /**
+     * Set the duration
+     * @params the duration in float
+     */
+    public void setDuration(float duration) {
+        float difference = Math.abs(start - end);
+        this.changePerMillisecond = difference / duration;
+    }
+
+    /**
      * @return The current linear value
      */
     private float loadValue() {
         if (value == end) return value;
+
         if (increasing) {
             if (value >= end) {
                 value = end;
@@ -152,12 +165,6 @@ public class Animate {
             this.lastTime = System.currentTimeMillis();
             return value;
         }
-    }
-
-    public void reverse() {
-        float end = start;
-        this.end = start;
-        start = end;
     }
 
     /**
