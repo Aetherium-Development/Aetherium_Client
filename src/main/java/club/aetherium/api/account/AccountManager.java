@@ -27,7 +27,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Getter
 @Setter
 public class AccountManager {
-
     private ArrayList<Account> accounts;
     private final Gson gson;
     private File accountsFile;

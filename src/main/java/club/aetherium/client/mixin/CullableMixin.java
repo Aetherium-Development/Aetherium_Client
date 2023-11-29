@@ -2,8 +2,8 @@ package club.aetherium.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-import club.aetherium.client.util.culling.EntityCullingModBase;
-import club.aetherium.client.util.culling.access.Cullable;
+import club.aetherium.api.util.culling.EntityCullingModBase;
+import club.aetherium.api.util.culling.access.Cullable;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntity;
 

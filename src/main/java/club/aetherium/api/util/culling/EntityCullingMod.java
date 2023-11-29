@@ -1,4 +1,4 @@
-package club.aetherium.client.util.culling;
+package club.aetherium.api.util.culling;
 
 public class EntityCullingMod extends EntityCullingModBase {
 

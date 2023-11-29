@@ -8,7 +8,7 @@ import club.aetherium.client.modules.general.FreelookModule;
 import club.aetherium.client.modules.player.MinimalBobbingModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import club.aetherium.client.modules.player.NoHurtCameraModule;
-import club.aetherium.client.util.culling.access.EntityRendererInter;
+import club.aetherium.api.util.culling.access.EntityRendererInter;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;

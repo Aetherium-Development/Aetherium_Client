@@ -40,15 +40,16 @@ public class BasicButton extends UIElement {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
-        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, new Color(255, 255, 255, (int)simpleAnimation.getValue()));
+        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10,
+                ColorUtil.transition(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(),
+                        ColorUtil.transition(new Color(120, 120, 120), AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 0.2f), simpleAnimation.getValue()));
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, new Color(166, 244, 250, (int) simpleAnimation.getValue()));
 
         if(mouseInside(mouseX, mouseY)) {
-            simpleAnimation.setAnimation(60,20);
+            simpleAnimation.setAnimation(0,18);
         } else {
-            simpleAnimation.setAnimation(5,20);
+            simpleAnimation.setAnimation(1,18);
         }
     }
 

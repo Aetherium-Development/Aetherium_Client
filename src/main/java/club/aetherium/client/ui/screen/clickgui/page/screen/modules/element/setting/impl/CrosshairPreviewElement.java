@@ -28,7 +28,7 @@ public class CrosshairPreviewElement extends SettingElement<CrosshairPreviewSett
     @Override
     public void renderElement(float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/previews/preview.png"), getX(), getY(), 260, getHeight(), 10);
-        float scaleFactor = AetheriumClient.getInstance().getModuleManager().getModule(CrosshairModule.class).getFloatSetting("Scale").getValue() * 2;
+        float scaleFactor = AetheriumClient.getInstance().getModuleManager().getModule(CrosshairModule.class).getFloatSetting("Scale").getValue();
 
         try {
             for (int row = 0; row < 11; row++) {

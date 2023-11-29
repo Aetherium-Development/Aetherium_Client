@@ -1,10 +1,10 @@
-package club.aetherium.client.util.culling;
+package club.aetherium.api.util.culling;
 
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.Set;
 
-import club.aetherium.client.util.culling.access.Cullable;
+import club.aetherium.api.util.culling.access.Cullable;
 import com.logisticscraft.occlusionculling.OcclusionCullingInstance;
 import com.logisticscraft.occlusionculling.util.Vec3d;
 

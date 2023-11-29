@@ -5,8 +5,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import club.aetherium.client.util.culling.EntityCullingModBase;
-import club.aetherium.client.util.culling.access.Cullable;
+import club.aetherium.api.util.culling.EntityCullingModBase;
+import club.aetherium.api.util.culling.access.Cullable;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.tileentity.TileEntity;
 

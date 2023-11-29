@@ -4,7 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.client.util.culling.EntityCullingModBase;
+import club.aetherium.api.util.culling.EntityCullingModBase;
 
 /**
  * @author refactoring

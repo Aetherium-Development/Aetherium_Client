@@ -60,23 +60,20 @@ public class CrosshairModule extends Module {
     private void drawCell(int col, int row, float scaleFactor) {
         try {
             if (getCells()[row][col] && isEnabled()) {
-                float cellSize = 1 * scaleFactor;
+                float cellSize = 1.2f * scaleFactor;
                 float cellSpacing = 0.0f * scaleFactor; // Adjust the spacing as needed
-
-                float cellWidth = cellSize;
-                float cellHeight = cellSize;
 
                 int numRows = getCells().length;    // Total number of rows in the grid
                 int numCols = getCells()[0].length; // Total number of columns in the grid
 
-                float totalWidth = numCols * (cellWidth + cellSpacing) - cellSpacing;
-                float totalHeight = numRows * (cellHeight + cellSpacing) - cellSpacing;
+                float totalWidth = numCols * (cellSize + cellSpacing) - cellSpacing;
+                float totalHeight = numRows * (cellSize + cellSpacing) - cellSpacing;
 
-                float x = (Display.getWidth() - totalWidth) / 2 + col * (cellWidth + cellSpacing);
-                float y = (Display.getHeight() - totalHeight) / 2 + row * (cellHeight + cellSpacing);
+                float x = (Display.getWidth() - totalWidth) / 2 + col * (cellSize + cellSpacing);
+                float y = (Display.getHeight() - totalHeight) / 2 + row * (cellSize + cellSpacing);
 
                 Color color = getColorSetting("Color").getValue();
-                NanoVGHelper.getInstance().drawRect(x, y, cellWidth, cellHeight, color);
+                NanoVGHelper.getInstance().drawRect(x, y, cellSize, cellSize, color);
             }
         } catch (Exception e) {
             e.printStackTrace();

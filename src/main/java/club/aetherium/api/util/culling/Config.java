@@ -1,4 +1,4 @@
-package club.aetherium.client.util.culling;
+package club.aetherium.api.util.culling;
 
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.player.EntityCullingModule;

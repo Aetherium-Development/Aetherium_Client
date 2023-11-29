@@ -33,6 +33,8 @@ import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
+ * The frontend & backend for the Modules page on the ClickGUI.
+ *
  * @author refactoring
  * @date 31-10-2023
  * @project Aetherium_Client

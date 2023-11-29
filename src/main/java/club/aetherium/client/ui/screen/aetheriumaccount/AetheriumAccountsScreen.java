@@ -30,7 +30,7 @@ public class AetheriumAccountsScreen extends UIScreen {
     private BasicButton button = new BasicButton("+");
     private TextBoxElement username = new TextBoxElement("Username", 200, 0, 0);
     private PasswordBoxElement password = new PasswordBoxElement("Password", 200, 0, 0);
-    private BasicButton login = new BasicButton("Login");
+    private BasicButton login = new BasicButton("Authenticate");
     private BasicButton back = new BasicButton("Back");
     private IconButtonElement iconButtonElement = new IconButtonElement(new ResourceLocation("aetherium/images/microsoft.png"));
     private CustomWindow customWindow;
@@ -41,7 +41,7 @@ public class AetheriumAccountsScreen extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
         accountElements.clear();
-        customWindow = new CustomWindow(700, 450);
+        customWindow = new CustomWindow(750, 450);
         button.setX((int)customWindow.getX() + (int)customWindow.getWidth() - 60);
         button.setY((int)customWindow.getY() + 20);
         button.setWidth(40);
@@ -66,13 +66,12 @@ public class AetheriumAccountsScreen extends UIScreen {
         login.setHeight(40);
 
 
-        NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
-        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "Login into your Aetherium Account", Display.getWidth() /2, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawRoundedRect(customWindow.getX(), customWindow.getY(), customWindow.getWidth(), customWindow.getHeight(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+        NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, "AETHERIUM AUTHENTICATION", Display.getWidth() /2, customWindow.getY() + 30, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         username.renderElement(mouseX, mouseY);
         password.renderElement(mouseX, mouseY);
         login.renderElement(mouseX, mouseY);
-
     }
 
     @Override
