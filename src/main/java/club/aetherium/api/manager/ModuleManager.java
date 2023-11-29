@@ -91,6 +91,7 @@ public class ModuleManager {
         addModule(new BloodParticlesModule());
         addModule(new PackDisplayModule());
         addModule(new MinimalBobbingModule());
+        addModule(new QuickplayModule());
         addModule(new ChunkBordersModule());
         addModule(new HitboxModule());
         addModule(new SnaplookModule());
