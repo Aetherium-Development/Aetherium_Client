@@ -27,6 +27,7 @@
     "ItemRendererMixin",
     "LayerArmorBaseMixin",
     "MinecraftMixin",
+    "ModelPlayerMixin",
     "NetHandlerPlayClientMixin",
     "RenderEntityItemMixin",
     "RendererLivingEntityMixin",

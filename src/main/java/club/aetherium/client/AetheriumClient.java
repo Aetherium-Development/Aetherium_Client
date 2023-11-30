@@ -1,6 +1,9 @@
 package club.aetherium.client;
 
 import club.aetherium.api.account.AccountManager;
+import club.aetherium.api.cosmetic.CosmeticsManager;
+import club.aetherium.api.cosmetic.impl.CosmeticBandana;
+import club.aetherium.api.cosmetic.loader.OBJLoader;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.profile.ProfileManager;
@@ -49,6 +52,7 @@ import java.util.Date;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
     private Date startTime;
+    private OBJLoader objLoader;
 
     // Other
     private DiscordIPC discordIPC;
@@ -70,6 +74,7 @@ import java.util.Date;
     public void start() {
         instance = this;
 
+        objLoader = new OBJLoader();
         eventManager = new EventBus();
         settings = new AetherSettings();
         eventManager.register(instance);
@@ -92,6 +97,8 @@ import java.util.Date;
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
 
         this.socketClient = new SocketClient();
+
+        CosmeticsManager.registerCosmetics(new CosmeticBandana());
 
         try {
             Logger.info("Connecting to Services");

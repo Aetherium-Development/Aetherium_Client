@@ -10,6 +10,7 @@ import club.aetherium.client.modules.multiplayer.*;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.player.MenuBlurModule;
 import club.aetherium.client.modules.player.screenshots.ScreenshotsModule;
+import club.aetherium.client.modules.player.wings.WingsModule;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -106,6 +107,7 @@ public class ModuleManager {
         addModule(new HorseStatusModule());
         addModule(new MLGHelperModule());
         addModule(new TargetHUDModule());
+        addModule(new WingsModule());
 
         // How to add modules
         // addModule(new ModuleName());
