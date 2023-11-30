@@ -25,6 +25,10 @@ public abstract class GuiScreenMixin extends Gui {
 
     @Shadow public int width;
 
+    /**
+     * @author refactoring
+     * @reason why not
+     */
     @Overwrite
     public void drawWorldBackground(int tint) {
         if (this.mc.theWorld != null) {

@@ -13,8 +13,8 @@ public class Window {
     private float x, y, width, height;
 
     public Window(float width, float height) {
-        this.x = WindowUtil.getX();
-        this.y = WindowUtil.getY();
+        this.x = (Display.getWidth() / 2) - (515);
+        this.y = (Display.getHeight() / 2) - (300);
         this.width = 1030;
         this.height = 600;
     }

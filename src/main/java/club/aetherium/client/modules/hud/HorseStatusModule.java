@@ -1,0 +1,48 @@
+package club.aetherium.client.modules.hud;
+
+import club.aetherium.api.module.Module;
+import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.client.events.Render2D;
+import com.google.common.eventbus.Subscribe;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.passive.EntityHorse;
+import org.lwjgl.nanovg.NanoVG;
+
+import java.awt.*;
+import java.text.DecimalFormat;
+
+/**
+ * @author refactoring
+ */
+@ModuleMetadata(name = "Horse Stats", description = "Displays the stats of the horse you're riding.")
+public class HorseStatusModule extends Module {
+    private final DecimalFormat df = new DecimalFormat("0.0");
+
+    @Subscribe
+    public void render2d(Render2D r2d) {
+        if(!isEnabled()) return;
+        getBounding().setW(220);
+        getBounding().setH(75);
+
+        if(mc.objectMouseOver.entityHit instanceof EntityHorse) {
+            EntityHorse horse = (EntityHorse) mc.objectMouseOver.entityHit;
+
+            if(mc.playerController.isRidingHorse()) return;
+
+            drawBackground(getBounding().getX(), getBounding().getY() - 3, getBounding().getW(), getBounding().getH());
+
+            drawString("Speed: " + getHorseSpeedRounded(horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()) + " m/s", getBounding().getX() + 10, getBounding().getY() + 10, 25
+                    , NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+            drawString("Jump: " +  df.format(horse.getHorseJumpStrength() * 5.5) + " Blocks", getBounding().getX() + 10, getBounding().getY() + 37, 25
+                    , NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+        }
+    }
+
+    private String getHorseSpeedRounded(double baseSpeed) {
+        final float factor = 43.1703703704f;
+
+        float speed = (float) (baseSpeed * factor);
+
+        return df.format(speed);
+    }
+}

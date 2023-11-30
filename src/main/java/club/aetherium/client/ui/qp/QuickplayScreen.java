@@ -26,6 +26,8 @@ public class QuickplayScreen extends GuiScreen {
 	private String field_146599_h = "survival";
 	private boolean field_146600_i;
 
+	public QuickplayScreen(GuiScreen s) {}
+
 	public void initGui() {
 		int i = 24;
 		int j = this.height / 4 - 147;
@@ -149,7 +151,7 @@ public class QuickplayScreen extends GuiScreen {
 			break;
 
 		case 8:
-			this.mc.displayGuiScreen(new QuickplayScreen());
+			this.mc.displayGuiScreen(new QuickplayScreen(null));
 			break;
 		// ------------------------------------------------------------------------------------------------------------------
 		case 10001:
@@ -333,12 +335,6 @@ public class QuickplayScreen extends GuiScreen {
 				-Color.darkGray.getRGB());
 
 		// ------------------------------------------------------------------------------------------------------------------
-
-		GlStateManager.pushMatrix();
-
-		GL11.glEnable(GL11.GL_BLEND);
-		GL11.glDisable(GL11.GL_BLEND);
-		GlStateManager.popMatrix();
 
 		super.drawScreen(mouseX, mouseY, partialTicks);
 

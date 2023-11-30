@@ -100,9 +100,9 @@ public class ClickGUI extends UIScreen {
         NanoVG.nvgTranslate(vg, centerX, centerY);
         NanoVG.nvgScale(vg, (float) scaleAnimation.getValue(), (float) scaleAnimation.getValue());
         NanoVG.nvgTranslate(vg, -centerX, -centerY);
-        blurAnimation.setAnimation(25F, 15);
-        scaleAnimation.setAnimation(1, 15);
-        opacityAnimation.setAnimation(1, 15);
+        blurAnimation.setAnimation(25F, 20);
+        scaleAnimation.setAnimation(1, 20);
+        opacityAnimation.setAnimation(1, 20);
 
         NanoVGHelper.getInstance().drawRoundedRect(window.getX(), window.getY(), window.getWidth(), window.getHeight(), 15,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 255));
@@ -123,10 +123,6 @@ public class ClickGUI extends UIScreen {
 
         NanoVGHelper.getInstance().drawIcon(IconHelper.crop_alt, bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2, 20, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
-        if(dragging) {
-            WindowUtil.setX(mouseX - WindowUtil.getOX());
-            WindowUtil.setY(mouseY - WindowUtil.getOY());
-        }
         // +-
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.renderElement(mouseX, mouseY));
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "A", window.getX() + 60 / 2, window.getY() + 60 / 2, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
@@ -150,12 +146,6 @@ public class ClickGUI extends UIScreen {
     public void mousePressed(float mouseX, float mouseY, int button) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseClicked(mouseX, mouseY, button));
         currentPage.getScreen().mousePressed(mouseX, mouseY, button);
-        Bounding topBarBounding = new Bounding(window.getX(), window.getY(), window.getWidth(), 55);
-        if(PositionUtil.isRectHovered(topBarBounding.getX(), topBarBounding.getY(), topBarBounding.getW(), topBarBounding.getH(), mouseX, mouseY) && Mouse.isButtonDown(0)) {
-            WindowUtil.setOX(mouseX - window.getX());
-            WindowUtil.setOY(mouseY - window.getY());
-            dragging = true;
-        }
         Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
         if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
             Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
@@ -166,6 +156,5 @@ public class ClickGUI extends UIScreen {
     public void mouseReleased(float mouseX, float mouseY) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseReleased(mouseX, mouseY));
         currentPage.getScreen().mouseReleased(mouseX, mouseY);
-        dragging = false;
     }
 }

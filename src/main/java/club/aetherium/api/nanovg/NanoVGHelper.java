@@ -11,6 +11,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
 import org.lwjgl.nanovg.NVGPaint;
 import org.lwjgl.nanovg.NanoVG;
+import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -145,6 +146,26 @@ public class NanoVGHelper {
             if (NanoVGAssetLoader.loadImageAsset(path) != -1) {
                 NVGPaint imagePaint = NVGPaint.calloc();
                 int image = NanoVGAssetLoader.loadImageAsset(path);
+                NanoVG.nvgBeginPath(vg);
+                NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
+                NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+                NanoVG.nvgFillPaint(vg, imagePaint);
+                NanoVG.nvgFill(vg);
+                imagePaint.free();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    public void drawGLImage(float x, float y, float w, float h, float r) {
+        int im = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+
+        try {
+            if (NanoVGAssetLoader.loadGL(im, w, h) != -1) {
+                NVGPaint imagePaint = NVGPaint.calloc();
+                int image = NanoVGAssetLoader.loadGL(im, w, h);
                 NanoVG.nvgBeginPath(vg);
                 NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
                 NanoVG.nvgRoundedRect(vg, x, y, w, h, r);

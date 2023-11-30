@@ -2,6 +2,8 @@ package club.aetherium.api.util.impl.render;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ScaledResolution;
 import org.lwjgl.opengl.Display;
 
 /**
@@ -10,6 +12,11 @@ import org.lwjgl.opengl.Display;
  * @project Aetherium_Client
  */
 public class WindowUtil {
-    @Getter @Setter private static float x = Display.getWidth() / 2 - 1030 / 2, y = Display.getHeight() / 2 - 600 / 2;
+    private static ScaledResolution res = new ScaledResolution(Minecraft.getMinecraft());
+
+    @Getter @Setter private static float
+            x = (float) (Display.getWidth() / 2) - ((float) 1030 / 2),
+            y = (float) (Display.getHeight() / 2) - ((float) 600 / 2);
+
     @Getter @Setter private static float oX, oY;
 }

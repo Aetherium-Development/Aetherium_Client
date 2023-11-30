@@ -27,9 +27,6 @@ public class TransparentButton extends GuiButton {
 			this.hovered = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width
 					&& mouseY < this.yPosition + this.height;
 			int i = this.getHoverState(this.hovered);
-			GlStateManager.enableBlend();
-			GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-			GlStateManager.blendFunc(770, 771);
 			int clr = 0x44000000;
 			if(this.hovered) {
 				clr = 0x54000000;

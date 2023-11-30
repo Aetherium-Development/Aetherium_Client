@@ -6,6 +6,7 @@ import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
+import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.stb.STBImage;
 
 import java.awt.image.BufferedImage;
@@ -21,6 +22,7 @@ import java.util.Map;
  */
 public class NanoVGAssetLoader {
     private static final Map<ResourceLocation, Integer> resourceMap = new HashMap<>();
+    private static final Map<Integer, Integer> glResourceMap = new HashMap<>();
     private static final Map<String, Integer> bufferedResources = new HashMap<>();
 
 
@@ -45,6 +47,16 @@ public class NanoVGAssetLoader {
         }
 
         return resourceMap.get(assetFile);
+    }
+
+    public static int loadGL(int ref, float width, float height) throws IOException {
+        if(!glResourceMap.containsKey(ref)) {
+            int asset = NanoVGGL2.nvglCreateImageFromHandle(NanoVGWrapper.getVg(), ref, (int)width, (int)height, NanoVG.NVG_IMAGE_NEAREST);
+            glResourceMap.put(ref, asset);
+            return asset;
+        }
+
+        return glResourceMap.get(ref);
     }
 
     public static int loadBufferedImage(BufferedImage im, String id) throws IOException {

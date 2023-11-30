@@ -124,7 +124,7 @@ public abstract class Module {
         if (mode.equals("Gradient")) {
             NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
         } else if (mode.equals("Vanilla")) {
-            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 60));
+            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 120));
         }
 
         NanoVGWrapper.endFrame();
@@ -172,5 +172,23 @@ public abstract class Module {
 
     public ModeSetting getModeSetting(String name) {
         return (ModeSetting) this.settings.stream().filter(s -> s.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+    public void drawBackground(float x, float y, float w, float h) {
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
+        if (mode.equals("Gradient")) {
+            NanoVGHelper.getInstance().drawRoundedGradient(x, y, w, h, 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+        } else if (mode.equals("Vanilla")) {
+            NanoVGHelper.getInstance().drawRect(x, y, w, h, new Color(0, 0, 0, 120));
+        }
+    }
+
+    public void drawString(String text, float x, float y, float size, int alignment, Color col) {
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
+        if (mode.equals("Gradient")) {
+            NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, text, x, y, size, alignment, col);
+        } else if (mode.equals("Vanilla")) {
+            NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, text, x, y, size, alignment, col);
+        }
     }
 }

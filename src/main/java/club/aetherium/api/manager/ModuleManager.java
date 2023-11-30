@@ -48,6 +48,8 @@ public class ModuleManager {
     }
 
     private void initModules() {
+        // there's probably a better way to do this, but i'm too lazy to figure it out.
+
         addModule(new FPSModule());
         addModule(new PingModule());
         addModule(new MotionBlurModule());
@@ -101,6 +103,9 @@ public class ModuleManager {
         addModule(new ScreenshotsModule());
         addModule(new MenuBlurModule());
         addModule(new PlayTimeModule());
+        addModule(new HorseStatusModule());
+        addModule(new MLGHelperModule());
+        addModule(new TargetHUDModule());
 
         // How to add modules
         // addModule(new ModuleName());

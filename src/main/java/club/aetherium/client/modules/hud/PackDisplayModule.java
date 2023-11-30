@@ -88,16 +88,20 @@ public class PackDisplayModule extends Module {
     @Subscribe
     public void onRender2D(Render2D evt) {
         if(!getBooleanSetting("Advanced").getValue()) return;
+        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
 
         NanoVGWrapper.startFrame();
         try {
-            NanoVGHelper.getInstance().drawImage(getCurrentPack().getPackImage(), getCurrentPack().getPackName(), getBounding().getX() + 7.5f, getBounding().getY() + 7.5f, 85, 85, 0);
+            if (mode.equals("Gradient")) {
+                NanoVGHelper.getInstance().drawImage(getCurrentPack().getPackImage(), getCurrentPack().getPackName(), getBounding().getX() + 7.5f, getBounding().getY() + 7.5f, 85, 85, 10);
+            } else if (mode.equals("Vanilla")) {
+                NanoVGHelper.getInstance().drawImage(getCurrentPack().getPackImage(), getCurrentPack().getPackName(), getBounding().getX() + 7.5f, getBounding().getY() + 7.5f, 85, 85, 0);
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
 
-        String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
         if (mode.equals("Gradient")) {
             NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, removeColors(pack.getPackName()).replace(".zip", ""), getBounding().getX() + 120, getBounding().getY() + getBounding().getH() / 2 + 5, 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
         } else if (mode.equals("Vanilla")) {
