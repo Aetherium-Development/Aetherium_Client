@@ -8,6 +8,7 @@ import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelPlayer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,16 +26,19 @@ public class ModelPlayerMixin extends ModelBiped {
         if(entityIn.equals(Minecraft.getMinecraft().thePlayer)) {
             wing.renderWing((AbstractClientPlayer) entityIn);
         }
-//
+
         if (entityIn.getName().equals("refactoring")) {
             for (CosmeticsHandler handler : CosmeticsManager.cosmetics) {
-//                System.out.println(handler.getName());
                 if (handler.getType() == CosmeticsHandler.CosmeticsType.HAT) {
-                    handler.render(entityIn, this.bipedHead);
-                    handler.render(entityIn, this.bipedHead, p_78088_2_);
+                    if(handler.canUserWearCosmetic((EntityPlayer) entityIn)) {
+                        handler.render(entityIn, this.bipedHead);
+                        handler.render(entityIn, this.bipedHead, p_78088_2_);
+                    }
                 } else if (handler.getType() == CosmeticsHandler.CosmeticsType.BODY) {
-                    handler.render(entityIn, this.bipedBody);
-                    handler.render(entityIn, this.bipedBody, p_78088_2_);
+                    if(handler.canUserWearCosmetic((EntityPlayer) entityIn)) {
+                        handler.render(entityIn, this.bipedBody);
+                        handler.render(entityIn, this.bipedBody, p_78088_2_);
+                    }
                 }
             }
         }

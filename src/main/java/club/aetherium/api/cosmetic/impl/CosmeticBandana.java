@@ -19,7 +19,7 @@ public class CosmeticBandana extends CosmeticsHandler {
         super("Bandana", CosmeticsType.HAT);
         try {
             model =  AetheriumClient.getInstance().getObjLoader().loadModel(Minecraft.getMinecraft().getResourceManager().getResource(new ResourceLocation("aetherium/cosmetic" +
-                    "/bandanas/models/bandana.obj")).getInputStream(), null);
+                    "/hat/bandanas/model.obj")).getInputStream(), null);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -28,9 +28,6 @@ public class CosmeticBandana extends CosmeticsHandler {
     @Override
     public void render(Entity entityIn, ModelRenderer modelRenderer) {
         GlStateManager.pushMatrix();
-        if (entityIn.isSneaking()) {
-            GlStateManager.translate(0.0, 0.06, 0.0);
-        }
 
         if (modelRenderer.rotateAngleZ != 0.0F) {
             GlStateManager.rotate(modelRenderer.rotateAngleZ * (180F / (float) Math.PI), 0.0F, 0.0F, 1.0F);
@@ -44,11 +41,17 @@ public class CosmeticBandana extends CosmeticsHandler {
             GlStateManager.rotate(modelRenderer.rotateAngleX * (180F / (float) Math.PI), 1.0F, 0.0F, 0.0F);
         }
 
-        GlStateManager.translate(-0f, 0.0f, 0.010);
-        GlStateManager.rotate(180, 0, 0, 0);
-        GlStateManager.scale(0.068F, 0.068F, 0.068F);
+        GlStateManager.translate(0f, -0.4f, 0f);
+
+        if(entityIn.isSneaking()) {
+            GlStateManager.translate(0f, 0.26f, 0f);
+        }
+
+        GlStateManager.scale(1.1f, 1.1f, 1.1f);
         GlStateManager.color(255, 255, 255, 255);
-        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/cosmetic/bandanas/01/bandana_01.png"));
+        GlStateManager.rotate(- 90, 0, 1.0f, 0);
+
+        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/cosmetic/hat/bandanas/texture/0.png"));
         AetheriumClient.getInstance().getObjLoader().renderVBO(model);
         GlStateManager.popMatrix();
     }

@@ -3,6 +3,7 @@ package club.aetherium.api.cosmetic;
 
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 
 public abstract class CosmeticsHandler {
     private final String name;
@@ -15,6 +16,10 @@ public abstract class CosmeticsHandler {
 
     public abstract void render(Entity entityIn, ModelRenderer modelRenderer);
     public abstract void render(Entity entityIn, ModelRenderer modelRenderer, float pTicks);
+
+    public boolean canUserWearCosmetic(EntityPlayer user) {
+        return true; // TODO Make this use the socket server
+    }
 
     public String getName() {
         return name;

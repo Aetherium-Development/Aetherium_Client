@@ -3,7 +3,7 @@ package club.aetherium.client;
 import club.aetherium.api.account.AccountManager;
 import club.aetherium.api.cosmetic.CosmeticsManager;
 import club.aetherium.api.cosmetic.impl.CosmeticBandana;
-import club.aetherium.api.cosmetic.impl.CosmeticTopHat;
+import club.aetherium.api.cosmetic.impl.CosmeticBunnyEars;
 import club.aetherium.api.cosmetic.loader.OBJLoader;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.notification.NotificationManager;
@@ -95,8 +95,8 @@ import java.util.Date;
 
         this.socketClient = new SocketClient();
 
-//        CosmeticsManager.registerCosmetics(new CosmeticBandana());
-        CosmeticsManager.registerCosmetics(new CosmeticTopHat());
+//        CosmeticsManager.registerCosmetics(new CosmeticBunnyEars());
+        CosmeticsManager.registerCosmetics(new CosmeticBandana());
 
         try {
             Logger.info("Connecting to Services");
