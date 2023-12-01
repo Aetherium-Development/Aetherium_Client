@@ -24,6 +24,7 @@ import java.util.Optional;
 public class TargetHUDModule extends Module {
     @Subscribe
     public void render2d(Render2D r2d) {
+        if(!isEnabled()) return;
         getBounding().setW(300);
         getBounding().setH(100);
         NanoVGWrapper.startFrame();

@@ -14,6 +14,7 @@ public abstract class CosmeticsHandler {
     }
 
     public abstract void render(Entity entityIn, ModelRenderer modelRenderer);
+    public abstract void render(Entity entityIn, ModelRenderer modelRenderer, float pTicks);
 
     public String getName() {
         return name;

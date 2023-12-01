@@ -19,7 +19,7 @@ public class CosmeticBandana extends CosmeticsHandler {
         super("Bandana", CosmeticsType.HAT);
         try {
             model =  AetheriumClient.getInstance().getObjLoader().loadModel(Minecraft.getMinecraft().getResourceManager().getResource(new ResourceLocation("aetherium/cosmetic" +
-                    "/bandanas/models/bandana.obj")).getInputStream());
+                    "/bandanas/models/bandana.obj")).getInputStream(), null);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -49,7 +49,12 @@ public class CosmeticBandana extends CosmeticsHandler {
         GlStateManager.scale(0.068F, 0.068F, 0.068F);
         GlStateManager.color(255, 255, 255, 255);
         Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/cosmetic/bandanas/01/bandana_01.png"));
-        AetheriumClient.getInstance().getObjLoader().render(model);
+        AetheriumClient.getInstance().getObjLoader().renderVBO(model);
         GlStateManager.popMatrix();
+    }
+
+    @Override
+    public void render(Entity entityIn, ModelRenderer modelRenderer, float pTicks) {
+
     }
 }

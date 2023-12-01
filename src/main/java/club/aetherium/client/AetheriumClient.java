@@ -3,18 +3,16 @@ package club.aetherium.client;
 import club.aetherium.api.account.AccountManager;
 import club.aetherium.api.cosmetic.CosmeticsManager;
 import club.aetherium.api.cosmetic.impl.CosmeticBandana;
+import club.aetherium.api.cosmetic.impl.CosmeticTopHat;
 import club.aetherium.api.cosmetic.loader.OBJLoader;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.profile.ProfileManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
-import club.aetherium.api.util.impl.general.KeyBindingRegistry;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
@@ -32,7 +30,6 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -98,7 +95,8 @@ import java.util.Date;
 
         this.socketClient = new SocketClient();
 
-        CosmeticsManager.registerCosmetics(new CosmeticBandana());
+//        CosmeticsManager.registerCosmetics(new CosmeticBandana());
+        CosmeticsManager.registerCosmetics(new CosmeticTopHat());
 
         try {
             Logger.info("Connecting to Services");
