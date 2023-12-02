@@ -1,6 +1,7 @@
 package club.aetherium.socket;
 
 import club.aetherium.api.util.impl.general.CipherUtil;
+import club.aetherium.client.ui.screen.MainMenu;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
 import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
@@ -15,7 +16,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.security.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class SocketClient {
@@ -26,12 +29,24 @@ public class SocketClient {
 
     private boolean loggedIn = false;
     private String username;
+    private boolean plus;
 
     private PublicKey outPublicKey;
     private PrivateKey inPrivateKey;
     private boolean encrypted = false;
 
+    // Maps/Lists of users and their capes
+    private List<String> userList = new ArrayList<>();
     private Map<String, String> userCapeList = new HashMap<>();
+    private Map<String, String> userBandanaList = new HashMap<>();
+    private List<String> userBunnyEarsList = new ArrayList<>();
+    private Map<String, Integer> userRankList = new HashMap<>();
+    private List<String> userPlusList = new ArrayList<>();
+
+    // List of capes/bandanas we own
+    private List<String> selfCapeList = new ArrayList<>();
+    private List<String> selfBandanaList = new ArrayList<>();
+
     private long lastRefresh = 0;
 
     public void connect() throws Exception {
@@ -59,16 +74,64 @@ public class SocketClient {
                             this.loggedIn = true;
                             this.sendPacket(new UpdateInfoPacket(Minecraft.getMinecraft().getSession().getUsername()));
                             this.updateUserInfo();
+                            Minecraft.getMinecraft().displayGuiScreen(new MainMenu());
                         }
                         System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
                     }
 
                     else if(packet instanceof UserInfoPacket) {
-                        if(userCapeList.containsKey(((UserInfoPacket) packet).getMcUsername())) {
-                            userCapeList.replace(((UserInfoPacket) packet).getMcUsername(), ((UserInfoPacket) packet).getEquippedCape());
+                        UserInfoPacket userInfoPacket = (UserInfoPacket) packet;
+                        if(userCapeList.containsKey(userInfoPacket.getMcUsername())) {
+                            userCapeList.replace(userInfoPacket.getMcUsername(), userInfoPacket.getEquippedCape());
                         }
                         else{
-                            userCapeList.put(((UserInfoPacket) packet).getMcUsername(), ((UserInfoPacket) packet).getEquippedCape());
+                            userCapeList.put(userInfoPacket.getMcUsername(), userInfoPacket.getEquippedCape());
+                        }
+                        if(!userList.contains(userInfoPacket.getMcUsername())) {
+                            userList.add(userInfoPacket.getMcUsername());
+                        }
+                        if(userBandanaList.containsKey(userInfoPacket.getMcUsername())) {
+                            userBandanaList.replace(userInfoPacket.getMcUsername(), userInfoPacket.getEquippedBandana());
+                        }
+                        else{
+                            userBandanaList.put(userInfoPacket.getMcUsername(), userInfoPacket.getEquippedBandana());
+                        }
+                        if(userInfoPacket.isEquippedBunnyEars()) {
+                            if(!userBunnyEarsList.contains(userInfoPacket.getMcUsername())) {
+                                userBunnyEarsList.add(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        else {
+                            if(userBunnyEarsList.contains(userInfoPacket.getMcUsername())) {
+                                userBunnyEarsList.remove(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        if(userInfoPacket.isPlus()) {
+                            if(!userPlusList.contains(userInfoPacket.getMcUsername())) {
+                                userPlusList.add(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        else {
+                            if(userPlusList.contains(userInfoPacket.getMcUsername())) {
+                                userPlusList.remove(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        if(userRankList.containsKey(userInfoPacket.getMcUsername())) {
+                            userRankList.replace(userInfoPacket.getMcUsername(), userInfoPacket.getRank());
+                        }
+                        else{
+                            userRankList.put(userInfoPacket.getMcUsername(), userInfoPacket.getRank());
+                        }
+                        if(userInfoPacket.getMcUsername().equals(Minecraft.getMinecraft().getSession().getProfile().getName())) {
+                            selfCapeList.clear();
+                            selfBandanaList.clear();
+                            for(String cape : userInfoPacket.getCapes()) {
+                                selfCapeList.add(cape);
+                            }
+                            for(String bandana : userInfoPacket.getBandanas()) {
+                                selfBandanaList.add(bandana);
+                            }
+                            this.plus = userInfoPacket.isPlus();
                         }
                     }
 
@@ -136,4 +199,29 @@ public class SocketClient {
     public Map<String, String> getUserCapeList() {
         return userCapeList;
     }
+
+    public Map<String, String> getUserBandanaList() {
+        return userBandanaList;
+    }
+
+    public List<String> getUserBunnyEarsList() {
+        return userBunnyEarsList;
+    }
+
+    public Map<String, Integer> getUserRankList() {
+        return userRankList;
+    }
+
+    public List<String> getUserPlusList() {
+        return userPlusList;
+    }
+
+    public List<String> getSelfBandanaList() {
+        return selfBandanaList;
+    }
+
+    public List<String> getSelfCapeList() {
+        return selfCapeList;
+    }
+
 }
