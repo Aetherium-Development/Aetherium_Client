@@ -12,12 +12,15 @@ import club.aetherium.client.ui.screen.account.AccountScreenType;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
+import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @author zslddd
@@ -80,6 +83,11 @@ public class AetheriumAccountsScreen extends UIScreen {
         password.mouseClicked(mouseX, mouseY, button);
 
         if(login.mouseInside(mouseX, mouseY)) {
+            if(username.actualText.length() >= 3 && username.actualText.length() <= 15 && password.actualText.length() >= 3 && password.actualText.length() <= 15) {
+                if(isAlphanumeric(username.actualText) && isAlphanumeric(password.actualText)) {
+                    AetheriumClient.getInstance().getSocketClient().sendPacket(new LoginPacket(username.actualText, password.actualText));
+                }
+            }
         }
     }
 
@@ -94,5 +102,12 @@ public class AetheriumAccountsScreen extends UIScreen {
         super.keyTyped(typedChar, keyCode);
         username.keyTyped(keyCode, typedChar);
         password.keyTyped(keyCode, typedChar);
+    }
+
+    public boolean isAlphanumeric(String text) {
+        String REGEX = "^[a-zA-Z0-9]*$";
+        Pattern PATTERN = Pattern.compile(REGEX);
+        Matcher matcher = PATTERN.matcher(text);
+        return matcher.matches();
     }
 }

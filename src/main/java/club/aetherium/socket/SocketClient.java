@@ -1,6 +1,7 @@
 package club.aetherium.socket;
 
 import club.aetherium.api.util.impl.general.CipherUtil;
+import club.aetherium.client.ui.screen.MainMenu;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
 import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
@@ -73,6 +74,7 @@ public class SocketClient {
                             this.loggedIn = true;
                             this.sendPacket(new UpdateInfoPacket(Minecraft.getMinecraft().getSession().getUsername()));
                             this.updateUserInfo();
+                            Minecraft.getMinecraft().displayGuiScreen(new MainMenu());
                         }
                         System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
                     }
