@@ -8,6 +8,7 @@ import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.AccountsScreen;
 import club.aetherium.client.ui.screen.aetheriumaccount.AetheriumAccountsScreen;
+import club.aetherium.client.ui.screen.modern.ScreenDemo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiMultiplayer;
@@ -136,7 +137,7 @@ public class MainMenu extends UIScreen {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
         if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
-            Minecraft.getMinecraft().displayGuiScreen(new AetheriumAccountsScreen());
+            Minecraft.getMinecraft().displayGuiScreen(new ScreenDemo());
         }
     }
 

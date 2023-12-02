@@ -9,16 +9,16 @@ import club.aetherium.client.ui.framework.modern.layout.Layout;
  */
 public class GridLayout extends Layout {
     private int columns;
-    private int spacing;
+    private float spacing;
 
-    public GridLayout(int columns, int spacing) {
+    public GridLayout(int columns, float spacing) {
         this.columns = columns;
         this.spacing = spacing;
     }
 
     public void layout(Container container) {
-        int currentX = container.getX();
-        int currentY = container.getY();
+        float currentX = container.getX();
+        float currentY = container.getY();
         int col = 0;
         for (Component child : container.getChildren()) {
             child.setX(currentX);

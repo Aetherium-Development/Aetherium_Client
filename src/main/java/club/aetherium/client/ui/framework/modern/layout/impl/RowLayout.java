@@ -9,16 +9,16 @@ import club.aetherium.client.ui.framework.modern.layout.Layout;
  */
 public class RowLayout extends Layout {
 
-    private int spacing;
+    private float spacing;
 
-    public RowLayout(int spacing) {
+    public RowLayout(float spacing) {
         this.spacing = spacing;
     }
 
     @Override
     public void layout(Container container) {
-        int currentX = container.getX();
-        int currentY = container.getY();
+        float currentX = container.getX();
+        float currentY = container.getY();
         for (Component child : container.getChildren()) {
             child.setX(currentX);
             child.setY(currentY);

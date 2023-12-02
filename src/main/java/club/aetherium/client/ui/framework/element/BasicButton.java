@@ -32,24 +32,32 @@ public class BasicButton extends UIElement {
     private boolean has, has2;
 
     private final SimpleAnimation simpleAnimation = new SimpleAnimation(0);
-    private Animate animation = new Animate(0.2f, 50, 0, Easing.EASE_IN_OUT_CUBIC);
-
+    private Animate animation1 = new Animate(0.2f, 0, 0);
     public BasicButton(String text) {
         this.text = text;
     }
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10,
-                ColorUtil.transition(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(),
-                        ColorUtil.transition(new Color(120, 120, 120), AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary(), 0.2f), simpleAnimation.getValue()));
+        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
+        if(has && !animation1.isDone() || has2) {
+            NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, (float)animation1.getValue(), this.height, 10,
+                    ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 120));
+        }
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, new Color(166, 244, 250, (int) simpleAnimation.getValue()));
 
         if(mouseInside(mouseX, mouseY)) {
-            simpleAnimation.setAnimation(0,18);
+            has = false;
+            if(!has2) {
+                has2 = true;
+                animation1 = new Animate(0.3f, 0, getWidth(), Easing.EASE_IN_QUAD);
+            }
         } else {
-            simpleAnimation.setAnimation(1,18);
+            has2 = false;
+            if(!has) {
+                has = true;
+                animation1 = new Animate(0.3f, getWidth(), 0, Easing.EASE_OUT_QUAD);
+            }
         }
     }
 

@@ -75,6 +75,14 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+
+    public void drawRoundedRect(float x, float y, float w, float h, float r, int color) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+        NanoVG.nvgFillColor(vg, color(new Color(color, true)));
+        NanoVG.nvgFill(vg);
+    }
+
     public void drawTooltip(String tooltipString, float mouseX, float mouseY) {
         drawString(FontStorage.MEDIUM, tooltipString, mouseX + 15, mouseY + 15, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
     }
@@ -220,6 +228,29 @@ public class NanoVGHelper {
         NanoVG.nvgFontFace(vg, font.getResourcePath());
         NanoVG.nvgFontSize(vg, size);
         NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgText(vg, x, y, text);
+    }
+
+    public static class Alignment {
+        public static int CENTER = NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE;
+        public static int LT = NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT;
+        public static int RT = NanoVG.NVG_ALIGN_RIGHT | NanoVG.NVG_ALIGN_LEFT;
+        public static int LB = NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_BOTTOM;
+        public static int RB = NanoVG.NVG_ALIGN_RIGHT | NanoVG.NVG_ALIGN_BOTTOM;
+    }
+
+    public void drawString(ResourceLocation font, String text, float x, float y, float size, int alignment, int color) {
+        if(!fonts.containsKey(font.getResourcePath())) {
+            try {
+                initFont(font);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        NanoVG.nvgTextAlign(vg, alignment);
+        NanoVG.nvgFontFace(vg, font.getResourcePath());
+        NanoVG.nvgFontSize(vg, size);
+        NanoVG.nvgFillColor(vg, color(new Color(color, true)));
         NanoVG.nvgText(vg, x, y, text);
     }
 

@@ -1,6 +1,7 @@
 package club.aetherium.client.ui.framework.modern.impl;
 
 import club.aetherium.client.ui.framework.modern.Component;
+import club.aetherium.client.ui.framework.modern.layout.impl.FlowLayout;
 import lombok.Getter;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
@@ -17,7 +18,7 @@ import java.util.List;
 public class Container extends Component {
     protected List<Component> children = new ArrayList<>();
 
-    public Container(int x, int y, int width, int height) {
+    public Container(float x, float y, float width, float height) {
         super(x, y, width, height);
     }
 

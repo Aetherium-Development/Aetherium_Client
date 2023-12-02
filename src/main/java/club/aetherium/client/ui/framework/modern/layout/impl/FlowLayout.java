@@ -8,19 +8,21 @@ import club.aetherium.client.ui.framework.modern.layout.Layout;
  * @author refactoring
  */
 public class FlowLayout extends Layout {
-    private int spacing;
+    private float spacing;
+    private float curX = -1;
 
-    public FlowLayout(int spacing) {
+    public FlowLayout(float spacing) {
         this.spacing = spacing;
     }
 
     public void layout(Container container) {
-        int currentX = container.getX();
-        int currentY = container.getY();
+        float mult = 0;
+
         for (Component child : container.getChildren()) {
-            child.setX(currentX);
-            child.setY(currentY);
-            currentX += child.getWidth() + spacing;
+            child.setY(child.getPrevY() + (mult * spacing));
+
+            mult += (child.getHeight() / spacing);
+            mult++;
         }
     }
 }
