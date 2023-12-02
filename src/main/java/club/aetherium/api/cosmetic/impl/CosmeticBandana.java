@@ -51,7 +51,7 @@ public class CosmeticBandana extends CosmeticsHandler {
         GlStateManager.color(255, 255, 255, 255);
         GlStateManager.rotate(- 90, 0, 1.0f, 0);
 
-        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/cosmetic/hat/bandanas/texture/0.png"));
+        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/cosmetic/hat/bandanas/texture/1.png"));
         AetheriumClient.getInstance().getObjLoader().renderVBO(model);
         GlStateManager.popMatrix();
     }
