@@ -13,8 +13,9 @@ public class UserInfoPacket extends AetheriumPacket {
     private boolean bunnyEars;
     private boolean equippedBunnyEars;
     private int rank;
+    private boolean plus;
 
-    public UserInfoPacket(String mcUsername, String[] capes, String equippedCape, String[] bandanas, String equippedBandana, boolean bunnyEars, boolean equippedBunnyEars, int rank) {
+    public UserInfoPacket(String mcUsername, String[] capes, String equippedCape, String[] bandanas, String equippedBandana, boolean bunnyEars, boolean equippedBunnyEars, int rank, boolean plus) {
         super(PacketDirection.SERVER_TO_CLIENT);
         this.mcUsername = mcUsername;
         this.capes = capes;
@@ -24,6 +25,7 @@ public class UserInfoPacket extends AetheriumPacket {
         this.bunnyEars = bunnyEars;
         this.equippedBunnyEars = equippedBunnyEars;
         this.rank = rank;
+        this.plus = plus;
     }
 
     public String getMcUsername() {
@@ -56,5 +58,9 @@ public class UserInfoPacket extends AetheriumPacket {
 
     public boolean isEquippedBunnyEars() {
         return equippedBunnyEars;
+    }
+
+    public boolean isPlus() {
+        return plus;
     }
 }

@@ -28,6 +28,7 @@ public class SocketClient {
 
     private boolean loggedIn = false;
     private String username;
+    private boolean plus;
 
     private PublicKey outPublicKey;
     private PrivateKey inPrivateKey;
@@ -38,6 +39,8 @@ public class SocketClient {
     private Map<String, String> userCapeList = new HashMap<>();
     private Map<String, String> userBandanaList = new HashMap<>();
     private List<String> userBunnyEarsList = new ArrayList<>();
+    private Map<String, Integer> userRankList = new HashMap<>();
+    private List<String> userPlusList = new ArrayList<>();
 
     // List of capes/bandanas we own
     private List<String> selfCapeList = new ArrayList<>();
@@ -101,6 +104,22 @@ public class SocketClient {
                                 userBunnyEarsList.remove(userInfoPacket.getMcUsername());
                             }
                         }
+                        if(userInfoPacket.isPlus()) {
+                            if(!userPlusList.contains(userInfoPacket.getMcUsername())) {
+                                userPlusList.add(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        else {
+                            if(userPlusList.contains(userInfoPacket.getMcUsername())) {
+                                userPlusList.remove(userInfoPacket.getMcUsername());
+                            }
+                        }
+                        if(userRankList.containsKey(userInfoPacket.getMcUsername())) {
+                            userRankList.replace(userInfoPacket.getMcUsername(), userInfoPacket.getRank());
+                        }
+                        else{
+                            userRankList.put(userInfoPacket.getMcUsername(), userInfoPacket.getRank());
+                        }
                         if(userInfoPacket.getMcUsername().equals(Minecraft.getMinecraft().getSession().getProfile().getName())) {
                             selfCapeList.clear();
                             selfBandanaList.clear();
@@ -110,6 +129,7 @@ public class SocketClient {
                             for(String bandana : userInfoPacket.getBandanas()) {
                                 selfBandanaList.add(bandana);
                             }
+                            this.plus = userInfoPacket.isPlus();
                         }
                     }
 
@@ -184,6 +204,14 @@ public class SocketClient {
 
     public List<String> getUserBunnyEarsList() {
         return userBunnyEarsList;
+    }
+
+    public Map<String, Integer> getUserRankList() {
+        return userRankList;
+    }
+
+    public List<String> getUserPlusList() {
+        return userPlusList;
     }
 
     public List<String> getSelfBandanaList() {
