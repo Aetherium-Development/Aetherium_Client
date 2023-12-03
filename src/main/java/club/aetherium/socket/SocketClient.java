@@ -71,7 +71,6 @@ public class SocketClient {
                     if(packet instanceof PublicKeyPacket) {
                         this.outPublicKey = ((PublicKeyPacket) packet).getPublicKey();
                         this.encrypted = true;
-                        this.sendPacket(new LoginPacket("thepython", CipherUtil.encrypt("", outPublicKey)));
                     }
 
                     else if(packet instanceof LoginResultPacket) {
