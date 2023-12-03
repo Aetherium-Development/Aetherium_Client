@@ -14,7 +14,7 @@ import net.minecraft.util.ResourceLocation;
 import java.io.IOException;
 
 public class CosmeticBandana extends CosmeticsHandler {
-    private Obj model;
+    public Obj model;
 
     public CosmeticBandana() {
         super("Bandana", CosmeticsType.HAT);

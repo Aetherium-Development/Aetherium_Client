@@ -1,5 +1,7 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.cosmetics.element;
 
+import club.aetherium.api.cosmetic.CosmeticsManager;
+import club.aetherium.api.cosmetic.impl.CosmeticBandana;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
@@ -41,6 +43,11 @@ public class CosmeticElement extends UIElement {
 
             }
             else if(this.cosmetic.equals("Bandana")) {
+                CosmeticsManager.cosmetics.forEach((c) -> {
+                    if(c.getName().equals("Bandana")) {
+                        AetheriumClient.getInstance().getObjLoader().renderVBO(((CosmeticBandana)c).model);
+                    }
+                });
                 NanoVGHelper.getInstance().drawImageCustomCoords(new ResourceLocation("aetherium/cosmetic/hat/bandanas/texture/" + texture + ".png"), x, y, 80, 100, 5, 175, 116, 30, 0);
             }
             else if(this.cosmetic.equals("Bunny Ears")) {

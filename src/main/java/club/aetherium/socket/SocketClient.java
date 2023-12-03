@@ -1,6 +1,10 @@
 package club.aetherium.socket;
 
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.general.CipherUtil;
+import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.screen.MainMenu;
 import club.aetherium.socket.packet.AetheriumPacket;
 import club.aetherium.socket.packet.PacketDirection;
@@ -80,7 +84,12 @@ public class SocketClient {
                             this.updateUserInfo();
                             Minecraft.getMinecraft().displayGuiScreen(new MainMenu());
                         }
-                        System.out.println("Login Success: " + ((LoginResultPacket) packet).isSuccess());
+
+                        if(((LoginResultPacket) packet).isSuccess()) {
+                            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Successfully logged in!", "Welcome back"));
+                        } else {
+                            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.ERROR, "Failed to log in!", "Did you make a typo?"));
+                        }
                     }
 
                     else if(packet instanceof UserInfoPacket) {
@@ -147,7 +156,9 @@ public class SocketClient {
     public void updateUserInfo() {
         Thread userInfoThread = new Thread(() -> {
             while(true) {
-                    if((System.currentTimeMillis() - lastRefresh) > 15000) {
+                // refresh every 10 sec
+                    if((System.currentTimeMillis() - lastRefresh) > 10000) {
+                        Logger.info("Refreshing user information!");
                         try {
                             if(Minecraft.getMinecraft().theWorld != null) {
                                 if(!Minecraft.getMinecraft().theWorld.playerEntities.isEmpty()) {
@@ -156,8 +167,7 @@ public class SocketClient {
                                     }
                                 }
                             }
-                        }
-                        catch(Exception e){
+                        } catch(Exception e){
                             e.printStackTrace();
                         }
 
