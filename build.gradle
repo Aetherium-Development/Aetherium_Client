@@ -18,6 +18,7 @@ repositories {
 	maven {
 		url = "https://repo.codemc.io/repository/maven-public/"
 	}
+	maven { url 'https://repo.hypixel.net/repository/Hypixel/' }
 	mavenCentral()
 	jcenter()
 }
@@ -52,7 +53,7 @@ dependencies {
 	// If you know for a fact you don't, it's not required and can be safely removed.
 	modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${project.fabric_version}"
 
-
+	impl 'net.hypixel:hypixel-api-transport-apache:4.1'
 	impl 'com.github.zhogoshi:java-animations:4.0'
 	impl 'com.github.Wolfsurge:JavaAnimationSystem:1.1'
 	impl 'com.github.Litarvan:OpenAuth:v1.1.6'

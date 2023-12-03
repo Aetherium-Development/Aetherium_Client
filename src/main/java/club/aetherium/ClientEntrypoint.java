@@ -6,7 +6,7 @@ import club.aetherium.client.AetheriumClient;
 import net.fabricmc.api.ClientModInitializer;
 
 public class ClientEntrypoint implements ClientModInitializer {
-	@Override
+	@Override	
 	public void onInitializeClient() {
 		Logger.info("Client Entrypoint Phase");
 		KeyBindingRegistry.register(AetheriumClient.modMenu);

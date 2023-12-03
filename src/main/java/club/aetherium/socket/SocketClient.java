@@ -16,10 +16,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.security.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SocketClient {
 
@@ -58,7 +55,7 @@ public class SocketClient {
     private long lastRefresh = 0;
 
     public void connect() throws Exception {
-        socket = new Socket("127.0.0.1", 2382);
+        socket = new Socket("165.1.71.152", 2382);
         inputStream = new ObjectInputStream(socket.getInputStream());
         outputStream = new ObjectOutputStream(socket.getOutputStream());
         listen();
@@ -74,7 +71,7 @@ public class SocketClient {
                     if(packet instanceof PublicKeyPacket) {
                         this.outPublicKey = ((PublicKeyPacket) packet).getPublicKey();
                         this.encrypted = true;
-                        this.sendPacket(new LoginPacket("thepython", CipherUtil.encrypt("hello", outPublicKey)));
+                        this.sendPacket(new LoginPacket("thepython", CipherUtil.encrypt("", outPublicKey)));
                     }
 
                     else if(packet instanceof LoginResultPacket) {
@@ -110,9 +107,7 @@ public class SocketClient {
                             }
                         }
                         else {
-                            if(userBunnyEarsList.contains(userInfoPacket.getMcUsername())) {
-                                userBunnyEarsList.remove(userInfoPacket.getMcUsername());
-                            }
+                            userBunnyEarsList.remove(userInfoPacket.getMcUsername());
                         }
                         if(userInfoPacket.isPlus()) {
                             if(!userPlusList.contains(userInfoPacket.getMcUsername())) {
@@ -120,9 +115,7 @@ public class SocketClient {
                             }
                         }
                         else {
-                            if(userPlusList.contains(userInfoPacket.getMcUsername())) {
-                                userPlusList.remove(userInfoPacket.getMcUsername());
-                            }
+                            userPlusList.remove(userInfoPacket.getMcUsername());
                         }
                         if(userRankList.containsKey(userInfoPacket.getMcUsername())) {
                             userRankList.replace(userInfoPacket.getMcUsername(), userInfoPacket.getRank());
@@ -133,12 +126,8 @@ public class SocketClient {
                         if(userInfoPacket.getMcUsername().equals(Minecraft.getMinecraft().getSession().getProfile().getName())) {
                             selfCapeList.clear();
                             selfBandanaList.clear();
-                            for(String cape : userInfoPacket.getCapes()) {
-                                selfCapeList.add(cape);
-                            }
-                            for(String bandana : userInfoPacket.getBandanas()) {
-                                selfBandanaList.add(bandana);
-                            }
+                            selfCapeList.addAll(Arrays.asList(userInfoPacket.getCapes()));
+                            selfBandanaList.addAll(Arrays.asList(userInfoPacket.getBandanas()));
                             this.plus = userInfoPacket.isPlus();
                             this.bunnyEars = userInfoPacket.isBunnyEars();
                             this.equippedCape = userInfoPacket.getEquippedCape();
@@ -162,7 +151,7 @@ public class SocketClient {
                     if((System.currentTimeMillis() - lastRefresh) > 15000) {
                         try {
                             if(Minecraft.getMinecraft().theWorld != null) {
-                                if(Minecraft.getMinecraft().theWorld.playerEntities.size() >= 1) {
+                                if(!Minecraft.getMinecraft().theWorld.playerEntities.isEmpty()) {
                                     for(EntityPlayer player : Minecraft.getMinecraft().theWorld.playerEntities) {
                                         sendPacket(new club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket(player.getGameProfile().getName()));
                                     }

@@ -86,7 +86,7 @@ public class PasswordBoxElement extends UIElement {
                 rendering = rendering.substring(0, caretPos) + "*";
                 caretPos += GuiScreen.getClipboardString().length();
             } else {
-                char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_".toCharArray();
+                char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_&".toCharArray();
 
                 char code = '\n';
 

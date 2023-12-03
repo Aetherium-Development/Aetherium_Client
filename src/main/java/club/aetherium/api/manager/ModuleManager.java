@@ -108,6 +108,7 @@ public class ModuleManager {
         addModule(new MLGHelperModule());
         addModule(new TargetHUDModule());
         addModule(new WingsModule());
+        addModule(new LevelHeadModule());
 
         // How to add modules
         // addModule(new ModuleName());

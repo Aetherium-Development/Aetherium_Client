@@ -2,6 +2,7 @@ package club.aetherium.client.ui.screen.aetheriumaccount;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
@@ -12,6 +13,7 @@ import club.aetherium.client.ui.screen.account.AccountScreenType;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
+import club.aetherium.socket.SocketClient;
 import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
@@ -83,11 +85,15 @@ public class AetheriumAccountsScreen extends UIScreen {
         password.mouseClicked(mouseX, mouseY, button);
 
         if(login.mouseInside(mouseX, mouseY)) {
-            if(username.actualText.length() >= 3 && username.actualText.length() <= 15 && password.actualText.length() >= 3 && password.actualText.length() <= 15) {
-                if(isAlphanumeric(username.actualText) && isAlphanumeric(password.actualText)) {
-                    AetheriumClient.getInstance().getSocketClient().sendPacket(new LoginPacket(username.actualText, password.actualText));
-                }
+//            if(username.actualText.length() >= 3 && username.actualText.length() <= 15 && password.actualText.length() >= 3 && password.actualText.length() <= 15) {
+//                if(isAlphanumeric(username.actualText) && isAlphanumeric(password.actualText)) {
+            try {
+                AetheriumClient.getInstance().getSocketClient().sendPacket(new LoginPacket(username.actualText, CipherUtil.encrypt(password.actualText, AetheriumClient.getInstance().getSocketClient().getOutPublicKey())));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
+//                }
+//            }
         }
     }
 

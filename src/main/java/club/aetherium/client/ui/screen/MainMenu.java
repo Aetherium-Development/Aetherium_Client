@@ -137,7 +137,7 @@ public class MainMenu extends UIScreen {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
         if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
-            Minecraft.getMinecraft().displayGuiScreen(new ScreenDemo());
+            Minecraft.getMinecraft().displayGuiScreen(new AetheriumAccountsScreen());
         }
     }
 

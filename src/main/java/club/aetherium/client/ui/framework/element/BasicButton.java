@@ -2,6 +2,7 @@ package club.aetherium.client.ui.framework.element;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.platform.Platform;
+import club.aetherium.api.util.impl.cursor.SystemCursors;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.animation.Animate;
@@ -47,12 +48,16 @@ public class BasicButton extends UIElement {
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         if(mouseInside(mouseX, mouseY)) {
+            SystemCursors.setCursor(SystemCursors.POINTING_HAND);
+
             has = false;
             if(!has2) {
                 has2 = true;
                 animation1 = new Animate(0.3f, 0, getWidth(), Easing.EASE_IN_QUAD);
             }
         } else {
+            SystemCursors.setCursor(SystemCursors.ALL_CURSOR);
+
             has2 = false;
             if(!has) {
                 has = true;
