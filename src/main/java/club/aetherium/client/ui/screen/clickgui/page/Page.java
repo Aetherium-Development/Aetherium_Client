@@ -2,6 +2,7 @@ package club.aetherium.client.ui.screen.clickgui.page;
 
 import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.screen.clickgui.page.screen.cosmetics.CosmeticsScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.home.HomeScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.settings.SettingsScreen;
@@ -18,7 +19,8 @@ public enum Page {
     HOME(new HomeScreen(), IconHelper.home),
     MODULES(new ModulesScreen(), IconHelper.box),
     SETTINGS(new SettingsScreen(), IconHelper.cog),
-    THEMES(new ThemesScreen(), IconHelper.paint_brush);
+    THEMES(new ThemesScreen(), IconHelper.paint_brush),
+    COSMETICS(new CosmeticsScreen(), IconHelper.bomb);
 
     Page(UIScreen screen, String name) {
         this.screen = screen;
