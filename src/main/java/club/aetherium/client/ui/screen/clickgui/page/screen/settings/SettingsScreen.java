@@ -33,54 +33,54 @@ public class SettingsScreen extends UIScreen {
         settingElements.clear();
         window = new Window(0, 0);
         int wheel = Mouse.getDWheel();
-            AtomicInteger multiplier = new AtomicInteger(0);
-            final Setting<?>[] settingElement = {null};
+        AtomicInteger multiplier = new AtomicInteger(0);
+        final Setting<?>[] settingElement = {null};
 
-            AetheriumClient.getInstance().getSettings().getSettings().values().forEach(s -> {
-                if(s instanceof BooleanSetting) {
-                    settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
-                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
-                } else if(s instanceof ColorSetting) {
-                    settingElements.add(new ColorSettingElement((ColorSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
-                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
-                } else if(s instanceof FloatSetting) {
-                    settingElements.add(new FloatSettingElement((FloatSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
-                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
-                } else if(s instanceof KeybindSetting) {
-                    settingElements.add(new KeybindSettingElement((KeybindSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
-                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
-                } else if(s instanceof ModeSetting) {
-                    settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
-                    multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
-                }
-
-                settingElement[0] = s;
-            });
-
-            if (wheel < 0) {
-                scroll2 -= 15;
-            } else if (wheel > 0) {
-                scroll2 += 15;
+        AetheriumClient.getInstance().getSettings().getSettings().values().forEach(s -> {
+            if(s instanceof BooleanSetting) {
+                settingElements.add(new BooleanSettingElement((BooleanSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+            } else if(s instanceof ColorSetting) {
+                settingElements.add(new ColorSettingElement((ColorSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+            } else if(s instanceof FloatSetting) {
+                settingElements.add(new FloatSettingElement((FloatSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+            } else if(s instanceof KeybindSetting) {
+                settingElements.add(new KeybindSettingElement((KeybindSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
+            } else if(s instanceof ModeSetting) {
+                settingElements.add(new ModeSettingElement((ModeSetting) s, (int) (window.getX() + 80), (int) (window.getY() + 75F) + multiplier.get(), window.getWidth() - 105));
+                multiplier.set((int) (multiplier.get() + s.getHeight()) + 15);
             }
 
-            float totalScroll = ((window.getHeight() - 70f) - multiplier.get());
+            settingElement[0] = s;
+        });
+
+        if (wheel < 0) {
+            scroll2 -= 15;
+        } else if (wheel > 0) {
+            scroll2 += 15;
+        }
+
+        float totalScroll = ((window.getHeight() - 70f) - multiplier.get());
 
 
-            if (scroll2 < totalScroll) {
-                scroll2 = totalScroll;
-            }
+        if (scroll2 < totalScroll) {
+            scroll2 = totalScroll;
+        }
 
-            if (scroll2 > 0) {
-                scroll2 = 0;
-            }
+        if (scroll2 > 0) {
+            scroll2 = 0;
+        }
 
-            scrollAnimation2.setAnimation(scroll2, 20);
+        scrollAnimation2.setAnimation(scroll2, 20);
 
 
-            settingElements.forEach(el -> {
-                el.setY((int) (el.getY() + scrollAnimation2.getValue()));
-                el.renderElement(mouseX, mouseY);
-            });
+        settingElements.forEach(el -> {
+            el.setY((int) (el.getY() + scrollAnimation2.getValue()));
+            el.renderElement(mouseX, mouseY);
+        });
     }
 
     @Override

@@ -30,6 +30,7 @@ public class SocketClient {
     private boolean loggedIn = false;
     private String username;
     private boolean plus;
+    private boolean bunnyEars;
 
     private PublicKey outPublicKey;
     private PrivateKey inPrivateKey;
@@ -46,6 +47,13 @@ public class SocketClient {
     // List of capes/bandanas we own
     private List<String> selfCapeList = new ArrayList<>();
     private List<String> selfBandanaList = new ArrayList<>();
+
+    // Equipped cape
+    private String equippedCape = "";
+    // Equipped Bandana
+    private String equippedBandana = "";
+    // Equipped Bunny ears
+    private boolean equippedBunnyEars = false;
 
     private long lastRefresh = 0;
 
@@ -132,6 +140,10 @@ public class SocketClient {
                                 selfBandanaList.add(bandana);
                             }
                             this.plus = userInfoPacket.isPlus();
+                            this.bunnyEars = userInfoPacket.isBunnyEars();
+                            this.equippedCape = userInfoPacket.getEquippedCape();
+                            this.equippedBandana = userInfoPacket.getEquippedBandana();
+                            this.equippedBunnyEars = userInfoPacket.isEquippedBunnyEars();
                         }
                     }
 
@@ -180,6 +192,10 @@ public class SocketClient {
         }
     }
 
+    public boolean isBunnyEars() {
+        return bunnyEars;
+    }
+
     public void exchange() throws NoSuchAlgorithmException {
         KeyPairGenerator gen = KeyPairGenerator.getInstance("RSA");
         gen.initialize(2048);
@@ -222,6 +238,18 @@ public class SocketClient {
 
     public List<String> getSelfCapeList() {
         return selfCapeList;
+    }
+
+    public String getEquippedCape() {
+        return equippedCape;
+    }
+
+    public String getEquippedBandana() {
+        return equippedBandana;
+    }
+
+    public boolean isEquippedBunnyEars() {
+        return equippedBunnyEars;
     }
 
 }

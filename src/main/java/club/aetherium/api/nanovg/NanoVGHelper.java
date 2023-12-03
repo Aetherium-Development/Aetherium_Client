@@ -166,6 +166,41 @@ public class NanoVGHelper {
         }
     }
 
+    public void drawImageCustomCoords(ResourceLocation path, float x, float y, float w, float h,
+                          float sx, float sy, float sw, float sh, float r) {
+        try {
+            int image = NanoVGAssetLoader.loadImageAsset(path);
+            if (image != -1) {
+                NVGPaint imagePaint = NVGPaint.calloc();
+
+                // Set up the source rectangle in the image
+                float imgX = sx / w;
+                float imgY = sy / h;
+                float imgW = sw / w;
+                float imgH = sh / h;
+
+                NanoVG.nvgBeginPath(vg);
+                NanoVG.nvgImagePattern(vg, x, y, w, h, 0, image, 1, imagePaint);
+                NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+                NanoVG.nvgFillPaint(vg, imagePaint);
+
+                // Set the source rectangle for the image
+                NanoVG.nvgScissor(vg, x, y, w, h);
+                NanoVG.nvgIntersectScissor(vg, x, y, w, h);
+
+                NanoVG.nvgFill(vg);
+
+                // Reset the scissor to the entire viewport
+                NanoVG.nvgResetScissor(vg);
+
+                imagePaint.free();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
 
     public void drawGLImage(float x, float y, float w, float h, float r) {
         int im = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
