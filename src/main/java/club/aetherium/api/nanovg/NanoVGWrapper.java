@@ -19,7 +19,6 @@ public class NanoVGWrapper {
 
     public static void startFrame() {
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
-        GlStateManager.disableAlpha();
         if(Minecraft.getMinecraft().getFramebuffer().depthBuffer > -1) {
             EXTFramebufferObject.glDeleteRenderbuffersEXT(Minecraft.getMinecraft().getFramebuffer().depthBuffer);
             int id = EXTFramebufferObject.glGenRenderbuffersEXT();
@@ -34,7 +33,6 @@ public class NanoVGWrapper {
 
     public static void endFrame() {
         NanoVG.nvgEndFrame(vg);
-        GlStateManager.enableAlpha();
         GL11.glPopAttrib();
     }
 }

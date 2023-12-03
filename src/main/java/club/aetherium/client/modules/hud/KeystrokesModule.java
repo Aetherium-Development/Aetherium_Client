@@ -234,9 +234,8 @@ public class KeystrokesModule extends Module {
 
                 if (mode.equals("Gradient")) {
                     AccentTheme theme = AetheriumClient.getInstance().getThemeManager().getAccentTheme();
-                    NanoVGHelper.getInstance().drawRoundedGradient(x, y, width, height, 10,
-                            ColorUtil.transition(theme.getColor1(), theme.getColor2(), key.getAnimate().getValue()),
-                            ColorUtil.transition(theme.getColor2(), theme.getColor1(), key.getAnimate().getValue()));
+                    NanoVGHelper.getInstance().drawRoundedRect(x, y, width, height, 10,
+                            ColorUtil.transition(theme.getColor1().darker(), theme.getColor1(), key.getAnimate().getValue()));
                 } else if (mode.equals("Vanilla")) {
                     NanoVGHelper.getInstance().drawRect(x, y, width, height,
                             ColorUtil.transition(new Color(255, 255, 255, 120), new Color(0, 0, 0, 120), key.getAnimate().getValue()));

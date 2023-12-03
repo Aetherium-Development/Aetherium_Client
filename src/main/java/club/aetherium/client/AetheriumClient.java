@@ -24,6 +24,8 @@ import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.socket.SocketClient;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
+import de.labystudio.spotifyapi.SpotifyAPI;
+import de.labystudio.spotifyapi.SpotifyAPIFactory;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
@@ -50,6 +52,7 @@ import java.util.Date;
     private NotificationManager notificationManager;
     private SocketClient socketClient;
     private Date startTime;
+    private SpotifyAPI spotify = SpotifyAPIFactory.create();
     private OBJLoader objLoader;
 
     // Other

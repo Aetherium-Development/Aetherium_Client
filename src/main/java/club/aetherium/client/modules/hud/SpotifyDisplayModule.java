@@ -37,9 +37,9 @@ import java.util.logging.LogManager;
 public class SpotifyDisplayModule extends Module {
     private ResourceLocation im;
     private BufferedImage image;
-    private SpotifyAPI spotify = SpotifyAPIFactory.create();
     private String previous = "";
     private Track track;
+    private SpotifyAPI spotify = AetheriumClient.getInstance().getSpotify();
 
     public SpotifyDisplayModule() {
         spotify.registerListener(new SpotifyListener() {
@@ -109,7 +109,7 @@ public class SpotifyDisplayModule extends Module {
         if (mode.equals("Gradient")) {
             NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
         } else if (mode.equals("Vanilla")) {
-            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 60));
+            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 120));
         }
 
         if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
