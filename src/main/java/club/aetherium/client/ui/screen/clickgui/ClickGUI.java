@@ -14,6 +14,7 @@ import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
+import club.aetherium.client.ui.screen.ScreenEditHud;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.element.PageSelectorElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
@@ -148,7 +149,7 @@ public class ClickGUI extends UIScreen {
         currentPage.getScreen().mousePressed(mouseX, mouseY, button);
         Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
         if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
-            Minecraft.getMinecraft().displayGuiScreen(new HudEditor());
+            Minecraft.getMinecraft().displayGuiScreen(new ScreenEditHud());
         }
     }
 

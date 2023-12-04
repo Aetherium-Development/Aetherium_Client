@@ -83,6 +83,14 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+
+    public void drawRect(float x, float y, float w, float h, int color) {
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRect(vg, x, y, w, h);
+        NanoVG.nvgFillColor(vg, color(new Color(color, true)));
+        NanoVG.nvgFill(vg);
+    }
+
     public void drawTooltip(String tooltipString, float mouseX, float mouseY) {
         drawString(FontStorage.MEDIUM, tooltipString, mouseX + 15, mouseY + 15, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
     }

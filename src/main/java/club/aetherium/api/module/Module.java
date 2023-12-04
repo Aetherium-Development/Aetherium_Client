@@ -73,8 +73,10 @@ public abstract class Module {
 //            this.addSetting(new ColorSetting("Background Color", new Color(0, 0, 0, 170)));
 //            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
 //        }
-        bounding.setW(170);
-        bounding.setH(45);
+        if(hud) {
+            bounding.setW(160);
+            bounding.setH(45);
+        }
         init();
     }
 
@@ -106,7 +108,8 @@ public abstract class Module {
     public void onBlur(Blur2D event) {
         if (!enabled || !visible || !hud || getText().equals("0")) return;
 
-        getBounding().setW(170);
+        bounding.setW(160);
+        bounding.setH(45);
 
         String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
         if (mode.equals("Gradient")) {
