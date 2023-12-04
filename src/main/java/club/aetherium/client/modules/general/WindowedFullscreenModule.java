@@ -16,21 +16,21 @@ public class WindowedFullscreenModule extends Module {
 
     @Override
     public void onEnable() {
-        this.wasFullScreen = mc.isFullScreen();
-
-        if (this.wasFullScreen) {
-            mc.toggleFullscreen();
-        }
-
-        DisplayUtil.toggleBorderlessFS();
+//        this.wasFullScreen = mc.isFullScreen();
+//
+//        if (this.wasFullScreen) {
+//            mc.toggleFullscreen();
+//        }
+//
+//        DisplayUtil.toggleBorderlessFS();
     }
 
     @Override
     public void onDisable() {
-        DisplayUtil.toggleBorderlessFS();
-
-        if (this.wasFullScreen) {
-            this.mc.toggleFullscreen();
-        }
+//        DisplayUtil.toggleBorderlessFS();
+//
+//        if (this.wasFullScreen) {
+//            this.mc.toggleFullscreen();
+//        }
     }
 }
