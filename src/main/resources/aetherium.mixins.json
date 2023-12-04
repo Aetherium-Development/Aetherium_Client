@@ -44,7 +44,6 @@
     "client.renderer.ItemRendererMixin",
     "client.renderer.entity.layers.LayerArmorBaseMixin",
     "client.renderer.tileentity.BlockEntityRenderDispatcherMixin",
-    "client.resources.AbstractResourcePackMixin",
     "client.settings.KeyBindingAccessor",
     "client.shader.IShaderGroupMixin"
   ],

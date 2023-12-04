@@ -94,7 +94,7 @@ public class AccountManager {
                     SessionChanger.getInstance().setUserMicrosoft(previous.getRefreshToken(), previous.getUsername());
                 }
             }
-        } catch (IOException ex) {
+        } catch (Exception ex) {
             ex.printStackTrace();
         }
     }

@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import scala.tools.asm.Opcodes;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -39,6 +40,14 @@ import java.io.InputStream;
  */
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
+
+    @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;
+    @Shadow private boolean fullscreen;
+
+    @Shadow public GameSettings gameSettings;
+    @Shadow
+    public int leftClickCounter;
+
     @Inject(method = "<init>", at = @At("RETURN"))
     public void init$RETURN(GameConfiguration config, CallbackInfo ci) {
         DisplayUtil.tempDisplayHeight = config.displayInfo.height;
@@ -66,9 +75,6 @@ public abstract class MinecraftMixin {
             AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
         }
     }
-
-    @Shadow
-    public int leftClickCounter;
 
     @Inject(method = "clickMouse", at=@At("HEAD"))
     public void clickMouse(CallbackInfo info) {
@@ -119,32 +125,6 @@ public abstract class MinecraftMixin {
         }
     }
 
-    @Shadow @Final private DefaultResourcePack mcDefaultResourcePack;
-
-    @Shadow private boolean fullscreen;
-
-    @Shadow public GameSettings gameSettings;
-
-    @Shadow public int displayWidth;
-
-    @Shadow public int displayHeight;
-
-    @Shadow protected abstract void updateDisplayMode() throws LWJGLException;
-
-    @Shadow private int tempDisplayWidth;
-
-    @Shadow private int tempDisplayHeight;
-
-    @Shadow public GuiScreen currentScreen;
-
-    @Shadow protected abstract void resize(int p_71370_0_, int width);
-
-    @Shadow protected abstract void updateFramebufferSize();
-
-    @Shadow public abstract void updateDisplay();
-
-    @Shadow @Final private static Logger logger;
-
     @Redirect(method = "runTick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;getEventDWheel()I"))
     public int onScroll() {
         int dWheel = Mouse.getEventDWheel();
@@ -152,6 +132,11 @@ public abstract class MinecraftMixin {
         AetheriumClient.getInstance().getEventManager().post(scrollEvent);
         if(dWheel != 0) { if(scrollEvent.isCanceled()) { dWheel = 0; } }
         return dWheel;
+    }
+
+    @Inject(method = "toggleFullscreen", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;fullscreen:Z", opcode = Opcodes.PUTFIELD, ordinal = 0, shift = At.Shift.BY, by = 1))
+    public void mc175431(CallbackInfo ci) {
+        this.gameSettings.saveOptions();
     }
 
     @ModifyVariable(
