@@ -39,8 +39,10 @@ public class ItemRendererMixin_FireRendering {
             return;
         }
 
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(0f, AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).fireOverlayHeight.getValue(), 0f);
+        if(AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).isEnabled()) {
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(0f, AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).fireOverlayHeight.getValue(), 0f);
+        }
     }
 
     @Inject(method = "renderFireInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V", shift = At.Shift.AFTER))
@@ -61,7 +63,7 @@ public class ItemRendererMixin_FireRendering {
     }
 
     private float patcher$getFireOpacity() {
-        float fireOpacity = AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).fireOverlayOpacity.getValue();
+        float fireOpacity = AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).isEnabled() ? AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).fireOverlayOpacity.getValue() : 1f;
         if (AetheriumClient.getInstance().getModuleManager().getModule(FireOverlayModule.class).hideOverlay.getValue() && mc.thePlayer.isPotionActive(Potion.fireResistance)) {
             int duration = mc.thePlayer.getActivePotionEffect(Potion.fireResistance).getDuration();
             fireOpacity *= duration > 100 ? 0.0F : 0.5F - MathHelper.sin(((float)duration - this.patcher$partialTicksCopy) * (float)Math.PI * 0.2F) * 0.5F;

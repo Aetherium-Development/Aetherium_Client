@@ -7,6 +7,8 @@ import club.aetherium.client.events.Blur2D;
 import club.aetherium.client.events.Render2D;
 import club.aetherium.client.modules.player.NoPumpkinModule;
 import net.minecraft.client.gui.GuiIngame;
+import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.scoreboard.ScoreObjective;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -49,6 +51,14 @@ public abstract class GuiIngameMixin {
 
     @Shadow
     public abstract boolean showCrosshair();
+
+
+    @Inject(method = "renderScoreboard", at = @At("HEAD"), cancellable = true)
+    private void renderScoreboard(ScoreObjective objective, ScaledResolution scaledRes, CallbackInfo ci) {
+        Render2D.ScoreBoard event = new Render2D.ScoreBoard(objective);
+        AetheriumClient.getInstance().getEventManager().post(event);
+        ci.cancel();
+    }
 
     @Redirect(method = "renderGameOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiIngame;showCrosshair()Z"))
     public boolean preRenderCrosshair(GuiIngame guiIngame) {

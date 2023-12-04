@@ -3,6 +3,7 @@ package club.aetherium.client.events;
 import club.aetherium.api.event.Event;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.minecraft.scoreboard.ScoreObjective;
 
 /**
  * @author refactoring
@@ -16,5 +17,10 @@ public class Render2D extends Event {
     }
 
     public static class Crosshair extends Event {
+    }
+
+    @Getter @AllArgsConstructor
+    public static class ScoreBoard extends Event {
+        private final ScoreObjective objective;
     }
 }

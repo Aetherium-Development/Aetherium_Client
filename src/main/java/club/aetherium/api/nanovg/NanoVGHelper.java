@@ -7,6 +7,8 @@ import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.io.IOUtil;
 import club.aetherium.client.AetheriumClient;
 import lombok.Getter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
 import org.lwjgl.nanovg.NVGPaint;
@@ -68,6 +70,7 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+
     public void drawRoundedRect(float x, float y, float w, float h, float r, Color color) {
         NanoVG.nvgBeginPath(vg);
         NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
@@ -87,6 +90,24 @@ public class NanoVGHelper {
     public void drawRect(float x, float y, float w, float h, int color) {
         NanoVG.nvgBeginPath(vg);
         NanoVG.nvgRect(vg, x, y, w, h);
+        NanoVG.nvgFillColor(vg, color(new Color(color, true)));
+        NanoVG.nvgFill(vg);
+    }
+
+
+    public void sdrawRoundedRect(float x, float y, float w, float h, float r, int color) {
+        ScaledResolution res = new ScaledResolution(Minecraft.getMinecraft());
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x * res.getScaleFactor(), y * res.getScaleFactor(), w * res.getScaleFactor(), h * res.getScaleFactor(), r * res.getScaleFactor());
+        NanoVG.nvgFillColor(vg, color(new Color(color, true)));
+        NanoVG.nvgFill(vg);
+    }
+
+
+    public void sdrawRect(float x, float y, float w, float h, int color) {
+        ScaledResolution res = new ScaledResolution(Minecraft.getMinecraft());
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRect(vg, x * res.getScaleFactor(), y * res.getScaleFactor(), w * res.getScaleFactor(), h * res.getScaleFactor());
         NanoVG.nvgFillColor(vg, color(new Color(color, true)));
         NanoVG.nvgFill(vg);
     }
@@ -260,6 +281,22 @@ public class NanoVGHelper {
     }
 
     public void drawString(ResourceLocation font, String text, float x, float y, float size, int alignment, Color color) {
+        if(!fonts.containsKey(font.getResourcePath())) {
+            try {
+                initFont(font);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        NanoVG.nvgTextAlign(vg, alignment);
+        NanoVG.nvgFontFace(vg, font.getResourcePath());
+        NanoVG.nvgFontSize(vg, size);
+        NanoVG.nvgFillColor(vg, color(color));
+        NanoVG.nvgText(vg, x, y, text);
+    }
+
+
+    public void sdrawString(ResourceLocation font, String text, float x, float y, float size, int alignment, Color color) {
         if(!fonts.containsKey(font.getResourcePath())) {
             try {
                 initFont(font);

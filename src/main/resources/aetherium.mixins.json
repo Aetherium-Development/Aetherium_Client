@@ -32,7 +32,6 @@
     "client.network.NetHandlerPlayClientMixin_ResourceExploitFIx",
     "client.particle.EntityFXMixin",
     "client.renderer.EntityRendererMixin",
-    "client.renderer.EntityRendererMixin_ParallaxFix",
     "client.renderer.IEntityRendererMixin",
     "client.renderer.ItemRendererMixin",
     "client.renderer.ItemRendererMixin_FireRendering",
