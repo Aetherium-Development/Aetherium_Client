@@ -25,10 +25,10 @@ public abstract class AbstractClientPlayerMixin {
         NetworkPlayerInfo networkPlayerInfo = this.getPlayerInfo();
 
         if (networkPlayerInfo != null) {
-            if(AetheriumClient.getInstance().getSocketClient().getUserCapeList().containsKey(networkPlayerInfo.getGameProfile().getName())) {
-                String cape = AetheriumClient.getInstance().getSocketClient().getUserCapeList().get(networkPlayerInfo.getGameProfile().getName());
-                cir.setReturnValue(new ResourceLocation("aetherium/capes/" + cape + ".png"));
-            }
+//            if(AetheriumClient.getInstance().getSocketClient().getUserCapeList().containsKey(networkPlayerInfo.getGameProfile().getName())) {
+//                String cape = AetheriumClient.getInstance().getSocketClient().getUserCapeList().get(networkPlayerInfo.getGameProfile().getName());
+//                cir.setReturnValue(new ResourceLocation("aetherium/capes/" + cape + ".png"));
+//            }
         }
     }
 }

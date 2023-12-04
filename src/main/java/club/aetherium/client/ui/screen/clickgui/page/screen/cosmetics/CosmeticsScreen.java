@@ -41,25 +41,25 @@ public class CosmeticsScreen extends UIScreen {
         if(selectedCosmetic.equals("Cape")) {
             cosmeticElements.add(new CosmeticElement("Cape", "", window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), true));
             mp += 100f;
-            for(String cape : AetheriumClient.getInstance().getSocketClient().getSelfCapeList()) {
-                cosmeticElements.add(new CosmeticElement("Cape", cape, window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
-                mp += 100f;
-            }
+//            for(String cape : AetheriumClient.getInstance().getSocketClient().getSelfCapeList()) {
+//                cosmeticElements.add(new CosmeticElement("Cape", cape, window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
+//                mp += 100f;
+//            }
         }
         else if(selectedCosmetic.equals("Bandana")) {
             cosmeticElements.add(new CosmeticElement("Bandana", "", window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), true));
             mp += 100f;
-            for(String bandana : AetheriumClient.getInstance().getSocketClient().getSelfBandanaList()) {
-                cosmeticElements.add(new CosmeticElement("Bandana", bandana, window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
-                mp += 100f;
-            }
+//            for(String bandana : AetheriumClient.getInstance().getSocketClient().getSelfBandanaList()) {
+//                cosmeticElements.add(new CosmeticElement("Bandana", bandana, window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
+//                mp += 100f;
+//            }
         }
         else if(selectedCosmetic.equals("Bunny Ears")) {
             cosmeticElements.add(new CosmeticElement("Bunny Ears", "", window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), true));
             mp += 100f;
-            if(AetheriumClient.getInstance().getSocketClient().isBunnyEars()) {
-                cosmeticElements.add(new CosmeticElement("Bunny Ears", "default", window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
-            }
+//            if(AetheriumClient.getInstance().getSocketClient().isBunnyEars()) {
+//                cosmeticElements.add(new CosmeticElement("Bunny Ears", "default", window.getX() + 80 + mp, window.getY() + 120f + multiplier.get(), false));
+//            }
         }
 
         if (wheel < 0) {

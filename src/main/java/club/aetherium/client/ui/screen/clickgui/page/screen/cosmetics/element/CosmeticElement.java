@@ -7,10 +7,6 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
-import club.aetherium.socket.packet.impl.clienttoserver.EquipBandanaPacket;
-import club.aetherium.socket.packet.impl.clienttoserver.EquipBunnyEarsPacket;
-import club.aetherium.socket.packet.impl.clienttoserver.EquipCapePacket;
-import club.aetherium.socket.packet.impl.clienttoserver.UserInfoPacket;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
@@ -60,13 +56,13 @@ public class CosmeticElement extends UIElement {
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
         if(mouseX > x && mouseY > y && mouseX < x + width && mouseY < y + height) {
-            if(cosmetic.equals("Cape"))
-                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipCapePacket(texture));
-            else if(cosmetic.equals("Bandana"))
-                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipBandanaPacket(texture));
-            else if(cosmetic.equals("Bunny Ears"))
-                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipBunnyEarsPacket(!texture.equals("")));
-            AetheriumClient.getInstance().getSocketClient().sendPacket(new UserInfoPacket(mc.getSession().getProfile().getName()));
+//            if(cosmetic.equals("Cape"))
+//                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipCapePacket(texture));
+//            else if(cosmetic.equals("Bandana"))
+//                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipBandanaPacket(texture));
+//            else if(cosmetic.equals("Bunny Ears"))
+//                AetheriumClient.getInstance().getSocketClient().sendPacket(new EquipBunnyEarsPacket(!texture.equals("")));
+//            AetheriumClient.getInstance().getSocketClient().sendPacket(new UserInfoPacket(mc.getSession().getProfile().getName()));
         }
     }
 

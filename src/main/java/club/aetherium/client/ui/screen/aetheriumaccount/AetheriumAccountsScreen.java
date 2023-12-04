@@ -13,7 +13,6 @@ import club.aetherium.client.ui.screen.account.AccountScreenType;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
-import club.aetherium.socket.packet.impl.clienttoserver.LoginPacket;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
@@ -87,7 +86,7 @@ public class AetheriumAccountsScreen extends UIScreen {
             if(username.actualText.length() >= 3 && username.actualText.length() <= 15 && password.actualText.length() >= 3 && password.actualText.length() <= 15) {
                 if(isAlphanumeric(username.actualText) && isAlphanumeric(password.actualText)) {
                     System.out.println(username.actualText + ":" + password.actualText);
-                    AetheriumClient.getInstance().getSocketClient().sendPacket(new LoginPacket(username.actualText, CipherUtil.encrypt(password.actualText, AetheriumClient.getInstance().getSocketClient().getOutPublicKey())));
+//                    AetheriumClient.getInstance().getSocketClient().sendPacket(new LoginPacket(username.actualText, CipherUtil.encrypt(password.actualText, AetheriumClient.getInstance().getSocketClient().getOutPublicKey())));
                 }
             }
         }

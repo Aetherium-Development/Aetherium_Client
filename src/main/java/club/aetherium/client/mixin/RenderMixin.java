@@ -66,6 +66,29 @@ public abstract class RenderMixin<T extends Entity> {
             WorldRenderer worldrenderer = tessellator.getWorldRenderer();
             int i = 0;
 
+            if(entityIn instanceof AbstractClientPlayer) {
+                AbstractClientPlayer player = (AbstractClientPlayer) entityIn;
+//                if(AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
+//                    if(AetheriumClient.getInstance().getSocketClient().getUserRankList().containsKey(player.getGameProfile().getName())){
+//                        int rank = AetheriumClient.getInstance().getSocketClient().getUserRankList().get(player.getGameProfile().getName());
+//                        if(rank < 6) {
+//                            Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/" + rank + ".png"));
+//                            Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
+//                        }
+//                        else {
+//                            if(AetheriumClient.getInstance().getSocketClient().getUserPlusList().contains(player.getGameProfile().getName())) {
+//                                Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/plus.png"));
+//                                Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
+//                            }
+//                            else {
+//                                Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/6.png"));
+//                                Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
+//                            }
+//                        }
+//                    }
+//                }
+            }
+
             if (str.equals("deadmau5"))
             {
                 i = -10;

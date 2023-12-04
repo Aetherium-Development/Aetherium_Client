@@ -22,7 +22,9 @@ import club.aetherium.client.mixin.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
-import club.aetherium.socket.SocketClient;
+import club.aetherium.socket.Server;
+import club.aetherium.socket.SocketConnection;
+import club.aetherium.socket.packet.impl.client.TestPacket;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import de.labystudio.spotifyapi.SpotifyAPI;
@@ -53,7 +55,6 @@ import java.util.Date;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
     private club.aetherium.api.cosmetics.CosmeticsManager cosmeticsManager;
-    private SocketClient socketClient;
     private Date startTime;
     private SpotifyAPI spotify = SpotifyAPIFactory.create();
     private OBJLoader objLoader;
@@ -69,6 +70,7 @@ import java.util.Date;
 
     private AetherSettings settings;
 
+    private final SocketConnection connection = new SocketConnection(Server.LOCAL);
 
     /**
      * Starts the client.
@@ -101,14 +103,14 @@ import java.util.Date;
         Logger.info("Starting up....");
         NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
 
-        this.socketClient = new SocketClient();
-
         this.cosmeticsManager = new club.aetherium.api.cosmetics.CosmeticsManager();
         this.cosmeticsManager.register(new CosmeticBandanna());
 
+
         try {
             Logger.info("Connecting to Services");
-            this.socketClient.connect();
+            this.connection.connect();
+            this.connection.sendPacket(new TestPacket("this is a test!"));
         }
         catch(Exception e){
             Logger.info("Connection failed: " + e.getMessage());

@@ -8,7 +8,6 @@ import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.IMinecraftMixin;
-import club.aetherium.socket.packet.impl.clienttoserver.UpdateInfoPacket;
 import com.mojang.authlib.Agent;
 import com.mojang.authlib.AuthenticationService;
 import com.mojang.authlib.UserAuthentication;
@@ -53,9 +52,9 @@ public class SessionChanger {
         this.auth.logOut();
         Session session = new Session(username, username, "0", "legacy");
         setSession(session);
-        if (AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
-            AetheriumClient.getInstance().getSocketClient().sendPacket(new UpdateInfoPacket(username));
-        }
+//        if (AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
+//            AetheriumClient.getInstance().getSocketClient().sendPacket(new UpdateInfoPacket(username));
+//        }
     }
 
     public String setUserMicrosoft(String refreshToken, String username) {

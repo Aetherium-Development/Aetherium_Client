@@ -21,19 +21,19 @@ public abstract class CosmeticsHandler {
     public abstract void render(Entity entityIn, ModelRenderer modelRenderer, float pTicks);
 
     public boolean canUserWearCosmetic(EntityPlayer user) {
-        if(this instanceof CosmeticBandana) {
-            return AetheriumClient.getInstance().getSocketClient().getUserBandanaList().containsKey(user.getGameProfile().getName());
-        }
-        else if(this instanceof CosmeticBunnyEars) {
-            return AetheriumClient.getInstance().getSocketClient().getUserBunnyEarsList().contains(user.getGameProfile().getName());
-        }
+//        if(this instanceof CosmeticBandana) {
+//            return AetheriumClient.getInstance().getSocketClient().getUserBandanaList().containsKey(user.getGameProfile().getName());
+//        }
+//        else if(this instanceof CosmeticBunnyEars) {
+//            return AetheriumClient.getInstance().getSocketClient().getUserBunnyEarsList().contains(user.getGameProfile().getName());
+//        }
         return false;
     }
 
     public String getTexture(EntityPlayer user) {
-        if(this instanceof CosmeticBandana) {
-            return AetheriumClient.getInstance().getSocketClient().getUserBandanaList().get(user.getGameProfile().getName());
-        }
+//        if(this instanceof CosmeticBandana) {
+//            return AetheriumClient.getInstance().getSocketClient().getUserBandanaList().get(user.getGameProfile().getName());
+//        }
         return "";
     }
 
