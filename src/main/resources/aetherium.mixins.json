@@ -35,6 +35,7 @@
     "client.renderer.EntityRendererMixin_ParallaxFix",
     "client.renderer.IEntityRendererMixin",
     "client.renderer.ItemRendererMixin",
+    "client.renderer.ItemRendererMixin_FireRendering",
     "client.renderer.RenderGlobalMixin",
     "client.renderer.entity.RenderEntityItemMixin",
     "client.renderer.entity.RendererLivingEntityMixin",
