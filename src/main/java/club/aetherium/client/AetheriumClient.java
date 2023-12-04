@@ -30,6 +30,7 @@ import com.google.common.eventbus.Subscribe;
 import de.labystudio.spotifyapi.SpotifyAPI;
 import de.labystudio.spotifyapi.SpotifyAPIFactory;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
@@ -61,6 +62,7 @@ import java.util.Date;
 
     // Other
     private DiscordIPC discordIPC;
+    @Setter private boolean hasSentNoServicesNotification = false;
 
     // Keybindings
     public static KeyBinding modMenu = new KeyBinding("Mod Menu", Keyboard.KEY_RSHIFT, "Aetherium Client");
@@ -97,6 +99,7 @@ import java.util.Date;
         settings.addSetting(new BooleanSetting("Don't render armor stands", false));
         settings.addSetting(new BooleanSetting("Don't render invisible players", true));
         settings.addSetting(new BooleanSetting("Disable Skulls", false));
+        settings.addSetting(new BooleanSetting("Downscale Textures", false));
 
         Display.setTitle("Aetherium Client v" + this.getVersion());
 

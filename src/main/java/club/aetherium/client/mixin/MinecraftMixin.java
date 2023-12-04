@@ -15,6 +15,7 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.ResourceLocation;
 import org.apache.logging.log4j.Logger;
 import org.lwjgl.LWJGLException;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
@@ -92,6 +93,30 @@ public abstract class MinecraftMixin {
         if (!this.fullscreen) {
             Display.setResizable(false);
             Display.setResizable(true);
+        }
+    }
+
+    @Inject(method = "setIngameFocus", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/MouseHelper;grabMouseCursor()V"))
+    private void legacy$makeKeysReRegister(CallbackInfo ci) {
+        if (!Minecraft.isRunningOnMac) {
+            legacy$updateKeyBindState();
+        }
+    }
+
+    @Redirect(
+            method = "loadWorld(Lnet/minecraft/client/multiplayer/WorldClient;Ljava/lang/String;)V",
+            at = @At(value = "INVOKE", target = "Ljava/lang/System;gc()V")
+    )
+    private void legacy$fastWorldSwapping() {
+        System.gc();
+    }
+
+    private void legacy$updateKeyBindState() {
+        for (KeyBinding keybinding : KeyBindingAccessor.getKeybindArray()) {
+            try {
+                final int keyCode = keybinding.getKeyCode();
+                KeyBinding.setKeyBindState(keyCode, keyCode < 256 && Keyboard.isKeyDown(keyCode));
+            } catch (IndexOutOfBoundsException ignored) {}
         }
     }
 

@@ -1,6 +1,8 @@
 package club.aetherium.client.ui.screen;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
@@ -111,6 +113,12 @@ public class MainMenu extends UIScreen {
         if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
+
+        if(AetheriumClient.getInstance() != null && !AetheriumClient.getInstance().isHasSentNoServicesNotification() && AetheriumClient.getInstance().getConnection().isOpen()) {
+            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Failed to connect to services.", "Some features may not be available."));
+            AetheriumClient.getInstance().setHasSentNoServicesNotification(true);
+        }
+
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);

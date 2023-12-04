@@ -106,6 +106,9 @@ public class ScreenShotHelperMixin {
      * Saves a screenshot in the game directory with the given file name (or null to
      * generate a time-stamped name). Args: gameDirectory, fileName,
      * requestedWidthInPixels, requestedHeightInPixels, frameBuffer
+     *
+     * @author refactoring
+     * @reason better screenshots
      */
     @Overwrite
     public static IChatComponent saveScreenshot(File gameDirectory, String screenshotName, int width, int height,

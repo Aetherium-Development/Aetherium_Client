@@ -6,16 +6,12 @@ import java.util.concurrent.ExecutionException;
 
 import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
-import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.IMinecraftMixin;
 import com.mojang.authlib.Agent;
 import com.mojang.authlib.AuthenticationService;
 import com.mojang.authlib.UserAuthentication;
 import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
-import fr.litarvan.openauth.microsoft.MicrosoftAuthResult;
-import fr.litarvan.openauth.microsoft.MicrosoftAuthenticationException;
 import fr.litarvan.openauth.microsoft.MicrosoftAuthenticator;
-import fr.litarvan.openauth.microsoft.model.response.MinecraftProfile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Session;
 
@@ -52,9 +48,6 @@ public class SessionChanger {
         this.auth.logOut();
         Session session = new Session(username, username, "0", "legacy");
         setSession(session);
-//        if (AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
-//            AetheriumClient.getInstance().getSocketClient().sendPacket(new UpdateInfoPacket(username));
-//        }
     }
 
     public String setUserMicrosoft(String refreshToken, String username) {

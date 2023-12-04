@@ -1,5 +1,6 @@
 package club.aetherium.api.util.impl.mc;
 
+import club.aetherium.api.util.impl.general.SessionChanger;
 import club.aetherium.client.mixin.IMinecraftMixin;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -350,7 +351,7 @@ public class MicrosoftAuthUtil extends JFrame {
             this.username = displayname;
             Session session = new Session(displayname, uuid, mcAccessToken, "mojang");
             MSAuthResult result = new MSAuthResult(refreshToken, username);
-            ((IMinecraftMixin)Minecraft.getMinecraft()).setSession(session);
+            SessionChanger.getInstance().setSession(session);
             this.future.complete(result);
             completed = true;
         }

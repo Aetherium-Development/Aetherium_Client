@@ -4,14 +4,17 @@
   "package": "club.aetherium.client.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "EntitySheepMixin",
     "NanoVGGLConfigMixin",
     "WindowsDisplayMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin",
+    "AbstractResourcePackMixin",
     "BlockEntityRenderDispatcherMixin",
     "CullableMixin",
     "DebugHudMixin",
+    "EntityFXMixin",
     "EntityPlayerMixin",
     "EntityRendererMixin",
     "GuiChatMixin",
@@ -25,9 +28,12 @@
     "IMinecraftMixin",
     "IShaderGroupMixin",
     "ItemRendererMixin",
+    "KeyBindingAccessor",
     "LayerArmorBaseMixin",
+    "LoadingScreenRendererMixin",
     "MinecraftMixin",
     "ModelPlayerMixin",
+    "ModelRendererMixin",
     "NetHandlerPlayClientMixin",
     "RenderEntityItemMixin",
     "RendererLivingEntityMixin",
@@ -38,6 +44,7 @@
     "RenderTNTPrimedMixin",
     "ScreenShotHelperMixin",
     "TileEntitySkullRendererMixin",
+    "WorldClientMixin",
     "WorldInfoMixin"
   ],
   "injectors": {
