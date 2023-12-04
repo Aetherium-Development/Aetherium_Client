@@ -2,6 +2,9 @@ package club.aetherium.client.mixin;
 
 import club.aetherium.api.cosmetic.CosmeticsHandler;
 import club.aetherium.api.cosmetic.CosmeticsManager;
+import club.aetherium.api.cosmetics.Cosmetic;
+import club.aetherium.api.cosmetics.CosmeticType;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.player.wings.ModelWing;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
@@ -27,18 +30,10 @@ public class ModelPlayerMixin extends ModelBiped {
             wing.renderWing((AbstractClientPlayer) entityIn);
         }
 
-        if (entityIn.getName().equals("refactoring")) {
-            for (CosmeticsHandler handler : CosmeticsManager.cosmetics) {
-                if (handler.getType() == CosmeticsHandler.CosmeticsType.HAT) {
-                    if(handler.canUserWearCosmetic((EntityPlayer) entityIn)) {
-                        handler.render(entityIn, this.bipedHead);
-                        handler.render(entityIn, this.bipedHead, p_78088_2_);
-                    }
-                } else if (handler.getType() == CosmeticsHandler.CosmeticsType.BODY) {
-                    if(handler.canUserWearCosmetic((EntityPlayer) entityIn)) {
-                        handler.render(entityIn, this.bipedBody);
-                        handler.render(entityIn, this.bipedBody, p_78088_2_);
-                    }
+        if(entityIn instanceof EntityPlayer) {
+            for (Cosmetic handler : AetheriumClient.getInstance().getCosmeticsManager().getCosmetics()) {
+                if(handler.getType().equals(CosmeticType.BANDANNA)) {
+                    handler.render((EntityPlayer) entityIn, this.bipedHead);
                 }
             }
         }

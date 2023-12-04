@@ -83,7 +83,8 @@ public class PasswordBoxElement extends UIElement {
                 rendering  = rendering.substring(0, caretPos);
             } else if(GuiScreen.isKeyComboCtrlV(keyCode)) {
                 actualText = actualText.substring(0, caretPos) + GuiScreen.getClipboardString();
-                rendering = rendering.substring(0, caretPos) + "*";
+                String str = "*";
+                rendering = rendering + new String(new char[GuiScreen.getClipboardString().length()]).replace("\0", str);
                 caretPos += GuiScreen.getClipboardString().length();
             } else {
                 char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_&".toCharArray();

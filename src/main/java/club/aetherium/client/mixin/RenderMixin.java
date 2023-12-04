@@ -1,5 +1,6 @@
 package club.aetherium.client.mixin;
 
+import club.aetherium.api.util.impl.render.TagRenderer;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.player.DamageIndicatorModule;
 import net.minecraft.client.Minecraft;
@@ -65,29 +66,6 @@ public abstract class RenderMixin<T extends Entity> {
             WorldRenderer worldrenderer = tessellator.getWorldRenderer();
             int i = 0;
 
-            if(entityIn instanceof AbstractClientPlayer) {
-                AbstractClientPlayer player = (AbstractClientPlayer) entityIn;
-                if(AetheriumClient.getInstance().getSocketClient().isLoggedIn()) {
-                    if(AetheriumClient.getInstance().getSocketClient().getUserRankList().containsKey(player.getGameProfile().getName())){
-                        int rank = AetheriumClient.getInstance().getSocketClient().getUserRankList().get(player.getGameProfile().getName());
-                        if(rank < 6) {
-                            Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/" + rank + ".png"));
-                            Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
-                        }
-                        else {
-                            if(AetheriumClient.getInstance().getSocketClient().getUserPlusList().contains(player.getGameProfile().getName())) {
-                                Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/plus.png"));
-                                Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
-                            }
-                            else {
-                                Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("aetherium/tag/6.png"));
-                                Gui.drawModalRectWithCustomSizedTexture(-fontrenderer.getStringWidth(entityIn.getDisplayName().getFormattedText()) / 2 - 12, -2, 10, 10, 10, 10, 10, 10);
-                            }
-                        }
-                    }
-                }
-            }
-
             if (str.equals("deadmau5"))
             {
                 i = -10;
@@ -96,12 +74,15 @@ public abstract class RenderMixin<T extends Entity> {
             int j = fontrenderer.getStringWidth(str) / 2;
             GlStateManager.disableTexture2D();
             worldrenderer.begin(7, DefaultVertexFormats.POSITION_COLOR);
-            worldrenderer.pos((double)(-j - 1), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
-            worldrenderer.pos((double)(-j - 1), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
+            worldrenderer.pos((double)(-j - 12), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
+            worldrenderer.pos((double)(-j - 12), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             worldrenderer.pos((double)(j + 1), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             worldrenderer.pos((double)(j + 1), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             tessellator.draw();
             GlStateManager.enableTexture2D();
+            if(entityIn instanceof Entity) {
+                TagRenderer.renderTag((Entity)entityIn, fontrenderer);
+            }
             fontrenderer.drawString(str, -fontrenderer.getStringWidth(str) / 2, i, 553648127);
             GlStateManager.enableDepth();
             GlStateManager.depthMask(true);

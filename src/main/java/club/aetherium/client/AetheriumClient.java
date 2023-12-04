@@ -6,6 +6,7 @@ import club.aetherium.api.cosmetic.impl.CosmeticBandana;
 import club.aetherium.api.cosmetic.impl.CosmeticBunnyEars;
 import club.aetherium.api.cosmetic.impl.CosmeticBunnyHat;
 import club.aetherium.api.cosmetic.loader.OBJLoader;
+import club.aetherium.api.cosmetics.impl.CosmeticBandanna;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.profile.ProfileManager;
@@ -27,6 +28,7 @@ import com.google.common.eventbus.Subscribe;
 import de.labystudio.spotifyapi.SpotifyAPI;
 import de.labystudio.spotifyapi.SpotifyAPIFactory;
 import lombok.Getter;
+import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
@@ -50,6 +52,7 @@ import java.util.Date;
     private ProfileManager profileManager;
     private AccountManager accountManager;
     private NotificationManager notificationManager;
+    private club.aetherium.api.cosmetics.CosmeticsManager cosmeticsManager;
     private SocketClient socketClient;
     private Date startTime;
     private SpotifyAPI spotify = SpotifyAPIFactory.create();
@@ -72,6 +75,7 @@ import java.util.Date;
      *
      * @see MinecraftMixin
      */
+    @SneakyThrows
     public void start() {
         instance = this;
 
@@ -99,9 +103,8 @@ import java.util.Date;
 
         this.socketClient = new SocketClient();
 
-//        CosmeticsManager.registerCosmetics(new CosmeticBunnyEars());
-        CosmeticsManager.registerCosmetics(new CosmeticBandana());
-//        CosmeticsManager.registerCosmetics(new CosmeticBunnyHat());
+        this.cosmeticsManager = new club.aetherium.api.cosmetics.CosmeticsManager();
+        this.cosmeticsManager.register(new CosmeticBandanna());
 
         try {
             Logger.info("Connecting to Services");
