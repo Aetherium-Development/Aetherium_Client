@@ -2,11 +2,10 @@ package club.aetherium.api.util.impl.mc;
 
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.Tick;
-import club.aetherium.client.mixin.IGuiIngameMixin;
+import club.aetherium.client.mixin.client.gui.IGuiIngameMixin;
 import club.aetherium.client.ui.screen.BetterChatScreen;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiIngame;
 
 /**
  * @author refactoring

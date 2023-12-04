@@ -1,10 +1,6 @@
 package club.aetherium.client;
 
 import club.aetherium.api.account.AccountManager;
-import club.aetherium.api.cosmetic.CosmeticsManager;
-import club.aetherium.api.cosmetic.impl.CosmeticBandana;
-import club.aetherium.api.cosmetic.impl.CosmeticBunnyEars;
-import club.aetherium.api.cosmetic.impl.CosmeticBunnyHat;
 import club.aetherium.api.cosmetic.loader.OBJLoader;
 import club.aetherium.api.cosmetics.impl.CosmeticBandanna;
 import club.aetherium.api.manager.ModuleManager;
@@ -18,7 +14,7 @@ import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
-import club.aetherium.client.mixin.MinecraftMixin;
+import club.aetherium.client.mixin.client.MinecraftMixin;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;

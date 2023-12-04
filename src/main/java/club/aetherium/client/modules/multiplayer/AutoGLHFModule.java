@@ -22,15 +22,13 @@ public class AutoGLHFModule extends Module {
 
     @Subscribe
     public void onChat(PlayerEvent.Chat evt) {
-        if (isEnabled() && Minecraft.getMinecraft().getCurrentServerData() != null && Minecraft.getMinecraft().getCurrentServerData().serverIP != null && System.currentTimeMillis() > this.lastTrigger + 1000L && evt.getMessage().getUnformattedText().contains("The game starts in ") && !evt.getMessage().getUnformattedText().contains(":") && this.shouldSend) {
+        if (isEnabled() && Minecraft.getMinecraft().getCurrentServerData() != null && Minecraft.getMinecraft().getCurrentServerData().serverIP != null && System.currentTimeMillis() > this.lastTrigger + 1000L && evt.getMessage().getUnformattedText().contains("The game starts in ") && !evt.getMessage().getUnformattedText().contains(":")) {
             final int timeLeft = Integer.parseInt(evt.getMessage().getUnformattedText().replaceAll("\\D+", ""));
             if (timeLeft <= 10) {
-                this.shouldSend = false;
                 final Timer t = new Timer((timeLeft + 1) * 1000, event -> {
-                    Minecraft.getMinecraft().thePlayer.sendChatMessage("/achat GL HF!");
-                    Minecraft.getMinecraft().ingameGUI.getChatGUI().addToSentMessages("/achat GL HF!");
+                    Minecraft.getMinecraft().thePlayer.sendChatMessage("/achat GLHF");
+                    Minecraft.getMinecraft().ingameGUI.getChatGUI().addToSentMessages("/achat GLHF");
                     this.lastTrigger = System.currentTimeMillis();
-                    this.shouldSend = true;
                 });
                 t.setRepeats(false);
                 t.start();

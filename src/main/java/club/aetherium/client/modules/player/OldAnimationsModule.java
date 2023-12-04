@@ -5,7 +5,7 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.client.events.Tick;
-import club.aetherium.client.mixin.IEntityLivingBaseMixin;
+import club.aetherium.client.mixin.client.entity.IEntityLivingBaseMixin;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.renderer.GlStateManager;

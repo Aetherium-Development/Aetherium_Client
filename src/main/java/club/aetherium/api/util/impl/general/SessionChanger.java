@@ -6,7 +6,7 @@ import java.util.concurrent.ExecutionException;
 
 import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
-import club.aetherium.client.mixin.IMinecraftMixin;
+import club.aetherium.client.mixin.client.IMinecraftMixin;
 import com.mojang.authlib.Agent;
 import com.mojang.authlib.AuthenticationService;
 import com.mojang.authlib.UserAuthentication;

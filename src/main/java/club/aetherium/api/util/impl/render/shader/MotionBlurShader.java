@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import club.aetherium.api.util.Utility;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.mixin.IShaderGroupMixin;
+import club.aetherium.client.mixin.client.shader.IShaderGroupMixin;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;

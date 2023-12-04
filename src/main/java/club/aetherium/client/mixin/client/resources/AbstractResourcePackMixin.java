@@ -1,0 +1,48 @@
+package club.aetherium.client.mixin.client.resources;
+
+import club.aetherium.client.AetheriumClient;
+import net.minecraft.client.renderer.texture.TextureUtil;
+import net.minecraft.client.resources.AbstractResourcePack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+
+/**
+ * @author refactoring
+ */
+@Mixin(AbstractResourcePack.class)
+public abstract class AbstractResourcePackMixin {
+    @Shadow
+    protected abstract InputStream getInputStreamByName(String name) throws IOException;
+
+    @Inject(method = "getPackImage", at = @At("HEAD"), cancellable = true)
+    private void legacy$downscalePackImage(CallbackInfoReturnable<BufferedImage> cir) throws IOException {
+        if (!AetheriumClient.getInstance().getSettings().getBooleanSetting("Downscale Textures").getValue()) return;
+
+        BufferedImage image = TextureUtil.readBufferedImage(this.getInputStreamByName("pack.png"));
+        if (image == null) {
+            cir.setReturnValue(null);
+            return;
+        }
+
+        if (image.getWidth() <= 64 && image.getHeight() <= 64) {
+            cir.setReturnValue(image);
+            return;
+        }
+
+        BufferedImage downscaledIcon = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+
+        Graphics g = downscaledIcon.getGraphics();
+        g.drawImage(image, 0, 0, 64, 64, null);
+        g.dispose();
+
+        cir.setReturnValue(downscaledIcon);
+    }
+}

@@ -1,8 +1,7 @@
 package club.aetherium.api.util.impl.render;
 
 import club.aetherium.api.util.Utility;
-import club.aetherium.client.mixin.IMinecraftMixin;
-import net.minecraft.client.Minecraft;
+import club.aetherium.client.mixin.client.IMinecraftMixin;
 import org.apache.logging.log4j.LogManager;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
