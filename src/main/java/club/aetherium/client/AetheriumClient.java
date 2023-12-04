@@ -90,12 +90,12 @@ import java.util.Date;
         opt.add("Gradient");
         opt.add("Vanilla");
         settings.addSetting(new ModeSetting("Mods Design", "Gradient", opt));
-        settings.addSetting(new BooleanSetting("Better GUI", true));
-        settings.addSetting(new BooleanSetting("Show own nametag", true));
+        settings.addSetting(new BooleanSetting("Better GUI", false));
+        settings.addSetting(new BooleanSetting("Show own nametag", false));
         settings.addSetting(new BooleanSetting("Don't render armor stands", false));
         settings.addSetting(new BooleanSetting("Don't render invisible players", true));
-        settings.addSetting(new BooleanSetting("Disable Skulls", false));
-        settings.addSetting(new BooleanSetting("Downscale Textures", false));
+        settings.addSetting(new BooleanSetting("Disable Skulls", true));
+        settings.addSetting(new BooleanSetting("Parallax Fix", false));
 
         Display.setTitle("Aetherium Client v" + this.getVersion());
 
