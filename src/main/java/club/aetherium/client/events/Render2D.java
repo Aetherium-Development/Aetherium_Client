@@ -19,6 +19,9 @@ public class Render2D extends Event {
     public static class Crosshair extends Event {
     }
 
+    public static class Bossbar extends Event {
+    }
+
     @Getter @AllArgsConstructor
     public static class ScoreBoard extends Event {
         private final ScoreObjective objective;

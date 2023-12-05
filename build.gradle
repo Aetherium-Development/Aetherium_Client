@@ -78,15 +78,15 @@ dependencies {
 	impl "com.logisticscraft:occlusionculling:0.0.5-SNAPSHOT"
 	impl 'com.labymedia:ultralight-java-base:0.4.12'
 
-	implementation("org.jetbrains.kotlin:kotlin-stdlib")
-	implementation("org.jetbrains.kotlin:kotlin-stdlib-common")
-	implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7")
-	implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
-	implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
-	implementation("org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.5.1")
-	implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+	impl("org.jetbrains.kotlin:kotlin-stdlib")
+	impl("org.jetbrains.kotlin:kotlin-stdlib-common")
+	impl("org.jetbrains.kotlin:kotlin-stdlib-jdk7")
+	impl("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+	impl("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
+	impl("org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.5.1")
+	impl("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
 
-	implementation("org.java-websocket:Java-WebSocket:1.5.3")
+	impl("org.java-websocket:Java-WebSocket:1.5.3")
 }
 
 processResources {

@@ -75,4 +75,14 @@ public abstract class GuiIngameMixin {
             ci.cancel();
         }
     }
+
+    @Inject(method = "renderBossHealth", at = @At("HEAD"), cancellable = true)
+    public void renderBossHealth(CallbackInfo ci) {
+        Render2D.Bossbar b = new Render2D.Bossbar();
+        AetheriumClient.getInstance().getEventManager().post(b);
+
+        if(b.isCanceled()) {
+            ci.cancel();
+        }
+    }
 }

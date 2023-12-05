@@ -1,6 +1,6 @@
 package club.aetherium.client.mixin;
 
-import club.aetherium.api.util.funcprov.Lwjgl2FunctionProvider;
+import club.aetherium.funcprov.Lwjgl2FunctionProvider;
 import org.lwjgl.system.FunctionProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

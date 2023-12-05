@@ -113,6 +113,8 @@ public class ModuleManager {
         addModule(new MinimapModule());
         addModule(new DamageTintModule());
         addModule(new CompassModule());
+        addModule(new BossbarModule());
+
 
         // How to add modules
         // addModule(new ModuleName());

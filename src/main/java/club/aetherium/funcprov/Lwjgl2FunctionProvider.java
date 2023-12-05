@@ -1,4 +1,4 @@
-package club.aetherium.api.util.funcprov;
+package club.aetherium.funcprov;
 
 import org.lwjgl.opengl.GLContext;
 import org.lwjgl.system.FunctionProvider;
