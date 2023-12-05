@@ -6,7 +6,8 @@
   "mixins": [
     "NanoVGGLConfigMixin",
     "WindowsDisplayMixin",
-    "client.entity.passive.EntitySheepMixin"
+    "client.entity.passive.EntitySheepMixin",
+    "util.MathHelperMixin"
   ],
   "client": [
     "client.IMinecraftMixin",

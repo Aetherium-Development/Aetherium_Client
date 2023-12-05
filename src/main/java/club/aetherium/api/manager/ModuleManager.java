@@ -6,6 +6,7 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.general.*;
 import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
+import club.aetherium.client.modules.hud.minimap.MinimapModule;
 import club.aetherium.client.modules.multiplayer.*;
 import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.player.MenuBlurModule;
@@ -109,6 +110,7 @@ public class ModuleManager {
         addModule(new TargetHUDModule());
         addModule(new WingsModule());
         addModule(new FireOverlayModule());
+        addModule(new MinimapModule());
 
         // How to add modules
         // addModule(new ModuleName());

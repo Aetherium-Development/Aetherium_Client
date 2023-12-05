@@ -20,7 +20,7 @@ import java.awt.*;
  * @author refactoring
  */
 public class ScreenEditHud extends UIScreen {
-    private static final float SNAP_THRESHOLD = 4.0F;
+    private static final float SNAP_THRESHOLD = 8.0F;
     private SimpleAnimation open = new SimpleAnimation(0);
     private SimpleAnimation open1 = new SimpleAnimation(0);
     public static final int HOVER_COLOR = (new Color(232, 0, 255, 200)).getRGB();
@@ -76,11 +76,12 @@ public class ScreenEditHud extends UIScreen {
                 setY = (Display.getHeight() - height - 3);
             }
 
+
             this.dragging.module.getBounding().setX(setX);
             this.dragging.module.getBounding().setY(setY);
 
             for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
-                if (module != this.dragging.module && module.getBounding().getW() != 0 && module.getBounding().getH() != 0) {
+                if (module != this.dragging.module && module.isHud() && module.getBounding().getW() != 0 && module.getBounding().getH() != 0) {
                     float minToMinX = module.getBounding().getX() - dragging.module.getBounding().getX();
                     float maxToMaxX = module.getBounding().getX() + module.getBounding().getW() - (dragging.module.getBounding().getX() + dragging.module.getBounding().getW());
                     float maxToMinX = module.getBounding().getX() + module.getBounding().getW() - dragging.module.getBounding().getX();
