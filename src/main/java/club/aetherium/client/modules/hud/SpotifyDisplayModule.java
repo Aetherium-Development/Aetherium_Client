@@ -3,6 +3,7 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
@@ -91,6 +92,7 @@ public class SpotifyDisplayModule extends Module {
         if(!this.isEnabled()) return;
         if(!spotify.isConnected()) return;
 
+        NanoVGWrapper.startFrame();
         if(spotify.hasTrack()) {
             if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 17, spotify.getTrack().getArtist().toUpperCase()) + 30 > (getBounding().getW() - 110)) {
                 getBounding().setW(110 + NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 17, spotify.getTrack().getArtist().toUpperCase()) + 20);
@@ -109,7 +111,7 @@ public class SpotifyDisplayModule extends Module {
         if (mode.equals("Gradient")) {
             NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
         } else if (mode.equals("Vanilla")) {
-            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 60));
+            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 120));
         }
 
         if(spotify.hasTrack() && !previous.equals(spotify.getTrack().getName())) {
@@ -144,5 +146,6 @@ public class SpotifyDisplayModule extends Module {
                 NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, "Nothing Playing", getBounding().getX() + 85, (getBounding().getY() + getBounding().getH() / 2), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE, Color.WHITE);
             }
         }
+        NanoVGWrapper.endFrame();
     }
 }
