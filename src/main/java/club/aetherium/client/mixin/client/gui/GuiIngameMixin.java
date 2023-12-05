@@ -53,12 +53,14 @@ public abstract class GuiIngameMixin {
     public abstract boolean showCrosshair();
 
 
+    /*
     @Inject(method = "renderScoreboard", at = @At("HEAD"), cancellable = true)
     private void renderScoreboard(ScoreObjective objective, ScaledResolution scaledRes, CallbackInfo ci) {
         Render2D.ScoreBoard event = new Render2D.ScoreBoard(objective);
         AetheriumClient.getInstance().getEventManager().post(event);
         ci.cancel();
     }
+     */
 
     @Redirect(method = "renderGameOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiIngame;showCrosshair()Z"))
     public boolean preRenderCrosshair(GuiIngame guiIngame) {

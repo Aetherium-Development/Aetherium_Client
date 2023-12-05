@@ -1,6 +1,8 @@
 package club.aetherium.client.mixin.client.renderer.entity;
 
 import club.aetherium.api.util.impl.render.TagRenderer;
+import club.aetherium.client.AetheriumClient;
+import de.labystudio.spotifyapi.SpotifyAPI;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.GlStateManager;
@@ -15,6 +17,8 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+
+import java.awt.*;
 
 /**
  * @author refactoring
@@ -86,8 +90,8 @@ public abstract class RenderMixin<T extends Entity> {
             int j = fontrenderer.getStringWidth(str) / 2;
             GlStateManager.disableTexture2D();
             worldrenderer.begin(7, DefaultVertexFormats.POSITION_COLOR);
-            worldrenderer.pos((double)(-j - 12), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
-            worldrenderer.pos((double)(-j - 12), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
+            worldrenderer.pos((double)(-j - 1), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
+            worldrenderer.pos((double)(-j - 1), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             worldrenderer.pos((double)(j + 1), (double)(8 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             worldrenderer.pos((double)(j + 1), (double)(-1 + i), 0.0D).color(0.0F, 0.0F, 0.0F, 0.25F).endVertex();
             tessellator.draw();
@@ -95,6 +99,15 @@ public abstract class RenderMixin<T extends Entity> {
             if(entityIn instanceof Entity) {
                 TagRenderer.renderTag((Entity)entityIn, fontrenderer);
             }
+
+//            SpotifyAPI api = AetheriumClient.getInstance().getSpotify();
+//
+//            if(!api.isInitialized()) api.initialize();
+//
+//            if(api.isConnected() && api.hasTrack()) {
+//                renderString(api.getTrack().getName(), -22, -1);
+//                renderString(api.getTrack().getArtist(), -22 + fontrenderer.FONT_HEIGHT + 1, new Color(120, 120, 120).getRGB());
+//            }
             fontrenderer.drawString(str, -fontrenderer.getStringWidth(str) / 2, i, 553648127);
             GlStateManager.enableDepth();
             GlStateManager.depthMask(true);
@@ -104,5 +117,15 @@ public abstract class RenderMixin<T extends Entity> {
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             GlStateManager.popMatrix();
         }
+    }
+
+    public void renderString(String str, int col, int i) {
+        FontRenderer fontrenderer = this.getFontRendererFromRenderManager();
+        int j = fontrenderer.getStringWidth(str) / 2;
+        fontrenderer.drawString(str, -fontrenderer.getStringWidth(str) / 2, col, col);
+        GlStateManager.enableDepth();
+        GlStateManager.depthMask(true);
+        fontrenderer.drawString(str, -fontrenderer.getStringWidth(str) / 2, col, i);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
     }
 }
