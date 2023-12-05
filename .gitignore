@@ -27,5 +27,4 @@ run/
 *.DS_Store
 
 # aetherium
-runtimeDependencies/*/*/*/*/*/
-jarDependencies/*/*/*/*/*/
+runtimeDependencies
