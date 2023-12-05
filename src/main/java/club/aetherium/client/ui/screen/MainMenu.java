@@ -96,8 +96,8 @@ public class MainMenu extends UIScreen {
         this.acc.renderElement(mouseX, mouseY);
         this.aetheriumacc.renderElement(mouseX, mouseY);
 
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client 1.8.9 | v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "© Aetherium Development, 2023 | Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), Display.getWidth() / 2 - 100, Display.getHeight() / 2 - 175 - 40, 200, 169, 0);
 
 

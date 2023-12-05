@@ -150,12 +150,9 @@ import java.util.Date;
 //        KeyBindingRegistry.register(this.perspective);
 
         Logger.info("Adding shutdown hooks");
-        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
-            @Override
-            public void run() {
-                profileManager.saveConfig();
-                accountManager.save();
-            }
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            profileManager.saveConfig();
+            accountManager.save();
         }));
     }
 
@@ -188,7 +185,7 @@ import java.util.Date;
      * @return The version
      */
     public static String getVersion() {
-        return "2023.3";
+        return "2023.3a";
     }
 
     /**
