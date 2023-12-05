@@ -103,6 +103,15 @@ public class NanoVGHelper {
         NanoVG.nvgFill(vg);
     }
 
+    public void sdrawStrokedRound(float x, float y, float w, float h, float r, float wr, int color) {
+        ScaledResolution res = new ScaledResolution(Minecraft.getMinecraft());
+        NanoVG.nvgBeginPath(vg);
+        NanoVG.nvgRoundedRect(vg, x * res.getScaleFactor(), y * res.getScaleFactor(), w * res.getScaleFactor(), h * res.getScaleFactor(), r * res.getScaleFactor());
+        NanoVG.nvgStrokeColor(vg, color(new Color(color, true)));
+        NanoVG.nvgStrokeWidth(vg, wr);
+        NanoVG.nvgStroke(vg);
+    }
+
 
     public void sdrawRect(float x, float y, float w, float h, int color) {
         ScaledResolution res = new ScaledResolution(Minecraft.getMinecraft());

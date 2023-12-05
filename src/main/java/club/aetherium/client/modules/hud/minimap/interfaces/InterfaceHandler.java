@@ -4,6 +4,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.minimap.MinimapModule;
 import club.aetherium.client.modules.hud.minimap.minimap.Minimap;
@@ -123,7 +124,6 @@ public class InterfaceHandler
                 RenderHelper.disableStandardItemLighting();
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                 float sizeFix = 512.0f;
-                
                 InterfaceHandler.minimap.renderFrameToFBO(bufferSize, mapW, sizeFix, partial, true);
                 Minecraft.getMinecraft().getFramebuffer().bindFramebuffer(true);
                 Minimap.rotationFrameBuffer.bindFramebufferTexture();
@@ -133,8 +133,14 @@ public class InterfaceHandler
                 GlStateManager.enableBlend();
                 GlStateManager.blendFunc(770, 771);
                 ScaledResolution res = new ScaledResolution(mc);
-                NanoVGHelper.getInstance().sdrawRect(AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getX() / res.getScaleFactor(), AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getY() / res.getScaleFactor(), 0, 0, Color.DARK_GRAY.getRGB());
+                NanoVGWrapper.startFrame();
+                NanoVGHelper.getInstance().sdrawRect(AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getX() / res.getScaleFactor(), AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getY() / res.getScaleFactor(), (int)((mapW / 2 + 1) / sizeFix), (int)((mapH / 2 + 1) / sizeFix), Color.DARK_GRAY.getRGB());
+                NanoVGWrapper.endFrame();
                 InterfaceHandler.mc.ingameGUI.drawTexturedModalRect(AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getX() / res.getScaleFactor(), AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getY() / res.getScaleFactor(), 0, 0, (int)((mapW / 2 + 1) / sizeFix), (int)((mapH / 2 + 1) / sizeFix));
+                NanoVGWrapper.startFrame();
+                NanoVGHelper.getInstance().sdrawStrokedRound(AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getX() / res.getScaleFactor(), AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getY() / res.getScaleFactor(), (int)((mapW / 2 + 1) / sizeFix), (int)((mapH / 2 + 1) / sizeFix), 0, 2.0f, Color.BLACK.getRGB());
+                NanoVGHelper.getInstance().sdrawRoundedRect(AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getX() / res.getScaleFactor() + ((mapW / 2 + 1) / sizeFix) / 2 - 1, AetheriumClient.getInstance().getModuleManager().getModule(MinimapModule.class).getBounding().getY() / res.getScaleFactor() + (float)((mapH / 2 + 1) / sizeFix) / 2 - 1, 2, 2, 5f, Color.WHITE.getRGB());
+                NanoVGWrapper.endFrame();
                 super.drawInterface(width, height, scale, partial);
             }
         });

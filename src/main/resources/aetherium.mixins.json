@@ -6,6 +6,7 @@
   "mixins": [
     "NanoVGGLConfigMixin",
     "WindowsDisplayMixin",
+    "block.IBlockMixin",
     "client.entity.passive.EntitySheepMixin",
     "util.MathHelperMixin"
   ],
@@ -37,6 +38,7 @@
     "client.renderer.ItemRendererMixin",
     "client.renderer.ItemRendererMixin_FireRendering",
     "client.renderer.RenderGlobalMixin",
+    "client.renderer.entity.IRenderMixin",
     "client.renderer.entity.RenderEntityItemMixin",
     "client.renderer.entity.RendererLivingEntityMixin",
     "client.renderer.entity.RenderManagerMixin",

@@ -137,8 +137,10 @@ public abstract class Module {
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
         if(enabled) {
+            AetheriumClient.getInstance().getEventManager().register(this);
             onEnable();
         } else {
+            AetheriumClient.getInstance().getEventManager().unregister(this);
             onDisable();
         }
     }

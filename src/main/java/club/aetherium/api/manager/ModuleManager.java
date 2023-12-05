@@ -112,6 +112,7 @@ public class ModuleManager {
         addModule(new FireOverlayModule());
         addModule(new MinimapModule());
         addModule(new DamageTintModule());
+        addModule(new CompassModule());
 
         // How to add modules
         // addModule(new ModuleName());

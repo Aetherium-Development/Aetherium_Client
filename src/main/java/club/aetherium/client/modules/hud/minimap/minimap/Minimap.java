@@ -231,7 +231,7 @@ public class Minimap
                 Minimap.blockColours.put(stateId, c);
             }
         }
-        final int grassColor = b.colorMultiplier((IBlockAccess)Minecraft.getMinecraft().theWorld, pos);
+        final int grassColor = b.colorMultiplier(Minecraft.getMinecraft().theWorld, pos);
         if (grassColor != 16777215) {
             final float rMultiplier = (c >> 16 & 0xFF) / 255.0f;
             final float gMultiplier = (c >> 8 & 0xFF) / 255.0f;
@@ -739,7 +739,6 @@ public class Minimap
         GlStateManager.matrixMode(5888);
         GL11.glPushMatrix();
         GlStateManager.loadIdentity();
-        
         double xInsidePixel = getEntityX((Entity)Minimap.mc.thePlayer, partial) - xFloored;
         if (xInsidePixel < 0.0) {
             ++xInsidePixel;
