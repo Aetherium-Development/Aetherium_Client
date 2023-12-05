@@ -111,6 +111,7 @@ public class ModuleManager {
         addModule(new WingsModule());
         addModule(new FireOverlayModule());
         addModule(new MinimapModule());
+        addModule(new DamageTintModule());
 
         // How to add modules
         // addModule(new ModuleName());
