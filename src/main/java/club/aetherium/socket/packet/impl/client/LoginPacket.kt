@@ -5,9 +5,10 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-@SerialName("TestPacket")
-class TestPacket(
-    @SerialName("test") val test: String
+@SerialName("LoginPacket")
+class LoginPacket(
+    @SerialName("username") val username: String,
+    @SerialName("hashedPassword") val hashedPassword: String
 ) : Packet() {
     override fun process() {
     }
