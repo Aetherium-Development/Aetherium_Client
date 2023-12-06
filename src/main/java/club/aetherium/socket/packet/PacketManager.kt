@@ -1,6 +1,6 @@
 package club.aetherium.socket.packet
 
-import club.aetherium.socket.packet.impl.client.TestPacket
+import club.aetherium.socket.packet.impl.client.LoginPacket
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
@@ -9,7 +9,7 @@ import kotlinx.serialization.modules.polymorphic
 class PacketManager {
     private var localSerializersModule: SerializersModule = SerializersModule {
         polymorphic(Packet::class) {
-            subclass(TestPacket::class, TestPacket.serializer())
+            subclass(LoginPacket::class, LoginPacket.serializer())
         }
     }
 

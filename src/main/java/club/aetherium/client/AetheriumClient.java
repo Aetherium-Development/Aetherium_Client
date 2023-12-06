@@ -11,6 +11,7 @@ import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
+import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.KeyPress;
 import club.aetherium.client.events.Tick;
@@ -20,7 +21,7 @@ import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.socket.Server;
 import club.aetherium.socket.SocketConnection;
-import club.aetherium.socket.packet.impl.client.TestPacket;
+import club.aetherium.socket.packet.impl.client.LoginPacket;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import de.labystudio.spotifyapi.SpotifyAPI;
@@ -109,7 +110,7 @@ import java.util.Date;
         try {
             Logger.info("Connecting to Services");
             this.connection.connect();
-            this.connection.sendPacket(new TestPacket("this is a test!"));
+            this.connection.sendPacket(new LoginPacket("Spectra", CipherUtil.sha512("test")));
         }
         catch(Exception e){
             Logger.info("Connection failed: " + e.getMessage());
