@@ -74,19 +74,11 @@ public abstract class MinecraftMixin {
         if(AetheriumClient.getInstance() != null) {
             AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
         }
-    }
-
-    @Inject(method = "clickMouse", at=@At("HEAD"))
-    public void clickMouse(CallbackInfo info) {
-        //System.out.println("Counter: "+ leftClickCounter);
-        HitDelayFixModule.INSTANCE.registerClick(this.leftClickCounter <= 0);
-    }
-
+    } 
     private static final String TARGET = "Lnet/minecraft/client/settings/KeyBinding;setKeyBindState(IZ)V";
     @Redirect(method="runTick", at=@At(value="INVOKE", target=TARGET))
     public void runTick_setKeyBindState(int keybind, boolean state) {
         if(AetheriumClient.getInstance().getModuleManager().getModule(HitDelayFixModule.class).isEnabled() && keybind == -100 && !state) { //left click
-            //System.out.println("resetting left click counter");
             leftClickCounter = 0;
         }
 

@@ -114,6 +114,7 @@ public class ModuleManager {
         addModule(new DamageTintModule());
         addModule(new CompassModule());
         addModule(new BossbarModule());
+        addModule(new PotionHudModule());
 
 
         // How to add modules
