@@ -3,7 +3,9 @@ package club.aetherium.client.ui.screen;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;
+import club.aetherium.api.particle.SnowfallParticles;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.render.UnityParticleSystem;
 import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
@@ -12,10 +14,7 @@ import club.aetherium.client.ui.screen.account.AccountsScreen;
 import club.aetherium.client.ui.screen.aetheriumaccount.AetheriumAccountsScreen;
 import club.aetherium.client.ui.screen.modern.ScreenDemo;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiMultiplayer;
-import net.minecraft.client.gui.GuiOptions;
-import net.minecraft.client.gui.GuiSelectWorld;
+import net.minecraft.client.gui.*;
 import net.minecraft.util.ResourceLocation;
 import org.cef.CefApp;
 import org.cef.CefClient;
@@ -36,6 +35,7 @@ import java.awt.*;
  * @project Aetherium_Client
  */
 public class MainMenu extends UIScreen {
+    private SnowfallParticles particles;
 
     private final BasicButton singleplayer = new BasicButton("Singleplayer");
     private final BasicButton multiplayer = new BasicButton("Multiplayer");
@@ -43,46 +43,6 @@ public class MainMenu extends UIScreen {
     private final BasicButton close = new BasicButton("x");
     private final BasicButton acc = new BasicButton("a");
     private final BasicButton aetheriumacc = new BasicButton("A");
-//    private final CefApp     cefApp_;
-//    private final CefClient  client_;
-
-//    private CefBrowserOsrLwjgl cefBrowser;
-
-    public MainMenu() {
-//
-//        CefApp.addAppHandler(new CefAppHandlerAdapter(null) {
-//            @Override
-//            public void stateHasChanged(org.cef.CefApp.CefAppState state) {
-//                // Shutdown the app if the native CEF part is terminated
-//                if (state == CefApp.CefAppState.TERMINATED){
-//                    // calling System.exit(0) appears to be causing assert errors,
-//                    // as its firing before all of the CEF objects shutdown.
-//                    //System.exit(0);
-//                }
-//            }
-//        });
-//        CefSettings settings = new CefSettings();
-//        settings.windowless_rendering_enabled = true;
-//        cefApp_ = CefApp.getInstance(new String[] {""}, settings);
-//
-//        // (2) JCEF can handle one to many browser instances simultaneous. These
-//        //     browser instances are logically grouped together by an instance of
-//        //     the class CefClient. In your application you can create one to many
-//        //     instances of CefClient with one to many CefBrowser instances per
-//        //     client. To get an instance of CefClient you have to use the method
-//        //     "createClient()" of your CefApp instance. Calling an CTOR of
-//        //     CefClient is not supported.
-//        //
-//        //     CefClient is a connector to all possible events which come from the
-//        //     CefBrowser instances. Those events could be simple things like the
-//        //     change of the browser title or more complex ones like context menu
-//        //     events. By assigning handlers to CefClient you can control the
-//        //     behavior of the browser. See example.detailed.SimpleFrameExample for an example
-//        //     of how to use these handlers.
-//        client_ = cefApp_.createClient();
-//
-//        cefBrowser = new CefBrowserOsrLwjgl(client_, "https://aetherium.club", true, client_);
-    }
 
 
     @Override
@@ -100,7 +60,7 @@ public class MainMenu extends UIScreen {
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), Display.getWidth() / 2 - 100, Display.getHeight() / 2 - 175 - 40, 200, 169, 0);
 
-
+        particles.render();
     }
 
     @Override
@@ -119,6 +79,7 @@ public class MainMenu extends UIScreen {
             AetheriumClient.getInstance().setHasSentNoServicesNotification(true);
         }
 
+        particles = SnowfallParticles.create(160, Display.getWidth(), Display.getHeight());
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
@@ -145,7 +106,7 @@ public class MainMenu extends UIScreen {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
         if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
-            Minecraft.getMinecraft().displayGuiScreen(new AetheriumAccountsScreen());
+            Minecraft.getMinecraft().displayGuiScreen(new ScreenDemo());
         }
     }
 
