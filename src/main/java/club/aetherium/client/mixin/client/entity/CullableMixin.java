@@ -9,7 +9,6 @@ import net.minecraft.tileentity.TileEntity;
 
 @Mixin(value = { Entity.class, TileEntity.class })
 public class CullableMixin implements Cullable {
-
 	private long lasttime = 0;
 	private boolean culled = false;
 	private boolean outOfCamera = false;
@@ -48,5 +47,4 @@ public class CullableMixin implements Cullable {
         if(!EntityCullingModBase.enabled)return false;
         return outOfCamera;
     }
-
 }

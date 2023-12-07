@@ -49,6 +49,8 @@ public class MainMenu extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
 
+        particles.render();
+
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
         this.options.renderElement(mouseX, mouseY);
@@ -57,10 +59,8 @@ public class MainMenu extends UIScreen {
         this.aetheriumacc.renderElement(mouseX, mouseY);
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth() + 25, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth(), Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), Display.getWidth() / 2 - 100, Display.getHeight() / 2 - 175 - 40, 200, 169, 0);
-
-        particles.render();
     }
 
     @Override

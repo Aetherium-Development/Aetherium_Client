@@ -5,12 +5,12 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "NanoVGGLConfigMixin",
-    "WindowsDisplayMixin",
-    "block.IBlockMixin",
-    "client.entity.passive.EntitySheepMixin",
-    "util.MathHelperMixin"
+    "WindowsDisplayMixin"
   ],
   "client": [
+    "block.IBlockMixin",
+    "client.entity.passive.EntitySheepMixin",
+    "util.MathHelperMixin",
     "client.IMinecraftMixin",
     "client.LoadingScreenRendererMixin",
     "client.MinecraftMixin",
