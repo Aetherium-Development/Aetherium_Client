@@ -3,7 +3,7 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
@@ -49,7 +49,7 @@ public class MemoryModule extends Module {
     }
 
     @Subscribe
-    public void onTick(Tick tick) {
+    public void onTick(EventTick eventTick) {
         displayAsPercentage = getBooleanSetting("Display as Percentage").getValue();
     }
 }

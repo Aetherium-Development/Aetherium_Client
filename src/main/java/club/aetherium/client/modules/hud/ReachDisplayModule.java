@@ -1,18 +1,14 @@
 package club.aetherium.client.modules.hud;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
-import net.minecraft.entity.Entity;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
 
 /**
  * Reach Display Module
@@ -35,7 +31,7 @@ public class ReachDisplayModule extends Module {
     }
 
     @Subscribe
-    public void onAttack(PlayerEvent.Attack event) {
+    public void onAttack(EventPlayer.Attack event) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && mc.objectMouseOver.entityHit.getEntityId() == event.getTarget().getEntityId()) {
             final Vec3 vec3 = mc.getRenderViewEntity().getPositionEyes(1.0F);

@@ -4,7 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.ColorSetting;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -29,7 +29,7 @@ public class ChunkBordersModule extends Module {
     }
 
     @Subscribe
-    public void r3d(Render2D.Render3D event) {
+    public void r3d(EventRenderHud.Render3D event) {
         if(!isEnabled()) return;
 
         EntityPlayerSP entity = Minecraft.getMinecraft().thePlayer;

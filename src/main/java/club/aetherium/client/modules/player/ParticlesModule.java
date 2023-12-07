@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.player;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
@@ -27,7 +27,7 @@ public class ParticlesModule extends Module {
     }
 
     @Subscribe
-    public void onAttack(PlayerEvent.Attack event) {
+    public void onAttack(EventPlayer.Attack event) {
         if (isEnabled()) {
             EntityPlayer player = mc.thePlayer;
 

@@ -5,7 +5,7 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.config.*;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import org.lwjgl.opengl.Display;
 
@@ -37,7 +37,7 @@ public class CrosshairModule extends Module {
     }
 
     @Subscribe
-    public void onRender2D(Render2D.Crosshair render2D) {
+    public void onRender2D(EventRenderHud.Crosshair render2D) {
         render2D.setCanceled(true);
 
         float scaleFactor = getFloatSetting("Scale").getValue();

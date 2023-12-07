@@ -5,28 +5,20 @@ import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import de.labystudio.spotifyapi.SpotifyAPI;
 import de.labystudio.spotifyapi.SpotifyAPIFactory;
 import de.labystudio.spotifyapi.SpotifyListener;
 import de.labystudio.spotifyapi.model.Track;
-import de.labystudio.spotifyapi.open.OpenSpotifyAPI;
 import lombok.Setter;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.renderer.texture.TextureUtil;
-import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.util.logging.LogManager;
 
 /**
  * @author refactoring
@@ -86,7 +78,7 @@ public class SpotifyDisplayModule extends Module {
     }
 
     @Subscribe
-    public void onRender2D(Render2D event) {
+    public void onRender2D(EventRenderHud event) {
         getBounding().setH(100);
         getBounding().setW(350);
         if(!this.isEnabled()) return;

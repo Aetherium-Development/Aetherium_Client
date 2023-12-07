@@ -4,7 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.util.MathHelper;
 
@@ -16,7 +16,7 @@ import java.awt.*;
 @ModuleMetadata(name = "Compass", description = "Renders a horizontal compass on the HUD.")
 public class CompassModule extends Module {
     @Subscribe
-    public void r2d(Render2D r2d) {
+    public void r2d(EventRenderHud r2d) {
         if(!isEnabled()) return;
         NanoVGWrapper.startFrame();
         int angle = (int) MathHelper.wrapAngleTo180_float(mc.thePlayer.rotationYaw) * -1 - 360;

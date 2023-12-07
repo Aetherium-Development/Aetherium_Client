@@ -2,7 +2,7 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityHorse;
@@ -19,7 +19,7 @@ public class HorseStatusModule extends Module {
     private final DecimalFormat df = new DecimalFormat("0.0");
 
     @Subscribe
-    public void render2d(Render2D r2d) {
+    public void render2d(EventRenderHud r2d) {
         if(!isEnabled()) return;
         getBounding().setW(220);
         getBounding().setH(75);

@@ -7,6 +7,6 @@ import club.aetherium.api.event.Event;
  * @date 12-11-2023
  * @project aether
  */
-public class Blur2D extends Event {
+public class EventBlur extends Event {
 
 }

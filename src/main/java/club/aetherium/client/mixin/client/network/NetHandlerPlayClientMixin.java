@@ -1,6 +1,6 @@
 package club.aetherium.client.mixin.client.network;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.client.AetheriumClient;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.network.NetHandlerPlayClient;
@@ -24,7 +24,7 @@ public class NetHandlerPlayClientMixin {
     @Inject(method = "handleEntityStatus", at = @At("RETURN"))
     public void handleEntityStatus$RETURN(S19PacketEntityStatus packetIn, CallbackInfo callback) {
         if(packetIn.getOpCode() == 2) {
-            AetheriumClient.getInstance().getEventManager().post(new PlayerEvent.Damage(packetIn.getEntity(clientWorldController)));
+            AetheriumClient.getInstance().getEventManager().post(new EventPlayer.Damage(packetIn.getEntity(clientWorldController)));
         }
     }
 }

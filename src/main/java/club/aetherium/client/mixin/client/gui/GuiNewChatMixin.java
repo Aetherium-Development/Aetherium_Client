@@ -1,6 +1,6 @@
 package club.aetherium.client.mixin.client.gui;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.ChatModule;
 import net.minecraft.client.gui.FontRenderer;
@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GuiNewChatMixin {
     @Inject(method = "printChatMessage", at = @At("HEAD"), cancellable = true)
     public void printChatMessage(IChatComponent message, CallbackInfo ci) {
-        PlayerEvent.Chat event = new PlayerEvent.Chat(message);
+        EventPlayer.Chat event = new EventPlayer.Chat(message);
         AetheriumClient.getInstance().getEventManager().post(event);
         if(event.isCanceled()) {
             ci.cancel();

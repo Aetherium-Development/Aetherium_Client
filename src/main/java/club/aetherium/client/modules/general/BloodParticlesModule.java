@@ -1,12 +1,12 @@
 package club.aetherium.client.modules.general;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
@@ -30,7 +30,7 @@ public class BloodParticlesModule extends Module {
 
 
     @Subscribe
-    public void tick(Tick tick) {
+    public void tick(EventTick eventTick) {
         if(mc.objectMouseOver != null && mc.objectMouseOver.entityHit != null) {
             if(mc.objectMouseOver.entityHit instanceof EntityLivingBase) {
                 target = (EntityLivingBase) mc.objectMouseOver.entityHit;
@@ -39,7 +39,7 @@ public class BloodParticlesModule extends Module {
     }
 
     @Subscribe
-    public void attackEvent(PlayerEvent.Attack event) {
+    public void attackEvent(EventPlayer.Attack event) {
         if(this.getBooleanSetting("Blood Particles").getValue()) {
             for (int i = 0; i < getFloatSetting("Multiplier").getValue(); i++) {
                 mc.theWorld.spawnParticle(EnumParticleTypes.BLOCK_CRACK, target.posX, target.posY + target.height - 0.75, target.posZ, 0, 0, 0, Block.getStateId(Blocks.redstone_block.getDefaultState()));

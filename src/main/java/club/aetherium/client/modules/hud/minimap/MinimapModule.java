@@ -2,10 +2,9 @@ package club.aetherium.client.modules.hud.minimap;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.mixin.client.IMinecraftMixin;
 import com.google.common.eventbus.Subscribe;
-import club.aetherium.client.modules.hud.minimap.XaeroMinimap;
 import club.aetherium.client.modules.hud.minimap.animation.MinimapAnimation;
 import club.aetherium.client.modules.hud.minimap.interfaces.InterfaceHandler;
 import net.minecraft.client.gui.ScaledResolution;
@@ -37,7 +36,7 @@ public class MinimapModule extends Module {
     }
 
     @Subscribe
-    public void onRender2D(Render2D event) {
+    public void onRender2D(EventRenderHud event) {
         res = new ScaledResolution(mc);
 
         mc.entityRenderer.setupOverlayRendering();

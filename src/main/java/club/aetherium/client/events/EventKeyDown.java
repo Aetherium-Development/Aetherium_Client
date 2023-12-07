@@ -9,10 +9,10 @@ import lombok.Getter;
  * @project Aetherium_Client
  */
 @Getter
-public class KeyPress extends Event {
+public class EventKeyDown extends Event {
     private final int keyCode;
 
-    public KeyPress(int keyCode) {
+    public EventKeyDown(int keyCode) {
         this.keyCode = keyCode;
     }
 }

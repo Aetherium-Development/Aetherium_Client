@@ -7,9 +7,9 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Blur2D;
-import club.aetherium.client.events.MinecraftEvent;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventBlur;
+import club.aetherium.client.events.EventMC;
+import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.mixin.client.IMinecraftMixin;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.resources.IResourcePack;
@@ -51,7 +51,7 @@ public class PackDisplayModule extends Module {
     }
 
     @Subscribe
-    public void blur(Blur2D b2d) {
+    public void blur(EventBlur b2d) {
         if(!getBooleanSetting("Advanced").getValue()) return;
 
         getBounding().setH(100);
@@ -80,7 +80,7 @@ public class PackDisplayModule extends Module {
     }
 
     @Subscribe
-    public void onRender2D(Render2D evt) {
+    public void onRender2D(EventRenderHud evt) {
         if(!getBooleanSetting("Advanced").getValue()) return;
         String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
 
@@ -124,6 +124,6 @@ public class PackDisplayModule extends Module {
     }
 
     @Subscribe
-    public void onSwitchTexture(MinecraftEvent.SwitchTexture evt) {
+    public void onSwitchTexture(EventMC.SwitchTexture evt) {
     }
 }

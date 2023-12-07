@@ -8,7 +8,7 @@ import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
@@ -43,7 +43,7 @@ public class FreelookModule extends Module {
     }
 
     @Subscribe
-    public void onTick(Tick tick) {
+    public void onTick(EventTick eventTick) {
         if(!this.isEnabled()) return;
 
         if(getKeybindSetting("Freelook Key").isDown() && mc.currentScreen == null) {

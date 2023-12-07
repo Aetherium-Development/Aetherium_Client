@@ -3,7 +3,7 @@ package club.aetherium.client.modules.player;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -29,7 +29,7 @@ public class TNTTimerModule extends Module {
     private DecimalFormat timeFormatter = new DecimalFormat("0.00");
 
     @Subscribe
-    public void onRender2D(Render2D render2d) {
+    public void onRender2D(EventRenderHud eventRenderHud) {
         if(timeFormatter == null) {
             timeFormatter = new DecimalFormat("0.00");
         }

@@ -6,8 +6,8 @@ import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Blur2D;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventBlur;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
@@ -23,12 +23,12 @@ public class WAILAModule extends Module {
     private String text = "";
 
     @Subscribe
-    public void render2D(Render2D event) {
+    public void render2D(EventRenderHud event) {
         
     }
 
     @Subscribe
-    public void onBlur(Blur2D event) {
+    public void onBlur(EventBlur event) {
         Bounding bounding = getBounding();
 
         getBounding().setW(170);

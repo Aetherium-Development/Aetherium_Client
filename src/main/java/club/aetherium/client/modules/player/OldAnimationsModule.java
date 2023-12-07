@@ -4,7 +4,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import club.aetherium.client.mixin.client.entity.IEntityLivingBaseMixin;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.entity.AbstractClientPlayer;
@@ -49,7 +49,7 @@ public class OldAnimationsModule extends Module {
 
 
     @Subscribe
-    public void onTick(Tick event) {
+    public void onTick(EventTick event) {
         if (mc.thePlayer != null && mc.thePlayer.capabilities.allowEdit && isEnabled() && mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK && mc.thePlayer != null && mc.gameSettings.keyBindAttack.isKeyDown() && mc.gameSettings.keyBindUseItem.isKeyDown() && mc.thePlayer.getItemInUseCount() > 0) {
             if ((!mc.thePlayer.isSwingInProgress || mc.thePlayer.swingProgressInt >= ((IEntityLivingBaseMixin) mc.thePlayer).accessArmSwingAnimationEnd() / 2 || mc.thePlayer.swingProgressInt < 0)) {
                 mc.thePlayer.swingProgressInt = -1;

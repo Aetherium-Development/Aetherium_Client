@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.multiplayer;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
@@ -21,7 +21,7 @@ public class AutoGLHFModule extends Module {
 
 
     @Subscribe
-    public void onChat(PlayerEvent.Chat evt) {
+    public void onChat(EventPlayer.Chat evt) {
         if (isEnabled() && Minecraft.getMinecraft().getCurrentServerData() != null && Minecraft.getMinecraft().getCurrentServerData().serverIP != null && System.currentTimeMillis() > this.lastTrigger + 1000L && evt.getMessage().getUnformattedText().contains("The game starts in ") && !evt.getMessage().getUnformattedText().contains(":")) {
             final int timeLeft = Integer.parseInt(evt.getMessage().getUnformattedText().replaceAll("\\D+", ""));
             if (timeLeft <= 10) {

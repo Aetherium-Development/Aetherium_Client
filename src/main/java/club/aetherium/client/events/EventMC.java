@@ -10,7 +10,7 @@ import lombok.Setter;
  * @date 14-11-2023
  * @project aether
  */
-public class MinecraftEvent {
+public class EventMC {
     public static class SwitchTexture extends Event { }
 
     @Getter @Setter @AllArgsConstructor

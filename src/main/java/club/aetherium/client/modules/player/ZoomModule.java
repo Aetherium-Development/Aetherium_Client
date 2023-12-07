@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.player;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
@@ -8,12 +8,10 @@ import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
-import club.aetherium.client.events.MinecraftEvent;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventMC;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
-import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
 
 /**
  * @author refactoring
@@ -42,7 +40,7 @@ public class ZoomModule extends Module {
 
 
     @Subscribe
-    public void onTick(Tick tick) {
+    public void onTick(EventTick eventTick) {
         if(!isEnabled()) return;
 
         boolean isKeyDown = keybind.isDown();
@@ -65,14 +63,14 @@ public class ZoomModule extends Module {
     }
 
     @Subscribe
-    public void onFovChange(PlayerEvent.FOVChange fovChange) {
+    public void onFovChange(EventPlayer.FOVChange fovChange) {
         if(!isEnabled()) return;
         zoomAnimation.setAnimation(currentFactor, 20);
         fovChange.setFov(fovChange.getFov() * (this.getBooleanSetting("Smooth Zoom").getValue() ? zoomAnimation.getValue() : currentFactor));
     }
 
     @Subscribe
-    public void onScroll(MinecraftEvent.Scroll evt) {
+    public void onScroll(EventMC.Scroll evt) {
         if(active && this.getBooleanSetting("Scroll Zoom").getValue()) {
             evt.setCanceled(true);
             if(evt.getAmount() < 0) {

@@ -7,4 +7,4 @@ import club.aetherium.api.event.Event;
  * @date 31-10-2023
  * @project Aetherium_Client
  */
-public class Tick extends Event { }
+public class EventTick extends Event { }

@@ -1,6 +1,6 @@
 package club.aetherium.client.ui.screen;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.util.impl.math.MathUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.ChatModule;
@@ -157,7 +157,7 @@ public class BetterChatScreen extends GuiNewChat {
     }
 
     public void printChatMessage(IChatComponent chatComponent) {
-        PlayerEvent.Chat event = new PlayerEvent.Chat(chatComponent);
+        EventPlayer.Chat event = new EventPlayer.Chat(chatComponent);
         AetheriumClient.getInstance().getEventManager().post(event);
         if(!event.isCanceled()) {
             this.printChatMessageWithOptionalDeletion(chatComponent, 0);

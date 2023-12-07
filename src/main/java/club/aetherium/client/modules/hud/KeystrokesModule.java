@@ -4,33 +4,23 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
-import club.aetherium.api.setting.config.BooleanSetting;
-import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.AccentTheme;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
-import club.aetherium.api.util.impl.render.GLUtil;
-import club.aetherium.api.util.impl.render.TextRenderer;
-import club.aetherium.api.util.impl.render.animation.Animate;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Blur2D;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventBlur;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.GlStateManager;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.stream.Collectors;
 
 /**
  * Keystrokes Module
@@ -163,7 +153,7 @@ public class KeystrokesModule extends Module {
     }
 
     @Subscribe
-    public void onRender2D(Render2D event) {
+    public void onRender2D(EventRenderHud event) {
         if(!isEnabled()) return;
 
         try {
@@ -208,7 +198,7 @@ public class KeystrokesModule extends Module {
     }
 
     @Subscribe
-    public void onBlur(Blur2D event) {
+    public void onBlur(EventBlur event) {
         if(!isEnabled()) return;
 
         mode = KeystrokesMode.valueOf(getModeSetting("Keystrokes Mode").getValue());

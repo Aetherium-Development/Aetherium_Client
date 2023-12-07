@@ -1,5 +1,6 @@
-package club.aetherium.api.event;
+package club.aetherium.client.events;
 
+import club.aetherium.api.event.Event;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,7 +11,7 @@ import net.minecraft.util.IChatComponent;
  * @author refactoring
  * @date 11-10-2023
  */
-public class PlayerEvent {
+public class EventPlayer {
     @Getter
     public static class Attack {
         private final Entity target;

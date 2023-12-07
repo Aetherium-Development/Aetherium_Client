@@ -5,7 +5,7 @@ import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.KeybindSetting;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import org.lwjgl.input.Keyboard;
 
@@ -22,7 +22,7 @@ public class QuickplayModule extends Module {
     }
 
     @Subscribe
-    public void onTick(Tick tick) {
+    public void onTick(EventTick eventTick) {
         if(getKeybindSetting("Quickplay GUI").isDown()) {
             if(mc.currentScreen == null) openQuickPlay();
         }

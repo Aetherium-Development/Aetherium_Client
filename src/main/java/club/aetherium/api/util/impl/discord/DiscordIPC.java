@@ -18,6 +18,8 @@ public class DiscordIPC {
     private static final String LOGO_URL = "https://i.imgur.com/ykrnBQx.png";
 
     public static void connect() {
+        Logger.info("Creating IPC");
+
         try {
             IPCClient client = new IPCClient(1150703767684136960L);
             client.setListener(new IPCListener() {

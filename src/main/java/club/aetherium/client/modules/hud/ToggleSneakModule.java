@@ -2,7 +2,7 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
@@ -22,7 +22,7 @@ public class ToggleSneakModule extends Module {
     private String renderString = "";
 
     @Subscribe
-    public void onTickModule(Tick tick) {
+    public void onTickModule(EventTick eventTick) {
         if(!this.isEnabled()) return;
         {
             if (toggled) {

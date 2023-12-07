@@ -3,13 +3,9 @@ package club.aetherium.client.modules.player;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.notification.Notification;
-import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.setting.config.FloatSetting;
-import club.aetherium.api.util.impl.mc.PlayerUtil;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
-import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
@@ -34,7 +30,7 @@ public class DamageTintModule extends Module {
     }
 
     @Subscribe
-    public void r2d(Render2D r2d) {
+    public void r2d(EventRenderHud r2d) {
         float threshold = (float) getFloatSetting("Threshold").getValue();
         ScaledResolution sr = new ScaledResolution(mc);
 

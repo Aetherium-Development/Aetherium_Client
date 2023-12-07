@@ -1,13 +1,12 @@
 package club.aetherium.client.modules.multiplayer;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 
-import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,7 +25,7 @@ public class AutoGGModule extends Module {
     private long lastTrigger;
 
     @Subscribe
-    public void onChat(PlayerEvent.Chat ev) {
+    public void onChat(EventPlayer.Chat ev) {
         Pattern pattern = Pattern.compile("((((1st(( killer)|( place))?)|((the )?winn((ers?)|(ing team)))|((the )?last ((person)|(team)) standing))( #1)?(( is)|( are)|(:)|( -)) .+)|(.+ ((((is)|(are)) (((the)? winners?)))|(((have )|(has ))?won( the ((game)|(duel)))?))))\\.?!?", Pattern.CASE_INSENSITIVE);
         Matcher matcher = pattern.matcher(ev.getMessage().getUnformattedText());
 

@@ -8,24 +8,16 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.general.ColorUtil;
-import club.aetherium.api.util.impl.render.GLUtil;
-import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Blur2D;
-import club.aetherium.client.events.Render2D;
-import club.aetherium.client.modules.hud.ToggleSneakModule;
+import club.aetherium.client.events.EventBlur;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.collect.Sets;
 import com.google.common.eventbus.Subscribe;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.shader.Framebuffer;
-import org.lwjgl.nanovg.NVGLUFramebuffer;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
@@ -94,7 +86,7 @@ public abstract class Module {
     }
 
     @Subscribe
-    public void onModuleRender(Render2D event) {
+    public void onModuleRender(EventRenderHud event) {
         if (!enabled || !visible || !hud || getText().equals("0")) return;
 
         NanoVGHelper.getInstance().render((vg) -> {
@@ -111,7 +103,7 @@ public abstract class Module {
     }
 
     @Subscribe
-    public void onBlur(Blur2D event) {
+    public void onBlur(EventBlur event) {
         if (!enabled || !visible || !hud || getText().equals("0")) return;
 
         if (isOutOfBounds()) {

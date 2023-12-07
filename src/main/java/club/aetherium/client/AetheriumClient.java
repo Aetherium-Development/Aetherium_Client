@@ -13,10 +13,9 @@ import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
-import club.aetherium.client.events.KeyPress;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventKeyDown;
+import club.aetherium.client.events.EventTick;
 import club.aetherium.client.mixin.client.MinecraftMixin;
-import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.socket.Server;
@@ -32,7 +31,6 @@ import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
-import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
@@ -101,7 +99,6 @@ import java.util.Date;
         Display.setTitle("Aetherium Client v" + this.getVersion());
 
         Logger.info("Starting up....");
-        NanoVGHelper.getInstance().create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
 
         this.cosmeticsManager = new club.aetherium.api.cosmetics.CosmeticsManager();
         this.cosmeticsManager.register(new CosmeticBandanna());
@@ -125,8 +122,6 @@ import java.util.Date;
         this.clickGUI = new ClickGUI();
         Logger.info("Loading Profiles");
         this.profileManager = new ProfileManager();
-        Logger.info("Creating IPC");
-        this.discordIPC = new DiscordIPC();
         Logger.info("Loading Accounts");
         this.accountManager = new AccountManager();
         Logger.info("Loading Notifications");
@@ -136,19 +131,11 @@ import java.util.Date;
         profileManager.load();
 
         Logger.info("Starting threads");
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                DiscordIPC.connect();
-            }
-        }, "IPC Thread").start();
+        new Thread(DiscordIPC::connect, "Discord IPC Thread").start();
 
         Logger.info("Registering events");
         eventManager.register(this.moduleManager);
         eventManager.register(this.themeManager);
-
-        // register keybindings
-//        KeyBindingRegistry.register(this.perspective);
 
         Logger.info("Adding shutdown hooks");
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -158,11 +145,11 @@ import java.util.Date;
     }
 
     @Subscribe
-    public void onTick(Tick tick) {
+    public void onTick(EventTick eventTick) {
         int k = Keyboard.getEventKey() == 0 ? Keyboard.getEventCharacter() + 256 : Keyboard.getEventKey();
 
         if (Keyboard.getEventKeyState()) {
-            eventManager.post(new KeyPress(k));
+            eventManager.post(new EventKeyDown(k));
         }
 
         if(modMenu.isPressed()) {

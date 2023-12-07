@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.multiplayer;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
@@ -25,7 +25,7 @@ public class AutoFriendModule extends Module {
     }
 
     @Subscribe
-    public void onChat(PlayerEvent.Chat evt) {
+    public void onChat(EventPlayer.Chat evt) {
         if (this.isEnabled() && Minecraft.getMinecraft().getCurrentServerData() != null && Minecraft.getMinecraft().getCurrentServerData().serverIP != null) {
             final Matcher matcher = this.pattern.matcher(evt.getMessage().getUnformattedText().replace("\n", ""));
             if (matcher.matches()) {

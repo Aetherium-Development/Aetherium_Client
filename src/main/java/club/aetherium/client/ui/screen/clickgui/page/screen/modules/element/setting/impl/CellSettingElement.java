@@ -1,20 +1,16 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.platform.Platform;
 import club.aetherium.api.setting.config.CellSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Render2D;
 import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
-import com.google.common.eventbus.Subscribe;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
-import org.lwjgl.opengl.Display;
 
 import java.awt.*;
 

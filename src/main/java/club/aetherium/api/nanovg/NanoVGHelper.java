@@ -13,6 +13,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NVGColor;
 import org.lwjgl.nanovg.NVGPaint;
 import org.lwjgl.nanovg.NanoVG;
+import org.lwjgl.nanovg.NanoVGGL2;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
@@ -35,7 +36,7 @@ import static org.lwjgl.nanovg.NanoVGGL2.nvgCreate;
  */
 @Getter
 public class NanoVGHelper {
-    private long vg = 0;
+    private long vg = -1;
     @Getter private static final NanoVGHelper instance = new NanoVGHelper();
 
     private final HashMap<String, ByteBuffer> fonts = new HashMap<>();
@@ -46,12 +47,16 @@ public class NanoVGHelper {
     public void create(int flags) {
         vg = nvgCreate(flags);
 
-        if(vg == 0) {
+        if(vg == -1) {
             throw new RuntimeException("Failed to create NanoVG context");
         }
     }
 
     public void render(LongConsumer consumer) {
+        if(vg == -1) {
+            create(NanoVGGL2.NVG_ANTIALIAS | NanoVGGL2.NVG_STENCIL_STROKES | NanoVGGL2.NVG_DEBUG);
+        }
+
         NanoVGWrapper.startFrame();
         consumer.accept(vg);
         NanoVGWrapper.endFrame();

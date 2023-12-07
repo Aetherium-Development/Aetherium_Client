@@ -42,28 +42,22 @@ public class BlurShader implements Utility {
         GlStateManager.color(1, 1, 1, 1);
         OpenGlHelper.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ZERO);
 
-
         framebuffer = RenderUtil.createFrameBuffer(framebuffer);
 
         framebuffer.framebufferClear();
         framebuffer.bindFramebuffer(true);
         blurShader.init();
         setupUniforms(1, 0, radius);
-
-        RenderUtil.bindTexture(mc.getFramebuffer().framebufferTexture);
-
+        mc.getFramebuffer().bindFramebufferTexture();
         ShaderUtil.drawQuads();
         framebuffer.unbindFramebuffer();
         blurShader.unload();
-
         mc.getFramebuffer().bindFramebuffer(true);
         blurShader.init();
         setupUniforms(0, 1, radius);
-
-        RenderUtil.bindTexture(framebuffer.framebufferTexture);
+        framebuffer.bindFramebufferTexture();
         ShaderUtil.drawQuads();
         blurShader.unload();
-
         RenderUtil.resetColor();
         GlStateManager.bindTexture(0);
     }

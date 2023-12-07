@@ -5,7 +5,7 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.api.setting.config.ModeSetting;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 import org.lwjgl.input.Keyboard;
 
@@ -30,7 +30,7 @@ public class SnaplookModule extends Module {
     }
 
     @Subscribe
-    public void onTick(Tick event) {
+    public void onTick(EventTick event) {
         if(getKeybindSetting("Keybind").isDown()) {
             if(!active) {
                 String type = this.getModeSetting("Mode").getValue();

@@ -1,15 +1,10 @@
 package club.aetherium.client.mixin.client.gui;
 
-import club.aetherium.api.module.Module;
-import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Blur2D;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventBlur;
+import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.modules.player.NoPumpkinModule;
 import net.minecraft.client.gui.GuiIngame;
-import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.scoreboard.ScoreObjective;
-import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,7 +31,7 @@ public abstract class GuiIngameMixin {
 //        GL11.glStencilOp(GL11.GL_KEEP, GL11.GL_REPLACE, GL11.GL_REPLACE);
 //        GL11.glClear(GL11.GL_STENCIL_BUFFER_BIT);
 //
-        AetheriumClient.getInstance().getEventManager().post(new Blur2D());
+        AetheriumClient.getInstance().getEventManager().post(new EventBlur());
 //
 //        GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);   // only draw where stencil value is 1
 //        if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Blur").getValue()) {
@@ -45,8 +40,8 @@ public abstract class GuiIngameMixin {
 //        GL11.glStencilFunc(GL11.GL_ALWAYS, 1, 0xFF);
 //        GL11.glDisable(GL11.GL_STENCIL_TEST);
 
-        Render2D render2D = new Render2D();
-        AetheriumClient.getInstance().getEventManager().post(render2D);
+        EventRenderHud eventRenderHud = new EventRenderHud();
+        AetheriumClient.getInstance().getEventManager().post(eventRenderHud);
     }
 
     @Shadow
@@ -64,7 +59,7 @@ public abstract class GuiIngameMixin {
 
     @Redirect(method = "renderGameOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiIngame;showCrosshair()Z"))
     public boolean preRenderCrosshair(GuiIngame guiIngame) {
-        Render2D.Crosshair event = new Render2D.Crosshair();
+        EventRenderHud.Crosshair event = new EventRenderHud.Crosshair();
         AetheriumClient.getInstance().getEventManager().post(event);
         return !event.isCanceled() && showCrosshair();
     }
@@ -78,7 +73,7 @@ public abstract class GuiIngameMixin {
 
     @Inject(method = "renderBossHealth", at = @At("HEAD"), cancellable = true)
     public void renderBossHealth(CallbackInfo ci) {
-        Render2D.Bossbar b = new Render2D.Bossbar();
+        EventRenderHud.Bossbar b = new EventRenderHud.Bossbar();
         AetheriumClient.getInstance().getEventManager().post(b);
 
         if(b.isCanceled()) {

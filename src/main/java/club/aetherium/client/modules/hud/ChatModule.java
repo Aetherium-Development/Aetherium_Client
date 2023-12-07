@@ -1,9 +1,8 @@
 package club.aetherium.client.modules.hud;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
 import com.google.common.eventbus.Subscribe;
@@ -43,7 +42,7 @@ public class ChatModule extends Module {
 
 
     @Subscribe
-    public void chat(PlayerEvent.Chat event) {
+    public void chat(EventPlayer.Chat event) {
         if(!isEnabled()) return;
         if(!compactChat.getValue()) return;
 

@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.multiplayer;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
@@ -22,7 +22,7 @@ public class MentionModule extends Module {
     private long lastTrigger;
 
     @Subscribe
-    public void onChat(PlayerEvent.Chat ev) {
+    public void onChat(EventPlayer.Chat ev) {
         if (this.isEnabled()) {
             String[] messageParts = ev.getMessage().getUnformattedText().split(" ", 2);
 

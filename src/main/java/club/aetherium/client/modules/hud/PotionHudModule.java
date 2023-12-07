@@ -3,7 +3,7 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -46,7 +46,7 @@ public class PotionHudModule extends Module {
 
 
     @Subscribe
-    public void onModuleRender(Render2D event) {
+    public void onModuleRender(EventRenderHud event) {
         int offsetX = 21;
         int offsetY = 14;
         int i = 80;

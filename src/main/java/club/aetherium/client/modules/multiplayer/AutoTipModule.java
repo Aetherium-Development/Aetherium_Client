@@ -5,7 +5,7 @@ import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.api.util.impl.math.TimerUtil;
-import club.aetherium.client.events.Tick;
+import club.aetherium.client.events.EventTick;
 import com.google.common.eventbus.Subscribe;
 
 /**
@@ -18,7 +18,7 @@ public class AutoTipModule extends Module {
     private final TimerUtil timer = new TimerUtil();
 
     @Subscribe
-    public void onTick(Tick e) {
+    public void onTick(EventTick e) {
         try {
             boolean flag;
 

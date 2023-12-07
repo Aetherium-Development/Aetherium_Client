@@ -7,15 +7,12 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.HeadRenderUtil;
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
-import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import org.lwjgl.nanovg.NanoVG;
-import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
-import java.util.Optional;
 
 /**
  * @author refactoring
@@ -23,7 +20,7 @@ import java.util.Optional;
 @ModuleMetadata(name = "Target HUD", description = "Displays information about the target you're looking at.")
 public class TargetHUDModule extends Module {
     @Subscribe
-    public void render2d(Render2D r2d) {
+    public void render2d(EventRenderHud r2d) {
         if(!isEnabled()) return;
         getBounding().setW(300);
         getBounding().setH(100);

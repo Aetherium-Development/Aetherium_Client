@@ -1,6 +1,6 @@
 package club.aetherium.client.modules.hud;
 
-import club.aetherium.api.event.PlayerEvent;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
@@ -36,12 +36,12 @@ public class ComboCounterModule extends Module {
     }
 
     @Subscribe
-    public void onEntityAttack(PlayerEvent.Attack event) {
+    public void onEntityAttack(EventPlayer.Attack event) {
         target = event.getTarget().getEntityId();
     }
 
     @Subscribe
-    public void onEntityDamage(PlayerEvent.Damage event) {
+    public void onEntityDamage(EventPlayer.Damage event) {
         if (event.getTarget().getEntityId() == target) {
             dealHit();
         } else if (event.getTarget() == Minecraft.getMinecraft().thePlayer) {

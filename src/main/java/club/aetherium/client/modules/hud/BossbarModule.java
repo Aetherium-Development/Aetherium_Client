@@ -2,7 +2,7 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.client.events.Render2D;
+import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.ui.screen.ScreenEditHud;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.gui.Gui;
@@ -25,7 +25,7 @@ public class BossbarModule extends Module {
     private float prevX, prevY;
 
     @Subscribe
-    public void bossbarRender2d(Render2D.Bossbar b) {
+    public void bossbarRender2d(EventRenderHud.Bossbar b) {
         ScaledResolution res = new ScaledResolution(mc);
 
         prevX = getBounding().getX();
