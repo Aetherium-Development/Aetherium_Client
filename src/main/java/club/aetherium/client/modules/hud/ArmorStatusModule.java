@@ -42,8 +42,8 @@ public class ArmorStatusModule extends Module {
         {
             int color = Color.WHITE.getRGB();
 
-            getBounding().setW(125);
-            getBounding().setH(150);
+            getBoundedRectangle().setW(125);
+            getBoundedRectangle().setH(150);
 
             int offset = 3;
             GlStateManager.pushMatrix();
@@ -57,7 +57,7 @@ public class ArmorStatusModule extends Module {
 
                 if (itemStack != null)
                 {
-                    this.mc.getRenderItem().renderItemAndEffectIntoGUI(itemStack, (int) ((getBounding().getX() + 15) / 2F), (int) ((int) (((int) (getBounding().getY() + 15) + 2 + (offset * 30))) / 2F));
+                    this.mc.getRenderItem().renderItemAndEffectIntoGUI(itemStack, (int) ((getBoundedRectangle().getX() + 15) / 2F), (int) ((int) (((int) (getBoundedRectangle().getY() + 15) + 2 + (offset * 30))) / 2F));
                 }
 
                 offset--;
@@ -66,7 +66,7 @@ public class ArmorStatusModule extends Module {
             GlStateManager.popMatrix();
             GlStateManager.color(1, 1, 1, 1);
             GlStateManager.enableAlpha();
-            NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+            NanoVGHelper.getInstance().drawRoundedGradient(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
             offset = 3;
 
             for (int i = 0; i < this.mc.thePlayer.inventory.armorInventory.length; i++)
@@ -77,7 +77,7 @@ public class ArmorStatusModule extends Module {
                 {
                     if (itemStack.isItemStackDamageable())
                     {
-                        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, (int) (((itemStack.getMaxDamage() - itemStack.getItemDamage()) / (float) itemStack.getMaxDamage()) * 100) + "%", getBounding().getX() + (50), getBounding().getY() + 20  + (offset * (30)), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, new Color(color, true));
+                        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, (int) (((itemStack.getMaxDamage() - itemStack.getItemDamage()) / (float) itemStack.getMaxDamage()) * 100) + "%", getBoundedRectangle().getX() + (50), getBoundedRectangle().getY() + 20  + (offset * (30)), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, new Color(color, true));
                     }
                 }
 

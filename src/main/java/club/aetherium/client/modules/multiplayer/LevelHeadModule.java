@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import net.hypixel.api.HypixelAPI;
 import net.hypixel.api.apache.ApacheHttpClient;
@@ -9,13 +9,12 @@ import org.apache.commons.lang3.RandomUtils;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 
 /**
  * @author refactoring
  */
-@ModuleMetadata(name = "Level Head", description = "Renders a user's level on top of their head.", hud = false, category = MetaCategory.MULTIPLAYER)
+@ModuleMetadata(name = "Level Head", description = "Renders a user's level on top of their head.", hud = false, category = ModuleCategory.MULTIPLAYER)
 public class LevelHeadModule extends Module {
     private final Map<UUID, String> levelCache = new HashMap<>();
     private HypixelAPI api;

@@ -21,19 +21,19 @@ public class HorseStatusModule extends Module {
     @Subscribe
     public void render2d(EventRenderHud r2d) {
         if(!isEnabled()) return;
-        getBounding().setW(220);
-        getBounding().setH(75);
+        getBoundedRectangle().setW(220);
+        getBoundedRectangle().setH(75);
 
         if(mc.objectMouseOver.entityHit instanceof EntityHorse) {
             EntityHorse horse = (EntityHorse) mc.objectMouseOver.entityHit;
 
             if(mc.playerController.isRidingHorse()) return;
 
-            drawBackground(getBounding().getX(), getBounding().getY() - 3, getBounding().getW(), getBounding().getH());
+            drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY() - 3, getBoundedRectangle().getW(), getBoundedRectangle().getH());
 
-            drawString("Speed: " + getHorseSpeedRounded(horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()) + " m/s", getBounding().getX() + 10, getBounding().getY() + 10, 25
+            drawString("Speed: " + getHorseSpeedRounded(horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()) + " m/s", getBoundedRectangle().getX() + 10, getBoundedRectangle().getY() + 10, 25
                     , NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
-            drawString("Jump: " +  df.format(horse.getHorseJumpStrength() * 5.5) + " Blocks", getBounding().getX() + 10, getBounding().getY() + 37, 25
+            drawString("Jump: " +  df.format(horse.getHorseJumpStrength() * 5.5) + " Blocks", getBoundedRectangle().getX() + 10, getBoundedRectangle().getY() + 37, 25
                     , NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
         }
     }

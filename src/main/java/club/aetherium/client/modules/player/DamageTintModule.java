@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
@@ -19,7 +19,7 @@ import net.minecraft.util.ResourceLocation;
  * @date 12-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Damage Tint", description = "Renders a tint on top of the screen", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Damage Tint", description = "Renders a tint on top of the screen", category = ModuleCategory.PLAYER, hud = false)
 public class DamageTintModule extends Module {
     private SimpleAnimation animation = new SimpleAnimation(0.0F);
     private final ResourceLocation tex = new ResourceLocation("aetherium/images/tint.png");

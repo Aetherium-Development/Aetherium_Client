@@ -44,7 +44,7 @@ public class MinimapModule extends Module {
         InterfaceHandler.drawInterfaces(((IMinecraftMixin) mc).getTimer().renderPartialTicks);
         MinimapAnimation.tick();
 
-        this.getBounding().setW(75 * res.getScaleFactor());
-        this.getBounding().setH(75 * res.getScaleFactor());
+        this.getBoundedRectangle().setW(75 * res.getScaleFactor());
+        this.getBoundedRectangle().setH(75 * res.getScaleFactor());
     }
 }

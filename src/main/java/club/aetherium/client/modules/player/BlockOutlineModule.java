@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.ColorSetting;
@@ -14,7 +14,7 @@ import java.awt.*;
  * @date 07-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "Block Outline", description = "Shows outline around blocks", hud = false, category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "Block Outline", description = "Shows outline around blocks", hud = false, category = ModuleCategory.PLAYER)
 public class BlockOutlineModule extends Module {
     public BlockOutlineModule() {
         addSetting(new BooleanSetting("Outline", false));

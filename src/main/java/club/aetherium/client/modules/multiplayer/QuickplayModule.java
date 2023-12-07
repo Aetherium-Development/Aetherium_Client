@@ -1,8 +1,8 @@
 package club.aetherium.client.modules.multiplayer;
 
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.client.ui.qp.QuickplayScreen;
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.client.events.EventTick;
@@ -14,7 +14,7 @@ import org.lwjgl.input.Keyboard;
  * @date 08-11-2023
  * @project aetherium.client
  */
-@ModuleMetadata(name = "Quickplay", description = "Quickly play a game on Hypixel.", category = MetaCategory.MULTIPLAYER, hud = false)
+@ModuleMetadata(name = "Quickplay", description = "Quickly play a game on Hypixel.", category = ModuleCategory.MULTIPLAYER, hud = false)
 public class QuickplayModule extends Module {
     @Override
     public void init() {

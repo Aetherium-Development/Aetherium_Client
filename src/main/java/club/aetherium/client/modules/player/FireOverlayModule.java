@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
@@ -9,7 +9,7 @@ import club.aetherium.api.setting.config.FloatSetting;
 /**
  * @author refactoring
  */
-@ModuleMetadata(name = "Fire Overlay", description = "Customize the fire overlay.", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Fire Overlay", description = "Customize the fire overlay.", category = ModuleCategory.PLAYER, hud = false)
 public class FireOverlayModule extends Module {
     public FloatSetting fireOverlayHeight;
     public FloatSetting fireOverlayOpacity;

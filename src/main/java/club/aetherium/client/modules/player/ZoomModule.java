@@ -2,7 +2,7 @@ package club.aetherium.client.modules.player;
 
 import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
@@ -18,7 +18,7 @@ import org.lwjgl.input.Keyboard;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Zoom", description = "Allows you to zoom", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Zoom", description = "Allows you to zoom", category = ModuleCategory.PLAYER, hud = false)
 public class ZoomModule extends Module {
     private KeybindSetting keybind;
     private SimpleAnimation zoomAnimation = new SimpleAnimation(0.0F);

@@ -1,8 +1,8 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.modules;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
-import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.module.meta.ModuleCategory;
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.platform.Platform;
 import club.aetherium.api.setting.Setting;
@@ -15,7 +15,6 @@ import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.component.layout.GridBuilder;
-import club.aetherium.client.ui.screen.account.element.CrackedLoginElement;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.element.SearchElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.MetaCategoryElement;
@@ -28,7 +27,6 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -55,7 +53,7 @@ public class ModulesScreen extends UIScreen {
 
     private SearchElement crackedLoginElement;
     private Module selectedModule;
-    private MetaCategory selected = MetaCategory.ALL    ;
+    private ModuleCategory selected = ModuleCategory.ALL    ;
 
     private boolean hasInit = false;
     private boolean draggingScrollbar = false;
@@ -149,11 +147,11 @@ public class ModulesScreen extends UIScreen {
             NanoVGHelper.getInstance().drawIcon(IconHelper.times, window.getX() + window.getWidth() - 25, window.getY() + 55 / 2 + 3.5F, 23, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
             NanoVGHelper.getInstance().scissor(window.getX(), window.getY() + 58, window.getWidth(), window.getHeight() - 58);
 
-            Bounding bounding = new Bounding(window.getX() + window.getWidth() - 120, window.getY() + 82, 100, 40);
-            NanoVGHelper.getInstance().drawRoundedRect(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Back", bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2, 20f, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            BoundedRectangle boundedRectangle = new BoundedRectangle(window.getX() + window.getWidth() - 120, window.getY() + 82, 100, 40);
+            NanoVGHelper.getInstance().drawRoundedRect(boundedRectangle.getX(), boundedRectangle.getY(), boundedRectangle.getW(), boundedRectangle.getH(), 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Back", boundedRectangle.getX() + boundedRectangle.getW() / 2, boundedRectangle.getY() + boundedRectangle.getH() / 2, 20f, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
-            if(!wasMouseDown && Mouse.isButtonDown(0) && PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), Mouse.getX(), Platform.getMouse().getY())) {
+            if(!wasMouseDown && Mouse.isButtonDown(0) && PositionUtil.isRectHovered(boundedRectangle.getX(), boundedRectangle.getY(), boundedRectangle.getW(), boundedRectangle.getH(), Mouse.getX(), Platform.getMouse().getY())) {
                 selectedModule = null;
             } else if(Mouse.isButtonDown(0)) {
                 wasMouseDown = true;
@@ -178,14 +176,14 @@ public class ModulesScreen extends UIScreen {
 
             float mp = 0;
 
-            for (MetaCategory value : MetaCategory.values()) {
+            for (ModuleCategory value : ModuleCategory.values()) {
                 catElements.add(new MetaCategoryElement(value, window.getX() + 80 + mp, window.getY() + 80f));
                 mp += NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25f, value.getString()) + 30;
             }
 
                 if(crackedLoginElement.actualText.isEmpty()) {
                     AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
-                        if(!selected.equals(MetaCategory.ALL)) {
+                        if(!selected.equals(ModuleCategory.ALL)) {
                             if(selected.equals(m.getCategory())) {
                                 ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
                                 element.setHeight((int)gridBuilder.getHeight());
@@ -203,7 +201,7 @@ public class ModulesScreen extends UIScreen {
                     });
                 } else {
                     AetheriumClient.getInstance().getModuleManager().getModules().forEach(m -> {
-                        if(!selected.equals(MetaCategory.ALL)) {
+                        if(!selected.equals(ModuleCategory.ALL)) {
                             if(selected.equals(m.getCategory())) {
                                 if(m.getName().toLowerCase().contains(crackedLoginElement.actualText.toLowerCase())) {
                                     ModuleElement element = new ModuleElement(m, (int) (window.getX() + 80 + gridBuilder.getOffsetX()), (int) (window.getY() + 120 + gridBuilder.getOffsetY()), gridBuilder.getWidth());
@@ -326,9 +324,9 @@ public class ModulesScreen extends UIScreen {
                 el.mouseClicked(mouseX, mouseY, button);
             });
 
-            Bounding bounding = new Bounding(window.getX() + window.getWidth() - 30, window.getY() + 55 / 2, 32, 32);
+            BoundedRectangle boundedRectangle = new BoundedRectangle(window.getX() + window.getWidth() - 30, window.getY() + 55 / 2, 32, 32);
 
-            if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
+            if(PositionUtil.isRectHovered(boundedRectangle.getX(), boundedRectangle.getY(), boundedRectangle.getW(), boundedRectangle.getH(), mouseX, mouseY)) {
                 ((ModulesScreen)Page.MODULES.getScreen()).setSelectedModule(null);
             }
         } else {

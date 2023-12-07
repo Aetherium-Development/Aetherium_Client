@@ -1,6 +1,6 @@
 package club.aetherium.client.ui.screen.clickgui;
 
-import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.theme.PrimaryTheme;
@@ -9,7 +9,6 @@ import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.Window;
-import club.aetherium.api.util.impl.render.WindowUtil;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
@@ -18,18 +17,11 @@ import club.aetherium.client.ui.screen.ScreenEditHud;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import club.aetherium.client.ui.screen.clickgui.page.element.PageSelectorElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
-import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
-import org.lwjgl.util.Display;
-import ru.hogoshi.Animation;
-import ru.hogoshi.util.Easings;
 
-import java.awt.*;
-import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -120,9 +112,9 @@ public class ClickGUI extends UIScreen {
         NanoVGHelper.getInstance().drawRoundedRect(window.getX() + 10, (float)pageElementAnimation.getValue(), 40, 40, 10,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), 255));
 
-        Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
+        BoundedRectangle boundedRectangle = new BoundedRectangle(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
 
-        NanoVGHelper.getInstance().drawIcon(IconHelper.crop_alt, bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2, 20, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawIcon(IconHelper.crop_alt, boundedRectangle.getX() + boundedRectangle.getW() / 2, boundedRectangle.getY() + boundedRectangle.getH() / 2, 20, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         // +-
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.renderElement(mouseX, mouseY));
@@ -147,8 +139,8 @@ public class ClickGUI extends UIScreen {
     public void mousePressed(float mouseX, float mouseY, int button) {
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.mouseClicked(mouseX, mouseY, button));
         currentPage.getScreen().mousePressed(mouseX, mouseY, button);
-        Bounding bounding = new Bounding(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
-        if(PositionUtil.isRectHovered(bounding.getX(), bounding.getY(), bounding.getW(), bounding.getH(), mouseX, mouseY)) {
+        BoundedRectangle boundedRectangle = new BoundedRectangle(window.getX(), window.getY() + window.getHeight() - 60, 60, 60);
+        if(PositionUtil.isRectHovered(boundedRectangle.getX(), boundedRectangle.getY(), boundedRectangle.getW(), boundedRectangle.getH(), mouseX, mouseY)) {
             Minecraft.getMinecraft().displayGuiScreen(new ScreenEditHud());
         }
     }

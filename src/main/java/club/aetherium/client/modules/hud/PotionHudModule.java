@@ -59,9 +59,9 @@ public class PotionHudModule extends Module {
             GlStateManager.disableLighting();
             GlStateManager.pushMatrix();
             GlStateManager.scale(1f/getResolution().getScaleFactor(), 1f/getResolution().getScaleFactor(), 1f);
-            GL11.glTranslatef(getBounding().getX(), getBounding().getY(), 0.0f);
+            GL11.glTranslatef(getBoundedRectangle().getX(), getBoundedRectangle().getY(), 0.0f);
             GL11.glScalef(1.5f, 1.5f, 1.0f);
-            GL11.glTranslatef(-getBounding().getX(), -getBounding().getY(), 0.0f);
+            GL11.glTranslatef(-getBoundedRectangle().getX(), -getBoundedRectangle().getY(), 0.0f);
             int l = 33;
 
 
@@ -79,7 +79,7 @@ public class PotionHudModule extends Module {
                 {
                     Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("textures/gui/container/inventory.png"));
                     int i1 = potion.getStatusIconIndex();
-                    drawTexturedModalRect((int)(getBounding().getX() + offsetX) - 20, (int)(getBounding().getY() + i2) - offsetY, 0 + i1 % 8 * 18, 198 + i1 / 8 * 18, 18, 18);
+                    drawTexturedModalRect((int)(getBoundedRectangle().getX() + offsetX) - 20, (int)(getBoundedRectangle().getY() + i2) - offsetY, 0 + i1 % 8 * 18, 198 + i1 / 8 * 18, 18, 18);
                 }
 
                 String s1 = I18n.format(potion.getName(), new Object[0]);
@@ -96,9 +96,9 @@ public class PotionHudModule extends Module {
                     s1 = s1 + " " + I18n.format("enchantment.level.4", new Object[0]);
                 }
 
-                drawString(s1, getBounding().getX() + offsetX, (getBounding().getY() + i2) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
+                drawString(s1, getBoundedRectangle().getX() + offsetX, (getBoundedRectangle().getY() + i2) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
                 String s = Potion.getDurationString(potioneffect);
-                drawString(s, getBounding().getX() + offsetX, (getBounding().getY() + i2 + 10) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
+                drawString(s, getBoundedRectangle().getX() + offsetX, (getBoundedRectangle().getY() + i2 + 10) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
                 i2 += l;
             }
             GlStateManager.popMatrix();

@@ -1,8 +1,8 @@
 package club.aetherium.client.modules.player;
 
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
@@ -18,7 +18,7 @@ import net.minecraft.util.EnumParticleTypes;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Particles", description = "Allows you to customize your particles", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Particles", description = "Allows you to customize your particles", category = ModuleCategory.PLAYER, hud = false)
 public class ParticlesModule extends Module {
     @Override
     public void init() {

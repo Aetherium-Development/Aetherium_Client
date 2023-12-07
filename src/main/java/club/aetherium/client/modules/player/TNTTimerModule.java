@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.client.events.EventRenderHud;
 import com.google.common.eventbus.Subscribe;
@@ -23,7 +23,7 @@ import java.text.DecimalFormat;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "TNT Timer", description = "Renders a timer above TNT", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "TNT Timer", description = "Renders a timer above TNT", category = ModuleCategory.PLAYER, hud = false)
 public class TNTTimerModule extends Module {
     private boolean playingBedwars = false;
     private DecimalFormat timeFormatter = new DecimalFormat("0.00");

@@ -1,16 +1,15 @@
 package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.util.impl.render.DisplayUtil;
 
 /**
  * @author refactoring
  * @date 08-11-2023
  * @project aetherium.client
  */
-@ModuleMetadata(name = "Borderless Fullscreen", description = "Removes the borders from a fullscreen window", category = MetaCategory.GENERAL, hud = false)
+@ModuleMetadata(name = "Borderless Fullscreen", description = "Removes the borders from a fullscreen window", category = ModuleCategory.GENERAL, hud = false)
 public class WindowedFullscreenModule extends Module {
     private boolean wasFullScreen = false;
 

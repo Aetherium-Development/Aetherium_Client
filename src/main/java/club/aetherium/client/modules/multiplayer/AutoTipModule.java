@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.api.util.impl.math.TimerUtil;
@@ -13,7 +13,7 @@ import com.google.common.eventbus.Subscribe;
  * @date 08-11-2023
  * @project aetherium.client
  */
-@ModuleMetadata(name = "Auto Tip", description = "Automatically tips all the boosters on Hypixel.", category = MetaCategory.MULTIPLAYER, hud = false)
+@ModuleMetadata(name = "Auto Tip", description = "Automatically tips all the boosters on Hypixel.", category = ModuleCategory.MULTIPLAYER, hud = false)
 public class AutoTipModule extends Module {
     private final TimerUtil timer = new TimerUtil();
 

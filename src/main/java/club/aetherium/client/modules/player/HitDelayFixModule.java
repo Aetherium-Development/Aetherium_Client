@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;
@@ -15,7 +15,7 @@ import java.util.List;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Hit Delay Fix", description = "Fixes a bug which delays hits in 1.8.9.", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Hit Delay Fix", description = "Fixes a bug which delays hits in 1.8.9.", category = ModuleCategory.PLAYER, hud = false)
 public class HitDelayFixModule extends Module {
 
     public static HitDelayFixModule INSTANCE;

@@ -1,7 +1,6 @@
 package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;

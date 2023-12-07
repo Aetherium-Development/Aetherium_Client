@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.api.setting.config.ModeSetting;
@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * @date 17-11-2023
  * @project AetheriumFB
  */
-@ModuleMetadata(name = "Snaplook", description = "Switch your perspective with a keybind", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Snaplook", description = "Switch your perspective with a keybind", category = ModuleCategory.PLAYER, hud = false)
 public class SnaplookModule extends Module {
     private boolean active;
     private int previous;

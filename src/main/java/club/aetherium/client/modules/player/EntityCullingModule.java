@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.util.culling.EntityCullingModBase;
@@ -11,7 +11,7 @@ import club.aetherium.api.util.culling.EntityCullingModBase;
  * @date 13-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Entity Culling", description = "Cull entities", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Entity Culling", description = "Cull entities", category = ModuleCategory.PLAYER, hud = false)
 public class EntityCullingModule extends Module {
     @Override
     public void init() {

@@ -2,7 +2,7 @@ package club.aetherium.client.modules.general;
 
 import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.FloatSetting;
@@ -18,7 +18,7 @@ import net.minecraft.util.EnumParticleTypes;
  * @date 14-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Blood Particles", description = "Render blood particles when you hit someone.", category = MetaCategory.GENERAL, hud = false)
+@ModuleMetadata(name = "Blood Particles", description = "Render blood particles when you hit someone.", category = ModuleCategory.GENERAL, hud = false)
 public class BloodParticlesModule extends Module {
     private EntityLivingBase target;
 

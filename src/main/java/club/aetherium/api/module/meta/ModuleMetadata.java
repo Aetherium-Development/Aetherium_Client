@@ -15,5 +15,5 @@ public @interface ModuleMetadata {
     String name();
     String description();
     boolean hud() default true;
-    MetaCategory category() default MetaCategory.HUD;
+    ModuleCategory category() default ModuleCategory.HUD;
 }

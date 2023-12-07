@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;
@@ -22,7 +22,7 @@ import org.lwjgl.opengl.Display;
  */
 @ModuleMetadata(
         name = "Freelook",
-        description = "Look around yourself without moving your player", category = MetaCategory.PLAYER, hud = false)
+        description = "Look around yourself without moving your player", category = ModuleCategory.PLAYER, hud = false)
 public class FreelookModule extends Module {
     private boolean active;
     private float cameraYaw;

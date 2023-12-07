@@ -27,9 +27,9 @@ public class CompassModule extends Module {
         int angle6 = (int) MathHelper.wrapAngleTo180_float(mc.thePlayer.rotationYaw) * -1 - 360;
         float width = 500;
 
-        drawBackground(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH());
+        drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
 
-        NanoVGHelper.getInstance().scissor(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH());
+        NanoVGHelper.getInstance().scissor(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
 
         for(int i = 0; i<=2; i++) {
             for(double d = 0.0D; d<= 1.5D; d+=0.5D) {
@@ -49,20 +49,20 @@ public class CompassModule extends Module {
                     s = "E";
                 }
 
-                NanoVGHelper.getInstance().drawRect(this.getBounding().getX() + (width / 2) + angle - 2F, getBounding().getY(), 4, 18, -1);
-                NanoVGHelper.getInstance().drawRect(this.getBounding().getX() + (width / 2) + angle + 12F, getBounding().getY(), 4, 12, -1);
-                NanoVGHelper.getInstance().drawRect(this.getBounding().getX() + (width / 2) + angle + 26F, getBounding().getY(), 4, 12, -1);
-                NanoVGHelper.getInstance().drawRect(this.getBounding().getX() + (width / 2) + angle - 16F, getBounding().getY(), 4, 12, -1);
-                NanoVGHelper.getInstance().drawRect(this.getBounding().getX() + (width / 2) + angle - 30F, getBounding().getY(), 4, 12, -1);
+                NanoVGHelper.getInstance().drawRect(this.getBoundedRectangle().getX() + (width / 2) + angle - 2F, getBoundedRectangle().getY(), 4, 18, -1);
+                NanoVGHelper.getInstance().drawRect(this.getBoundedRectangle().getX() + (width / 2) + angle + 12F, getBoundedRectangle().getY(), 4, 12, -1);
+                NanoVGHelper.getInstance().drawRect(this.getBoundedRectangle().getX() + (width / 2) + angle + 26F, getBoundedRectangle().getY(), 4, 12, -1);
+                NanoVGHelper.getInstance().drawRect(this.getBoundedRectangle().getX() + (width / 2) + angle - 16F, getBoundedRectangle().getY(), 4, 12, -1);
+                NanoVGHelper.getInstance().drawRect(this.getBoundedRectangle().getX() + (width / 2) + angle - 30F, getBoundedRectangle().getY(), 4, 12, -1);
 
-                drawString(s, this.getBounding().getX() + (width / 2) + angle + 0.2f, this.getBounding().getY() + 35, 27f, NanoVGHelper.Alignment.CENTER, Color.WHITE);
+                drawString(s, this.getBoundedRectangle().getX() + (width / 2) + angle + 0.2f, this.getBoundedRectangle().getY() + 35, 27f, NanoVGHelper.Alignment.CENTER, Color.WHITE);
 
                 angle+= 90;
             }
         }
 
-        this.getBounding().setW(width);
-        this.getBounding().setH(60);
+        this.getBoundedRectangle().setW(width);
+        this.getBoundedRectangle().setH(60);
 
         NanoVGHelper.getInstance().clearScissors();
         NanoVGWrapper.endFrame();

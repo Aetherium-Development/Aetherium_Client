@@ -1,22 +1,18 @@
 package club.aetherium.client.ui.screen.hudeditor;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.PositionUtil;
-import club.aetherium.api.util.impl.render.TextRenderer;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
-import club.aetherium.client.ui.screen.clickgui.ClickGUI;
-import club.aetherium.client.ui.screen.hudeditor.util.SnapUtil;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
 import java.awt.*;
-import java.io.IOException;
 
 /**
  * @author refactoring
@@ -25,8 +21,8 @@ import java.io.IOException;
  */
 public class HudEditor extends UIScreen {
     private Module dragging = null;
-    private Bounding snapBoundingHorizontal = new Bounding(0, 0, 0, 0);
-    private Bounding snapBoundingVertical = new Bounding(0, 0, 0, 0);
+    private BoundedRectangle snapBoundedRectangleHorizontal = new BoundedRectangle(0, 0, 0, 0);
+    private BoundedRectangle snapBoundedRectangleVertical = new BoundedRectangle(0, 0, 0, 0);
 
     private boolean horizontal, vertical;
 
@@ -41,19 +37,19 @@ public class HudEditor extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         horizontal = false;
         vertical = false;
-        snapBoundingHorizontal = new Bounding(0, 0, 0, 0);
-        snapBoundingVertical = new Bounding(0, 0, 0, 0);
+        snapBoundedRectangleHorizontal = new BoundedRectangle(0, 0, 0, 0);
+        snapBoundedRectangleVertical = new BoundedRectangle(0, 0, 0, 0);
 
         if(dragging != null) {
-            dragging.getBounding().setX(mouseX - dragging.getOffsetX());
-            dragging.getBounding().setY(mouseY - dragging.getOffsetY());
+            dragging.getBoundedRectangle().setX(mouseX - dragging.getOffsetX());
+            dragging.getBoundedRectangle().setY(mouseY - dragging.getOffsetY());
         }
 
         for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
             if(module.isHud()) {
-                if(PositionUtil.isRectHovered(module.getBounding().getX(), module.getBounding().getY(), module.getBounding().getW(), module.getBounding().getH(), mouseX, mouseY)) {
-                    NanoVGHelper.getInstance().drawRect(module.getBounding().getX(), module.getBounding().getY(), module.getBounding().getW(), module.getBounding().getH(), new Color(0, 0, 0, 120));
-                    NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, module.getName(), module.getBounding().getX(), module.getBounding().getY() - 25f, 20f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, Color.WHITE);
+                if(PositionUtil.isRectHovered(module.getBoundedRectangle().getX(), module.getBoundedRectangle().getY(), module.getBoundedRectangle().getW(), module.getBoundedRectangle().getH(), mouseX, mouseY)) {
+                    NanoVGHelper.getInstance().drawRect(module.getBoundedRectangle().getX(), module.getBoundedRectangle().getY(), module.getBoundedRectangle().getW(), module.getBoundedRectangle().getH(), new Color(0, 0, 0, 120));
+                    NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, module.getName(), module.getBoundedRectangle().getX(), module.getBoundedRectangle().getY() - 25f, 20f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, Color.WHITE);
                 }
             }
 
@@ -66,15 +62,15 @@ public class HudEditor extends UIScreen {
     }
 
     public void snap(Module m) {
-        if(PositionUtil.isWithinBounds(dragging.getBounding().getX(), m.getBounding().getX(), 7)) {
-            dragging.getBounding().setX(m.getBounding().getX());
-            snapBoundingHorizontal.setX(dragging.getBounding().getX());
+        if(PositionUtil.isWithinBounds(dragging.getBoundedRectangle().getX(), m.getBoundedRectangle().getX(), 7)) {
+            dragging.getBoundedRectangle().setX(m.getBoundedRectangle().getX());
+            snapBoundedRectangleHorizontal.setX(dragging.getBoundedRectangle().getX());
             horizontal = true;
         }
 
-        if(PositionUtil.isWithinBounds(dragging.getBounding().getY(), m.getBounding().getY(), 7)) {
-            dragging.getBounding().setY(m.getBounding().getY());
-            snapBoundingVertical.setY(dragging.getBounding().getY());
+        if(PositionUtil.isWithinBounds(dragging.getBoundedRectangle().getY(), m.getBoundedRectangle().getY(), 7)) {
+            dragging.getBoundedRectangle().setY(m.getBoundedRectangle().getY());
+            snapBoundedRectangleVertical.setY(dragging.getBoundedRectangle().getY());
             vertical = true;
         }
 
@@ -91,11 +87,11 @@ public class HudEditor extends UIScreen {
 //        }
 
         if(horizontal) {
-            NanoVGHelper.getInstance().drawRect(snapBoundingHorizontal.getX(), 0, 2, Display.getHeight(), Color.BLACK);
+            NanoVGHelper.getInstance().drawRect(snapBoundedRectangleHorizontal.getX(), 0, 2, Display.getHeight(), Color.BLACK);
         }
 
         if(vertical) {
-            NanoVGHelper.getInstance().drawRect(0, snapBoundingVertical.getY(), Display.getWidth(), 2, Color.BLACK);
+            NanoVGHelper.getInstance().drawRect(0, snapBoundedRectangleVertical.getY(), Display.getWidth(), 2, Color.BLACK);
         }
     }
 
@@ -110,10 +106,10 @@ public class HudEditor extends UIScreen {
     public void mousePressed(float mouseX, float mouseY, int button) {
         if (dragging == null) {
             for (Module module : AetheriumClient.getInstance().getModuleManager().getEnabledModules()) {
-                if (PositionUtil.isRectHovered(module.getBounding().getX(), module.getBounding().getY(), module.getBounding().getW(), module.getBounding().getH(), mouseX, mouseY)) {
+                if (PositionUtil.isRectHovered(module.getBoundedRectangle().getX(), module.getBoundedRectangle().getY(), module.getBoundedRectangle().getW(), module.getBoundedRectangle().getH(), mouseX, mouseY)) {
                     dragging = module;
-                    dragging.setOffsetX(mouseX - dragging.getBounding().getX());
-                    dragging.setOffsetY(mouseY - dragging.getBounding().getY());
+                    dragging.setOffsetX(mouseX - dragging.getBoundedRectangle().getX());
+                    dragging.setOffsetY(mouseY - dragging.getBoundedRectangle().getY());
                 }
             }
         }

@@ -2,7 +2,7 @@ package club.aetherium.client.modules.hud;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
@@ -29,24 +29,24 @@ public class WAILAModule extends Module {
 
     @Subscribe
     public void onBlur(EventBlur event) {
-        Bounding bounding = getBounding();
+        BoundedRectangle boundedRectangle = getBoundedRectangle();
 
-        getBounding().setW(170);
+        getBoundedRectangle().setW(170);
 
         if(AetheriumClient.getInstance().getSettings().getBooleanSetting("Modern Font").getValue()) {
-            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
+            if (boundedRectangle.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
+                boundedRectangle.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 30);
             }
         } else {
-            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 80);
+            if (boundedRectangle.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText() + 30)) {
+                boundedRectangle.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, getText()) + 80);
             }
         }
         float scaleFactor = 1;
-        int x = (int) ((getBounding().getX()) / scaleFactor);
-        int y = (int) ((getBounding().getY()) / scaleFactor);
-        int width = (int) (getBounding().getW() / scaleFactor);
-        int height = (int) (getBounding().getH() / scaleFactor);
+        int x = (int) ((getBoundedRectangle().getX()) / scaleFactor);
+        int y = (int) ((getBoundedRectangle().getY()) / scaleFactor);
+        int width = (int) (getBoundedRectangle().getW() / scaleFactor);
+        int height = (int) (getBoundedRectangle().getH() / scaleFactor);
         GlStateManager.pushMatrix();
         ScaledResolution window = new ScaledResolution(mc);
         GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);

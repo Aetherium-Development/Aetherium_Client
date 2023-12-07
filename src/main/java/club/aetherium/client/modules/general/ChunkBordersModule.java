@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.general;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.ColorSetting;
 import club.aetherium.client.events.EventRenderHud;
@@ -20,7 +20,7 @@ import java.awt.*;
  * @date 14-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Chunk Borders", description = "Renders borders in chunks.", category = MetaCategory.GENERAL, hud = false)
+@ModuleMetadata(name = "Chunk Borders", description = "Renders borders in chunks.", category = ModuleCategory.GENERAL, hud = false)
 public class ChunkBordersModule extends Module {
     @Override
     public void init() {

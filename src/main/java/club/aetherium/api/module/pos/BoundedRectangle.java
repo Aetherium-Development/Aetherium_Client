@@ -13,11 +13,11 @@ import java.awt.*;
  * @project Aetherium_Client
  */
 @Getter @Setter
-public class Bounding {
+public class BoundedRectangle {
     private float x, y, w, h;
     private Rectangle bounds;
 
-    public Bounding(float x, float y, float w, float h) {
+    public BoundedRectangle(float x, float y, float w, float h) {
         this.x = x;
         this.y = y;
         this.w = w;

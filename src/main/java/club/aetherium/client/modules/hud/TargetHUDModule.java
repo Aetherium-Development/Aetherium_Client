@@ -22,23 +22,23 @@ public class TargetHUDModule extends Module {
     @Subscribe
     public void render2d(EventRenderHud r2d) {
         if(!isEnabled()) return;
-        getBounding().setW(300);
-        getBounding().setH(100);
+        getBoundedRectangle().setW(300);
+        getBoundedRectangle().setH(100);
         NanoVGWrapper.startFrame();
         if(mc.objectMouseOver != null) {
             if(mc.objectMouseOver.entityHit instanceof EntityPlayer) {
-                if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()) + 30 >= getBounding().getW()) {
-                    getBounding().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()) + 30);
+                if(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()) + 30 >= getBoundedRectangle().getW()) {
+                    getBoundedRectangle().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()) + 30);
                 }
 
-                drawBackground(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH());
+                drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
                 if(AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue().equals("Gradient")) {
-                    NanoVGHelper.getInstance().drawImage(HeadRenderUtil.getHeadLocation(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()), ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 10);
+                    NanoVGHelper.getInstance().drawImage(HeadRenderUtil.getHeadLocation(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()), ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBoundedRectangle().getX() + 10, getBoundedRectangle().getY() + 10, 80, 80, 10);
                 } else {
-                    NanoVGHelper.getInstance().drawImage(HeadRenderUtil.getHeadLocation(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()), ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBounding().getX() + 10, getBounding().getY() + 10, 80, 80, 0);
+                    NanoVGHelper.getInstance().drawImage(HeadRenderUtil.getHeadLocation(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName()), ((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBoundedRectangle().getX() + 10, getBoundedRectangle().getY() + 10, 80, 80, 0);
                 }
-                drawString(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBounding().getX() + 110, getBounding().getY() + 25 + 3, 25, NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
-                drawString(((EntityPlayer) mc.objectMouseOver.entityHit).getHealth() + " hearts", getBounding().getX() + 110, getBounding().getY() + 50 + 3, 22, NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+                drawString(((EntityPlayer) mc.objectMouseOver.entityHit).getGameProfile().getName(), getBoundedRectangle().getX() + 110, getBoundedRectangle().getY() + 25 + 3, 25, NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
+                drawString(((EntityPlayer) mc.objectMouseOver.entityHit).getHealth() + " hearts", getBoundedRectangle().getX() + 110, getBoundedRectangle().getY() + 50 + 3, 22, NanoVG.NVG_ALIGN_TOP | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
             }
         }
         NanoVGWrapper.endFrame();

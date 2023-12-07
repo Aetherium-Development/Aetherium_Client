@@ -2,7 +2,6 @@
 package club.aetherium.client.ui.screen.account.element;
 
 import club.aetherium.api.account.Account;
-import club.aetherium.api.module.pos.Bounding;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;

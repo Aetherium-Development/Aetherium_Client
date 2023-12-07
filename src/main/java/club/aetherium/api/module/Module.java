@@ -1,8 +1,8 @@
 package club.aetherium.api.module;
 
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
-import club.aetherium.api.module.pos.Bounding;
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.setting.Setting;
@@ -38,14 +38,14 @@ public abstract class Module {
     /**
      * The bounding of the module
      */
-    private final Bounding bounding = new Bounding(10, 10, 100, 50);
+    private final BoundedRectangle boundedRectangle = new BoundedRectangle(10, 10, 100, 50);
     private float offsetX, offsetY;
     private float xOffset, yOffset;
 
     private final SimpleAnimation settingsHover = new SimpleAnimation(0f);
 
     // Metadata of the Module
-    private final MetaCategory category = this.getClass().getAnnotation(ModuleMetadata.class).category();
+    private final ModuleCategory category = this.getClass().getAnnotation(ModuleMetadata.class).category();
     private final String name = this.getClass().getAnnotation(ModuleMetadata.class).name();
     private final String description = this.getClass().getAnnotation(ModuleMetadata.class).description();
     private final boolean hud = this.getClass().getAnnotation(ModuleMetadata.class).hud();
@@ -69,8 +69,8 @@ public abstract class Module {
 //            this.addSetting(new ColorSetting("Foreground Color", new Color(255, 255, 255)));
 //        }
         if(hud) {
-            bounding.setW(160);
-            bounding.setH(45);
+            boundedRectangle.setW(160);
+            boundedRectangle.setH(45);
         }
         init();
     }
@@ -92,14 +92,14 @@ public abstract class Module {
         NanoVGHelper.getInstance().render((vg) -> {
             String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
             if (mode.equals("Gradient")) {
-                NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
+                NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, getText(), boundedRectangle.getX() + boundedRectangle.getW() / 2, boundedRectangle.getY() + boundedRectangle.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
             } else if (mode.equals("Vanilla")) {
-                NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, getText(), bounding.getX() + bounding.getW() / 2, bounding.getY() + bounding.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
+                NanoVGHelper.getInstance().drawString(FontStorage.MC_REG, getText(), boundedRectangle.getX() + boundedRectangle.getW() / 2, boundedRectangle.getY() + boundedRectangle.getH() / 2 + 1, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER, Color.WHITE);
             }
         });
 
-        prevX = bounding.getX();
-        prevY = bounding.getY();
+        prevX = boundedRectangle.getX();
+        prevY = boundedRectangle.getY();
     }
 
     @Subscribe
@@ -110,26 +110,26 @@ public abstract class Module {
             adjustToBounds();
         }
 
-        bounding.setW(160);
-        bounding.setH(45);
+        boundedRectangle.setW(160);
+        boundedRectangle.setH(45);
 
         String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
         if (mode.equals("Gradient")) {
-            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText() + 30)) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText()) + 30);
+            if (boundedRectangle.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText() + 30)) {
+                boundedRectangle.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText()) + 30);
             }
         } else if (mode.equals("Vanilla")) {
-            if (bounding.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 30)) {
-                bounding.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText()) + 30);
+            if (boundedRectangle.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 30)) {
+                boundedRectangle.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText()) + 30);
             }
         }
 
         NanoVGWrapper.startFrame();
 
         if (mode.equals("Gradient")) {
-            NanoVGHelper.getInstance().drawRoundedGradient(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+            NanoVGHelper.getInstance().drawRoundedGradient(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
         } else if (mode.equals("Vanilla")) {
-            NanoVGHelper.getInstance().drawRect(getBounding().getX(), getBounding().getY(), getBounding().getW(), getBounding().getH(), new Color(0, 0, 0, 120));
+            NanoVGHelper.getInstance().drawRect(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH(), new Color(0, 0, 0, 120));
         }
 
         NanoVGWrapper.endFrame();
@@ -139,24 +139,24 @@ public abstract class Module {
         int screenWidth = Display.getWidth();
         int screenHeight = Display.getHeight();
 
-        float deltaX = prevX - bounding.getX();
-        float deltaY = prevY - bounding.getY();
+        float deltaX = prevX - boundedRectangle.getX();
+        float deltaY = prevY - boundedRectangle.getY();
 
-        xOffset = Math.min(deltaX, (float) screenWidth / 2 - bounding.getW() / 2);
-        yOffset = Math.min(deltaY, (float) screenHeight / 2 - bounding.getH() / 2);
+        xOffset = Math.min(deltaX, (float) screenWidth / 2 - boundedRectangle.getW() / 2);
+        yOffset = Math.min(deltaY, (float) screenHeight / 2 - boundedRectangle.getH() / 2);
 
-        return bounding.getX() < offsetX ||
-                bounding.getX() + bounding.getW() > screenWidth - offsetX ||
-                bounding.getY() < offsetY ||
-                bounding.getY() + bounding.getH() > screenHeight - offsetY;
+        return boundedRectangle.getX() < offsetX ||
+                boundedRectangle.getX() + boundedRectangle.getW() > screenWidth - offsetX ||
+                boundedRectangle.getY() < offsetY ||
+                boundedRectangle.getY() + boundedRectangle.getH() > screenHeight - offsetY;
     }
 
     private void adjustToBounds() {
         int screenWidth = Display.getWidth();
         int screenHeight = Display.getHeight();
 
-        bounding.setX(Math.max(xOffset, Math.min(screenWidth - bounding.getW() - offsetX, bounding.getX())));
-        bounding.setY(Math.max(yOffset, Math.min(screenHeight - bounding.getH() - offsetY, bounding.getY())));
+        boundedRectangle.setX(Math.max(xOffset, Math.min(screenWidth - boundedRectangle.getW() - offsetX, boundedRectangle.getX())));
+        boundedRectangle.setY(Math.max(yOffset, Math.min(screenHeight - boundedRectangle.getH() - offsetY, boundedRectangle.getY())));
     }
 
     public void setEnabled(boolean enabled) {

@@ -159,8 +159,8 @@ public class KeystrokesModule extends Module {
         try {
             Minecraft mc = Minecraft.getMinecraft();
 
-            getBounding().setW(mode.getTotalWidth());
-            getBounding().setH(mode.getTotalHeight());
+            getBoundedRectangle().setW(mode.getTotalWidth());
+            getBoundedRectangle().setH(mode.getTotalHeight());
 
             for (Key key : mode.getKeys()) {
                 String keyName = key.getName();
@@ -172,8 +172,8 @@ public class KeystrokesModule extends Module {
                     NanoVGHelper.getInstance().drawString(
                             FontStorage.MEDIUM,
                             keyName,
-                            (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
-                            (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
+                            (int) (getBoundedRectangle().getX() + key.getX() + key.getWidth() / 2),
+                            (int) (getBoundedRectangle().getY() + key.getY() + key.getHeight() / 2) + 1,
                             25,
                             NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
                             ColorUtil.transition(Color.BLACK,Color.WHITE,  key.getAnimate().getValue())
@@ -182,8 +182,8 @@ public class KeystrokesModule extends Module {
                     NanoVGHelper.getInstance().drawString(
                             FontStorage.MC_REG,
                             keyName,
-                            (int) (getBounding().getX() + key.getX() + key.getWidth() / 2),
-                            (int) (getBounding().getY() + key.getY() + key.getHeight() / 2) + 1,
+                            (int) (getBoundedRectangle().getX() + key.getX() + key.getWidth() / 2),
+                            (int) (getBoundedRectangle().getY() + key.getY() + key.getHeight() / 2) + 1,
                             25,
                             NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_CENTER,
                             ColorUtil.transition(Color.BLACK,Color.WHITE,  key.getAnimate().getValue())
@@ -206,11 +206,11 @@ public class KeystrokesModule extends Module {
         try {
             for (Key key : mode.getKeys()) {
                 float scaleFactor = 1;
-                getBounding().setW(mode.getTotalWidth());
-                getBounding().setH(mode.getTotalHeight());
+                getBoundedRectangle().setW(mode.getTotalWidth());
+                getBoundedRectangle().setH(mode.getTotalHeight());
 
-                int x = (int) ((getBounding().getX() + key.getX()) / scaleFactor);
-                int y = (int) ((getBounding().getY() + key.getY()) / scaleFactor);
+                int x = (int) ((getBoundedRectangle().getX() + key.getX()) / scaleFactor);
+                int y = (int) ((getBoundedRectangle().getY() + key.getY()) / scaleFactor);
                 int width = (int) (key.getWidth() / scaleFactor);
                 int height = (int) (key.getHeight() / scaleFactor);
 

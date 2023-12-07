@@ -52,8 +52,8 @@ public class Profile {
                     m.setEnabled(jsonObj.get("enabled").getAsBoolean());
 
                     if (m.isHud()) {
-                        m.getBounding().setX(jsonObj.get("x").getAsFloat());
-                        m.getBounding().setY(jsonObj.get("y").getAsFloat());
+                        m.getBoundedRectangle().setX(jsonObj.get("x").getAsFloat());
+                        m.getBoundedRectangle().setY(jsonObj.get("y").getAsFloat());
                     }
 
                     jsonObj.get("settings").getAsJsonArray().forEach(jsonElement2 -> {
@@ -134,8 +134,8 @@ public class Profile {
             modJson.addProperty("enabled", module.isEnabled());
 
             if(module.isHud()) {
-                modJson.addProperty("x", module.getBounding().getX());
-                modJson.addProperty("y", module.getBounding().getY());
+                modJson.addProperty("x", module.getBoundedRectangle().getX());
+                modJson.addProperty("y", module.getBoundedRectangle().getY());
             }
 
             JsonArray settings = new JsonArray();

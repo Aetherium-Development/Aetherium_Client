@@ -2,7 +2,7 @@ package club.aetherium.client.modules.multiplayer;
 
 import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
  * @date 12-11-2023
  * @project aether
  */
-@ModuleMetadata(name = "Auto Friend", description = "Automatically accepts friend requests on Hypixel.", hud = false, category = MetaCategory.MULTIPLAYER)
+@ModuleMetadata(name = "Auto Friend", description = "Automatically accepts friend requests on Hypixel.", hud = false, category = ModuleCategory.MULTIPLAYER)
 public class AutoFriendModule extends Module {
     private Pattern pattern;
 

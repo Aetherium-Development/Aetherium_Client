@@ -10,14 +10,14 @@ import lombok.Getter;
  * @project Aetherium_Client
  */
 @Getter
-public enum MetaCategory {
+public enum ModuleCategory {
     ALL("All"),
     GENERAL("General"),
     HUD("HUD"),
     MULTIPLAYER("Multiplayer"),
     PLAYER("Player");
 
-    MetaCategory(String category) {
+    ModuleCategory(String category) {
         this.string = category;
     }
 

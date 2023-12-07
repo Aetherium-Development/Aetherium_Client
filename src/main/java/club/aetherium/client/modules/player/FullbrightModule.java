@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 
 /**
@@ -9,7 +9,7 @@ import club.aetherium.api.module.meta.ModuleMetadata;
  * @date 05-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "Fullbright", description = "Makes everything bright", category = MetaCategory.PLAYER, hud = false)
+@ModuleMetadata(name = "Fullbright", description = "Makes everything bright", category = ModuleCategory.PLAYER, hud = false)
 public class FullbrightModule extends Module {
     private float previousGamma = 0; // previous gamma that was used before changing
 

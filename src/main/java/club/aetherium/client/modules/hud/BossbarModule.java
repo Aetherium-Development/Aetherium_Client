@@ -28,10 +28,10 @@ public class BossbarModule extends Module {
     public void bossbarRender2d(EventRenderHud.Bossbar b) {
         ScaledResolution res = new ScaledResolution(mc);
 
-        prevX = getBounding().getX();
-        prevY = getBounding().getY();
-        getBounding().setX(getBounding().getX() / res.getScaleFactor());
-        getBounding().setY(getBounding().getY() / res.getScaleFactor());
+        prevX = getBoundedRectangle().getX();
+        prevY = getBoundedRectangle().getY();
+        getBoundedRectangle().setX(getBoundedRectangle().getX() / res.getScaleFactor());
+        getBoundedRectangle().setY(getBoundedRectangle().getY() / res.getScaleFactor());
 
         if(isEnabled()) b.setCanceled(true);
 
@@ -41,10 +41,10 @@ public class BossbarModule extends Module {
             this.render();
         }
 
-        this.getBounding().setW(182 * res.getScaleFactor());
-        this.getBounding().setH(18 * res.getScaleFactor());
-        this.getBounding().setX(prevX);
-        this.getBounding().setY(prevY);
+        this.getBoundedRectangle().setW(182 * res.getScaleFactor());
+        this.getBoundedRectangle().setH(18 * res.getScaleFactor());
+        this.getBoundedRectangle().setX(prevX);
+        this.getBoundedRectangle().setY(prevY);
     }
 
 
@@ -56,19 +56,19 @@ public class BossbarModule extends Module {
             int j = 182;
             this.mc.getTextureManager().bindTexture(Gui.icons);
             int l = (int)(BossStatus.healthScale * (float)(j + 1));
-            drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 74, j, 5);
-            drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 74, j, 5);
+            drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 74, j, 5);
+            drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 74, j, 5);
 
             if (l > 0)
             {
-                drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 79, l, 5);
+                drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 79, l, 5);
             }
 
             this.mc.getTextureManager().bindTexture(Gui.icons);
 
             String s = BossStatus.bossName;
 
-            mc.fontRendererObj.drawStringWithShadow(s, (((182 / 2) - (mc.fontRendererObj.getStringWidth(s) / 2)) + this.getBounding().getX()), (this.getBounding().getY() - 10) + offset, 16777215);
+            mc.fontRendererObj.drawStringWithShadow(s, (((182 / 2) - (mc.fontRendererObj.getStringWidth(s) / 2)) + this.getBoundedRectangle().getX()), (this.getBoundedRectangle().getY() - 10) + offset, 16777215);
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             this.mc.getTextureManager().bindTexture(Gui.icons);
         }
@@ -81,19 +81,19 @@ public class BossbarModule extends Module {
         int j = 182;
         this.mc.getTextureManager().bindTexture(Gui.icons);
         int l = (int)(BossStatus.healthScale * (float)(j + 1));
-        drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 74, j, 5);
-        drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 74, j, 5);
+        drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 74, j, 5);
+        drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 74, j, 5);
 
         if (l > 0)
         {
-            drawTexturedModalRect(this.getBounding().getX(), this.getBounding().getY() + offset + 1, 0, 79, l, 5);
+            drawTexturedModalRect(this.getBoundedRectangle().getX(), this.getBoundedRectangle().getY() + offset + 1, 0, 79, l, 5);
         }
 
         this.mc.getTextureManager().bindTexture(Gui.icons);
 
         String s = EnumChatFormatting.AQUA +  "Aetherium Client";
 
-        mc.fontRendererObj.drawStringWithShadow(s, (((182 / 2) - (mc.fontRendererObj.getStringWidth(s) / 2)) + this.getBounding().getX()), (this.getBounding().getY() - 10) + offset, 16777215);
+        mc.fontRendererObj.drawStringWithShadow(s, (((182 / 2) - (mc.fontRendererObj.getStringWidth(s) / 2)) + this.getBoundedRectangle().getX()), (this.getBoundedRectangle().getY() - 10) + offset, 16777215);
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         this.mc.getTextureManager().bindTexture(Gui.icons);
     }

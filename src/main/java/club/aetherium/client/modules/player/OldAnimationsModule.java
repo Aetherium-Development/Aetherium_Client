@@ -1,7 +1,7 @@
 package club.aetherium.client.modules.player;
 
 import club.aetherium.api.module.Module;
-import club.aetherium.api.module.meta.MetaCategory;
+import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.client.events.EventTick;
@@ -20,7 +20,7 @@ import net.minecraft.util.MovingObjectPosition;
  * @date 03-11-2023
  * @project Aetherium_Client
  */
-@ModuleMetadata(name = "1.7 Animations", description = "Restores the old 1.7 animations", hud = false, category = MetaCategory.PLAYER)
+@ModuleMetadata(name = "1.7 Animations", description = "Restores the old 1.7 animations", hud = false, category = ModuleCategory.PLAYER)
 public class OldAnimationsModule extends Module {
     public BooleanSetting blockHit;
     public BooleanSetting eating;
