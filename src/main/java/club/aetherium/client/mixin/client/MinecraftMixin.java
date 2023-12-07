@@ -9,7 +9,9 @@ import club.aetherium.client.modules.player.HitDelayFixModule;
 import club.aetherium.client.modules.player.MotionBlurModule;
 import club.aetherium.client.ui.screen.ScreenSplash;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.main.GameConfiguration;
+import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.DefaultResourcePack;
 import net.minecraft.client.settings.GameSettings;
@@ -45,8 +47,9 @@ public abstract class MinecraftMixin {
     @Shadow private boolean fullscreen;
 
     @Shadow public GameSettings gameSettings;
-    @Shadow
-    public int leftClickCounter;
+    @Shadow public int leftClickCounter;
+    @Shadow public WorldClient theWorld;
+    @Shadow public GuiScreen currentScreen;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     public void init$RETURN(GameConfiguration config, CallbackInfo ci) {
@@ -154,6 +157,14 @@ public abstract class MinecraftMixin {
         AetheriumClient.getInstance().getNotificationManager().hook$render();
     }
 
+    /**
+     * @author Spectra
+     * @reason Makes guis more responsive and smoother
+     */
+    @Overwrite
+    public int getLimitFramerate() {
+        return this.theWorld == null && this.currentScreen != null ? 120 : this.gameSettings.limitFramerate;
+    }
 
     /**
      * @author ref
