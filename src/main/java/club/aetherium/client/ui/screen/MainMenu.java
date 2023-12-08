@@ -79,7 +79,7 @@ public class MainMenu extends UIScreen {
             AetheriumClient.getInstance().setHasSentNoServicesNotification(true);
         }
 
-        particles = SnowfallParticles.create(160, Display.getWidth(), Display.getHeight());
+        particles = SnowfallParticles.create(220, Display.getWidth(), Display.getHeight());
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);

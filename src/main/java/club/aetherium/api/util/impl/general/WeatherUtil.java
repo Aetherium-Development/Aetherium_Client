@@ -53,8 +53,6 @@ public class WeatherUtil {
             str = weatherData.current.temperature_2m + "°C";
         }
 
-        System.out.println(str);
-
         return str;
     }
 
@@ -64,13 +62,11 @@ public class WeatherUtil {
             String longitude = IPUtil.getLongitude();
 
             if (weatherData != null) {
-                System.out.println(weatherData.current.wind_speed_10m + "km/h");
                 return weatherData.current.wind_speed_10m + "km/h";
             } else {
                 String response = IOUtils.toString(new URI(getWeatherURI(latitude, longitude)));
                 WeatherData weatherData = new Gson().fromJson(response, WeatherData.class);
                 WeatherUtil.weatherData = weatherData;
-                System.out.println(weatherData.current.wind_speed_10m + "km/h");
                 return weatherData.current.wind_speed_10m + "km/h";
             }
         } catch (Exception e) {

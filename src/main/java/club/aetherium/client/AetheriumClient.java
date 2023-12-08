@@ -17,6 +17,7 @@ import club.aetherium.client.events.EventKeyDown;
 import club.aetherium.client.events.EventTick;
 import club.aetherium.client.mixin.client.MinecraftMixin;
 import club.aetherium.api.util.impl.io.Logger;
+import club.aetherium.client.ui.screen.ScreenSplash;
 import club.aetherium.client.ui.screen.clickgui.ClickGUI;
 import club.aetherium.socket.Server;
 import club.aetherium.socket.SocketConnection;
@@ -30,6 +31,8 @@ import lombok.Setter;
 import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
@@ -99,6 +102,7 @@ import java.util.Date;
         Display.setTitle("Aetherium Client v" + this.getVersion());
 
         Logger.info("Starting up....");
+        ScreenSplash.setProgress(18, "Loading client");
 
         this.cosmeticsManager = new club.aetherium.api.cosmetics.CosmeticsManager();
         this.cosmeticsManager.register(new CosmeticBandanna());
@@ -106,6 +110,7 @@ import java.util.Date;
 
         try {
             Logger.info("Connecting to Services");
+            ScreenSplash.setProgress(19, "Connecting to services");
             this.connection.connect();
             this.connection.sendPacket(new LoginPacket("Spectra", CipherUtil.sha512("test")));
         }
@@ -114,21 +119,29 @@ import java.util.Date;
         }
 
         // define all the shit
+        ScreenSplash.setProgress(20, "Loading themes");
         Logger.info("Loading Themes");
         this.themeManager = new ThemeManager();
+        ScreenSplash.setProgress(21, "Loading Modules");
         Logger.info("Loading Modules");
         this.moduleManager = new ModuleManager();
+        ScreenSplash.setProgress(22, "Loading UI");
         Logger.info("Loading UI");
         this.clickGUI = new ClickGUI();
+        ScreenSplash.setProgress(23, "Loading profiles");
         Logger.info("Loading Profiles");
         this.profileManager = new ProfileManager();
+        ScreenSplash.setProgress(24, "Loading accounts");
         Logger.info("Loading Accounts");
         this.accountManager = new AccountManager();
         Logger.info("Loading Notifications");
         this.notificationManager = new NotificationManager();
 
+        ScreenSplash.setProgress(25, "Applying configurations");
         Logger.info("Applying configurations");
         profileManager.load();
+
+        ScreenSplash.setProgress(26, "Finishing up");
 
         Logger.info("Starting threads");
         new Thread(DiscordIPC::connect, "Discord IPC Thread").start();
@@ -172,7 +185,8 @@ import java.util.Date;
      *
      * @return The version
      */
-    public static String getVersion() {
+    @Contract(pure = true)
+    public static @NotNull String getVersion() {
         return "2023.3a";
     }
 
@@ -181,7 +195,8 @@ import java.util.Date;
      *
      * @return The version hash
      */
-    public static String getVersionHash() {
+    @Contract(pure = true)
+    public static @NotNull String getVersionHash() {
         return String.valueOf(getVersion().hashCode());
     }
 }

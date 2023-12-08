@@ -22,9 +22,8 @@ import java.util.List;
 public class SnowfallParticles {
     private float WIDTH = Display.getWidth();
     private float HEIGHT = Display.getHeight();
-
     private final List<Particle> particles = new ArrayList<>();
-
+    private float fromX, toX;
     private final int particleCount;
 
     /**
@@ -55,9 +54,11 @@ public class SnowfallParticles {
 
     private void createParticles() {
         for (int i = 0; i < particleCount; i++) {
-            float x = RandomUtils.nextFloat(0, WIDTH);
-            float speed = RandomUtils.nextFloat(0, 0.7f);
-            particles.add(new Particle(x, 0, speed));
+            Particle particle = new Particle(0, 0, 0);
+            particle.reset();
+            particle.y = RandomUtils.nextFloat(0, HEIGHT);
+            particle.x = RandomUtils.nextFloat(0, WIDTH);
+            particles.add(particle);
         }
     }
 
@@ -78,13 +79,13 @@ public class SnowfallParticles {
         update();
 
         for (Particle particle : particles) {
-            NanoVGHelper.getInstance().drawRoundedRect(particle.getX(), particle.getY(), 10, 10, 10, new Color(255, 255, 255, (int)(particle.getAlpha() * 255f)));
+            NanoVGHelper.getInstance().drawRoundedRect(particle.getX(), particle.getY(), particle.size, particle.size, particle.size / 2, new Color(255, 255, 255, (int)(particle.getAlpha() * 255f)));
         }
     }
 
     private class Particle {
 
-        private float x, y, speed, alpha;
+        private float x, y, speed, alpha, fadeY, size;
 
         /**
          * Creates a new particle with the specified position and speed.
@@ -107,13 +108,15 @@ public class SnowfallParticles {
         public void update() {
             y += speed;
 
-            float fadeStartY = HEIGHT - (HEIGHT / 3);
-
-            if (y > fadeStartY && y < HEIGHT) {
-                alpha = 1.0f - (y - fadeStartY) / (HEIGHT - fadeStartY);
+            if (y > fadeY && y < HEIGHT) {
+                alpha = 1.0f - (y - fadeY) / (HEIGHT - fadeY);
             } else if (y >= HEIGHT) {
                 alpha = 0.0f;
             }
+        }
+
+        private float lerp(float start, float end, float t) {
+            return start + t * (end - start);
         }
 
         public float getX() {
@@ -134,6 +137,12 @@ public class SnowfallParticles {
         public void reset() {
             y = -20;
             alpha = 1.0f;
+            speed = RandomUtils.nextFloat(0.3f, 0.7f);
+            x = RandomUtils.nextFloat(0, WIDTH);
+            fromX = x;
+            toX = RandomUtils.nextFloat(0, WIDTH);
+            fadeY = RandomUtils.nextFloat(HEIGHT - 340, HEIGHT - 150);
+            size = RandomUtils.nextFloat(6, 12);
         }
     }
 }

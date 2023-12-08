@@ -74,7 +74,7 @@ public abstract class MinecraftMixin {
 
     @Inject(method = "updateDisplay", at = @At("HEAD"))
     public void updateDisplay$RETURN(CallbackInfo ci) {
-        if(AetheriumClient.getInstance() != null) {
+        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getModuleManager() != null) {
             AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).createAccumulation();
         }
     } 

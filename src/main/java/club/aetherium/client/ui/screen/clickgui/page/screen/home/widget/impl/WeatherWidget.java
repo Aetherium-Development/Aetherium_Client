@@ -9,6 +9,9 @@ import lombok.AllArgsConstructor;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.nanovg.NanoVG;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 /**
  * @author refactoring
  * @date 09-11-2023
@@ -28,10 +31,13 @@ public class WeatherWidget extends Widget {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        setWidth(400);
+        setWidth((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 30, "Welcome back, " + Minecraft.getMinecraft().getSession().getUsername() + "!") + 20);
+
+        SimpleDateFormat sdf = new SimpleDateFormat("HH:mm a");
+        Date currentTime = new Date();
         NanoVGHelper.getInstance().drawRoundedRect(getX(), getY(), getWidth(), getHeight(), 12, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary());
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Welcome back,", getX() + 20, getY() + 20, 30, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, Minecraft.getMinecraft().getSession().getUsername() + "!", getX() + 20, getY() + 60, 35, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Welcome back, " + Minecraft.getMinecraft().getSession().getUsername() + "!", getX() + 20, getY() + 20, 30, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, sdf.format(currentTime), getX() + 20, getY() + 60, 35, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         if((temp == null || wind == null)) {
             wind = WeatherUtil.getWindSpeed();

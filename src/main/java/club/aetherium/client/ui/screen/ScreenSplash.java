@@ -4,19 +4,23 @@ import java.awt.Color;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
+import club.aetherium.api.util.impl.render.GLUtil;
+import club.aetherium.api.util.impl.render.RenderUtil;
+import club.aetherium.api.util.impl.render.shader.BlurShader;
+import club.aetherium.client.AetheriumClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.GL11;
 
 public class ScreenSplash {
-
     private static float progress = 0;
-    private static final float MAX_PROGRESS = 17;
+    private static final float MAX_PROGRESS = 27;
     private static String currentMessage = "";
 
     public static void update() {
@@ -56,17 +60,17 @@ public class ScreenSplash {
     }
 
     private static void drawComponents(TextureManager textureManager) {
-        ScaledResolution scaledResolution = new ScaledResolution(Minecraft.getMinecraft());
-        int offsetX = 180;
+        int offsetX = 250;
         int offsetY = -40;
 
         NanoVGHelper.getInstance().drawRoundedRect(0, 0, Display.getWidth(), Display.getHeight(), 0, new Color(24, 24, 24));
-        NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), Display.getWidth() / 2 - 64, Display.getHeight() / 2 - 100, 128, 120, 0);
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, currentMessage, Display.getWidth() / 2, Display.getHeight() / 2 - offsetY + 10, 25, NanoVGHelper.Alignment.CENTER, Color.WHITE);
-        NanoVGHelper.getInstance().drawRoundedRect(Display.getWidth() / 2 - offsetX, Display.getHeight() / 2 - offsetY + 30, 360, 25, 12, new Color(12, 12, 12));
-        NanoVGHelper.getInstance().drawRoundedGradient(Display.getWidth() / 2 - offsetX, Display.getHeight() / 2 - offsetY + 30, (progress / MAX_PROGRESS) * (360), 25, 12, new Color(101, 255, 255), new Color(43, 110, 125));
-
+        NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg_1.jpg"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
+        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium", Display.getWidth() / 2 - offsetX, Display.getHeight() / 2 - offsetY - 70, 97, NanoVGHelper.Alignment.LB, Color.WHITE);
+        NanoVGHelper.getInstance().drawRoundedRect(Display.getWidth() / 2 - offsetX, Display.getHeight() / 2 - offsetY + 15, offsetX * 2, 10, 5, new Color(12, 12, 12));
+        NanoVGHelper.getInstance().drawRoundedGradient(Display.getWidth() / 2 - offsetX, Display.getHeight() / 2 - offsetY + 15, (progress /= MAX_PROGRESS) * (offsetX * 2), 10, 5, new Color(255, 255, 255, 137), new Color(255, 255, 255));
+        NanoVGHelper.getInstance().drawString(FontStorage.BOLD, currentMessage.toLowerCase(), 10, Display.getHeight() - 10, 20, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, new Color(255, 255, 255, 120));
     }
+
 
     private static void cleanupOpenGL() {
         GlStateManager.enableAlpha();

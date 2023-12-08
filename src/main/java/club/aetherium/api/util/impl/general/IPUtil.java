@@ -30,7 +30,6 @@ public class IPUtil {
             return json.get("lat").getAsString();
         }
         json = new Gson().fromJson(IOUtils.toString(new URI("http://ip-api.com/json/" + getIP())), JsonObject.class);
-        System.out.println(json.toString());
         return json.get("lat").getAsString();
     }
 
@@ -40,7 +39,6 @@ public class IPUtil {
             return json.get("lon").getAsString();
         }
         json = new Gson().fromJson(IOUtils.toString(new URI("http://ip-api.com/json/" + getIP())), JsonObject.class);
-        System.out.println(json.toString());
         return json.get("lon").getAsString();
     }
 }
