@@ -22,18 +22,18 @@ public class CategoryElement extends UIElement {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        if(((CosmeticsScreen) Page.COSMETICS.getScreen()).getSelected().equals(cosmetic)) {
-            NanoVGHelper.getInstance().drawString(FontStorage.BOLD, cosmetic, x, y, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-        } else {
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, cosmetic, x, y, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-        }
+//        if(((CosmeticsScreen) Page.COSMETICS.getScreen()).getSelected().equals(cosmetic)) {
+//            NanoVGHelper.getInstance().drawString(FontStorage.BOLD, cosmetic, x, y, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+//        } else {
+//            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, cosmetic, x, y, 25f, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+//        }
     }
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
         if(mouseInside(mouseX, mouseY) && button == 0) {
-            ((CosmeticsScreen)Page.COSMETICS.getScreen()).setSelected(this.cosmetic);
-            ((CosmeticsScreen)Page.COSMETICS.getScreen()).setScroll(0);
+//            ((CosmeticsScreen)Page.COSMETICS.getScreen()).setSelected(this.cosmetic);
+//            ((CosmeticsScreen)Page.COSMETICS.getScreen()).setScroll(0);
         }
     }
 
