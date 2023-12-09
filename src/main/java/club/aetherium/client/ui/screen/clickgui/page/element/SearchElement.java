@@ -43,15 +43,15 @@ public class SearchElement extends UIElement {
         float renderX = getX() + 15;
 
         if(selected) {
-            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
-            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "|", renderX + animation.getValue(), getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT,
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2 + 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+            NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, "|", renderX + animation.getValue(), getY() + getHeight() / 2 + 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT,
                     ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground(), (int)animation1.getValue()));
             animation.setAnimation(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 25, actualText), 20);
         } else {
             if(actualText.isEmpty()) {
-                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, text, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, text, renderX, getY() + getHeight() / 2 + 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
             } else {
-                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
+                NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, actualText, renderX, getY() + getHeight() / 2 + 2, 25, NanoVG.NVG_ALIGN_MIDDLE | NanoVG.NVG_ALIGN_LEFT, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary());
             }
         }
 
