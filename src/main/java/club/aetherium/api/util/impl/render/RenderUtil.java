@@ -4,6 +4,7 @@ package club.aetherium.api.util.impl.render;
 import club.aetherium.api.util.Utility;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.shader.Framebuffer;
+import org.lwjgl.opengl.GL11;
 
 import static org.lwjgl.opengl.GL11.*;
 
@@ -16,6 +17,13 @@ public class RenderUtil implements Utility {
             return new Framebuffer(mc.displayWidth, mc.displayHeight, true);
         }
         return framebuffer;
+    }
+
+
+
+    public static void setAlphaLimit(float limit) {
+        GlStateManager.enableAlpha();
+        GlStateManager.alphaFunc(GL11.GL_GREATER, (float) (limit * .01));
     }
 
     public static void resetColor() {

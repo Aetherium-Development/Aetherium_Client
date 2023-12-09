@@ -20,6 +20,7 @@ import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScree
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.shader.Framebuffer;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.util.ArrayList;

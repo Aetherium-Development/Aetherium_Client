@@ -22,6 +22,9 @@ public class EventRenderHud extends Event {
     public static class Bossbar extends Event {
     }
 
+    public static class Shadow extends Event {
+    }
+
     @Getter @AllArgsConstructor
     public static class ScoreBoard extends Event {
         private final ScoreObjective objective;

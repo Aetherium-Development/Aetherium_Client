@@ -31,7 +31,11 @@ final class Win32SystemCursors {
     }
 
     public static void setCursor(byte cursor) {
-        nSetCursor(getHwnd(), getDefaultCursorHandle(cursor));
+        try {
+            nSetCursor(getHwnd(), getDefaultCursorHandle(cursor));
+        } catch(UnsatisfiedLinkError e) {
+            LOGGER.error("Could not set cursor handle for cursor " + cursor, e);
+        }
     }
 
     private static long getDefaultCursorHandle(byte cursor) {

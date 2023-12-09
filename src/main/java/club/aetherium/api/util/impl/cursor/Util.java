@@ -69,6 +69,8 @@ final class Util {
         file.deleteOnExit();
         try (InputStream in = Util.class.getResourceAsStream('/' + resourceName)) {
             FileUtils.copyInputStreamToFile(in, file);
+        } catch(NullPointerException e) {
+            LOGGER.error("Could not load library " + name, e);
         }
         System.load(file.getAbsolutePath());
     }

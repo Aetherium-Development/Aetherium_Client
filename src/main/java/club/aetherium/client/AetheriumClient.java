@@ -8,6 +8,7 @@ import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.profile.ProfileManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.setting.config.BooleanSetting;
+import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
@@ -98,6 +99,8 @@ import java.util.Date;
         settings.addSetting(new BooleanSetting("Don't render invisible players", true));
         settings.addSetting(new BooleanSetting("Disable Skulls", true));
         settings.addSetting(new BooleanSetting("Parallax Fix", false));
+//        settings.addSetting(new BooleanSetting("Blur", true));
+//        settings.addSetting(new FloatSetting("Blur Radius", 10f, 0f, 100f));
 
         Display.setTitle("Aetherium Client v" + this.getVersion());
 
