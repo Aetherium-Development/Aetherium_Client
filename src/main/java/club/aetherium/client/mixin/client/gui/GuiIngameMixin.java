@@ -42,7 +42,7 @@ public abstract class GuiIngameMixin {
 //        GL11.glStencilOp(GL11.GL_KEEP, GL11.GL_REPLACE, GL11.GL_REPLACE);
 //        GL11.glClear(GL11.GL_STENCIL_BUFFER_BIT);
 
-//        AetheriumClient.getInstance().getEventManager().post(new EventBlur());
+        AetheriumClient.getInstance().getEventManager().post(new EventBlur());
 //        glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
 //
 //        GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);   // only draw where stencil value is 1

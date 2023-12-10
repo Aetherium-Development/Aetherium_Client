@@ -5,6 +5,7 @@ import club.aetherium.api.cosmetic.loader.OBJLoader;
 import club.aetherium.api.cosmetics.impl.CosmeticBandanna;
 import club.aetherium.api.manager.ModuleManager;
 import club.aetherium.api.notification.NotificationManager;
+import club.aetherium.api.particle.SnowfallParticles;
 import club.aetherium.api.profile.ProfileManager;
 import club.aetherium.api.setting.aether.AetherSettings;
 import club.aetherium.api.setting.config.BooleanSetting;
@@ -56,6 +57,7 @@ import java.util.Date;
     private NotificationManager notificationManager;
     private club.aetherium.api.cosmetics.CosmeticsManager cosmeticsManager;
     private Date startTime;
+    private SnowfallParticles particles;
     private SpotifyAPI spotify = SpotifyAPIFactory.create();
     private OBJLoader objLoader;
 
@@ -68,9 +70,7 @@ import java.util.Date;
 
     // Screens
     private ClickGUI clickGUI;
-
     private AetherSettings settings;
-
     private final SocketConnection connection = new SocketConnection(Server.LOCAL);
 
     /**
@@ -81,7 +81,7 @@ import java.util.Date;
     @SneakyThrows
     public void start() {
         instance = this;
-
+        particles = new SnowfallParticles(190, Display.getWidth(), Display.getHeight());
         objLoader = new OBJLoader();
         eventManager = new EventBus();
         settings = new AetherSettings();

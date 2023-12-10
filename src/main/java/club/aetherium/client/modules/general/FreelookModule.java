@@ -69,11 +69,13 @@ public class FreelookModule extends Module {
 
 
     public float getCameraYaw() {
-        return perspectiveToggled ? cameraYaw : Minecraft.getMinecraft().thePlayer.rotationYaw;
+        return perspectiveToggled ? cameraYaw :
+                Minecraft.getMinecraft().thePlayer != null ? Minecraft.getMinecraft().thePlayer.rotationYaw : 0;
     }
 
     public float getCameraPitch() {
-        return perspectiveToggled ? cameraPitch : Minecraft.getMinecraft().thePlayer.rotationPitch;
+        return perspectiveToggled ? cameraPitch :
+                Minecraft.getMinecraft().thePlayer != null ? Minecraft.getMinecraft().thePlayer.rotationPitch : 0;
     }
 
     public boolean overrideMouse() {

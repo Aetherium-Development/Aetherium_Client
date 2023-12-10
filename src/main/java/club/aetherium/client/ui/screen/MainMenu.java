@@ -12,6 +12,7 @@ import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.framework.element.BasicButton;
 import club.aetherium.client.ui.screen.account.AccountsScreen;
 import club.aetherium.client.ui.screen.aetheriumaccount.AetheriumAccountsScreen;
+import club.aetherium.client.ui.screen.altmanager.ScreenAltManager;
 import club.aetherium.client.ui.screen.modern.ScreenDemo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
@@ -49,7 +50,7 @@ public class MainMenu extends UIScreen {
     public void renderUI(long vg, float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
 
-        particles.render();
+        AetheriumClient.getInstance().getParticles().render();
 
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
@@ -79,7 +80,6 @@ public class MainMenu extends UIScreen {
             AetheriumClient.getInstance().setHasSentNoServicesNotification(true);
         }
 
-        particles = SnowfallParticles.create(220, Display.getWidth(), Display.getHeight());
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
         this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
