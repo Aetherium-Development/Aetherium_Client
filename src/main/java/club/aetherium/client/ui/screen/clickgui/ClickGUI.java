@@ -21,6 +21,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.shader.Framebuffer;
+import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.util.ArrayList;
@@ -117,9 +118,9 @@ public class ClickGUI extends UIScreen {
 
         NanoVGHelper.getInstance().drawIcon(IconHelper.crop_alt, boundedRectangle.getX() + boundedRectangle.getW() / 2, boundedRectangle.getY() + boundedRectangle.getH() / 2, 20, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
-        // +-
         pageSelectorElements.forEach(pageSelectorElement -> pageSelectorElement.renderElement(mouseX, mouseY));
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "A", window.getX() + 60 / 2, window.getY() + 60 / 2, 25, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+
+        NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), window.getX() + 60 / 2 - 40 / 2, window.getY() + 60 / 2 - 40 / 2, 40, 35, 0);
 
         if(!currentPage.equals(Page.HOME)) {
             NanoVGHelper.getInstance().drawRect(window.getX() + 60, window.getY() + 55, window.getWidth() - 60, 2, ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getTertiary(), 100));

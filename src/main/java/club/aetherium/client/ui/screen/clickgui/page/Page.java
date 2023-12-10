@@ -20,8 +20,8 @@ public enum Page {
     HOME(new HomeScreen(), IconHelper.home),
     MODULES(new ModulesScreen(), IconHelper.boxes),
     SETTINGS(new SettingsScreen(), IconHelper.cog),
-    THEMES(new ThemesScreen(), IconHelper.paint_brush),
-    SCREENSHOTS(new ScreenshotsScreen(), IconHelper.camera);
+    THEMES(new ThemesScreen(), IconHelper.paint_brush);
+//    SCREENSHOTS(new ScreenshotsScreen(), IconHelper.camera);
 
     Page(UIScreen screen, String name) {
         this.screen = screen;

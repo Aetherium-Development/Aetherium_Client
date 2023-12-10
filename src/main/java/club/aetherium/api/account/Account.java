@@ -1,7 +1,10 @@
 package club.aetherium.api.account;
 
+import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Date;
 
 /**
  * Represents a basic user account with a username and refresh token.
@@ -27,6 +30,13 @@ public class Account {
     private String refreshToken;
 
     /**
+     * The last login time for the account.
+     */
+    private Date lastLogin;
+
+    private SimpleAnimation animation = new SimpleAnimation(0);
+
+    /**
      * Default constructor for the Account.
      */
     public Account() {
@@ -39,8 +49,9 @@ public class Account {
      * @param username      The username to set for the account.
      * @param refreshToken  The refresh token to set for the account.
      */
-    public Account(final String username, String refreshToken) {
+    public Account(final String username, String refreshToken, Date lastLogin) {
         this.username = username;
         this.refreshToken = refreshToken;
+        this.lastLogin = lastLogin;
     }
 }

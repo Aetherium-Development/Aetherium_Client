@@ -29,6 +29,7 @@ import org.lwjgl.opengl.Display;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -143,7 +144,7 @@ public class AccountsScreen extends UIScreen {
                         AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logging in", ""));
                         MicrosoftAuthUtil authUtil = new MicrosoftAuthUtil();
                         authUtil.start().thenAccept((MSAuthResult result) -> {
-                            Account account = new Account(result.getUsername(), result.getRefreshToken());
+                            Account account = new Account(result.getUsername(), result.getRefreshToken(), new Date());
                             AetheriumClient.getInstance().getAccountManager().createAccount(account);
                             AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), "Successfully logged in."));
                         });
@@ -156,7 +157,7 @@ public class AccountsScreen extends UIScreen {
                     String text = crackedLoginElement.actualText;
                     if(text.length() >= 3) {
                         SessionChanger.getInstance().setUserOffline(crackedLoginElement.actualText);
-                        Account account = new Account(text, "CRACKED");
+                        Account account = new Account(text, "CRACKED", new Date());
                         AetheriumClient.getInstance().getAccountManager().createAccount(account);
                         AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, String.format("Logged in as %s", text), "Successfully logged in."));
                         type = AccountScreenType.SELECT;
