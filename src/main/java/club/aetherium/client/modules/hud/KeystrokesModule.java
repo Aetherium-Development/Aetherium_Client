@@ -65,7 +65,7 @@ public class KeystrokesModule extends Module {
                 new Key("A", Keyboard.KEY_A, 0 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("S", Keyboard.KEY_S, 42 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
-                new Key("--------", Keyboard.KEY_SPACE, 2 * 1.4F, 82 * 1.4F, 36 * 4.5F, 36 * 1.4F)
+                new Key("SPACE", Keyboard.KEY_SPACE, 2 * 1.4F, 82 * 1.4F, 36 * 4.5F, 36 * 1.4F)
         ),
         WASD_MOUSE_SPACE(
                 new Key("W", Keyboard.KEY_W, 42 * 1.4F, 2 * 1.4F, 36 * 1.4F, 36 * 1.4F),
@@ -74,7 +74,7 @@ public class KeystrokesModule extends Module {
                 new Key("D", Keyboard.KEY_D, 82 * 1.4F, 42 * 1.4F, 36 * 1.4F, 36 * 1.4F),
                 new Key("LMB", -100, 0 * 1.4F, 82 * 1.4F, ((float) 112 / 2) * 1.4F, 36 * 1.4F),
                 new Key("RMB", -101, 62 * 1.4F, 82 * 1.4F, ((float) 112 / 2) * 1.4F, 36 * 1.4F),
-                new Key("--------", Keyboard.KEY_SPACE, 2 * 1.4F, (82 + 40) * 1.4F, 36 * 4.5F, 36 * 1.4F)
+                new Key("SPACE", Keyboard.KEY_SPACE, 2 * 1.4F, (82 + 40) * 1.4F, 36 * 4.5F, 36 * 1.4F)
         );
 
 
