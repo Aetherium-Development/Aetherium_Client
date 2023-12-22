@@ -31,7 +31,7 @@ public class WeatherWidget extends Widget {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        setWidth((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 30, "Welcome back, " + Minecraft.getMinecraft().getSession().getUsername() + "!") + 20);
+        setWidth((int)NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 30, "Welcome back, " + Minecraft.getMinecraft().getSession().getUsername() + "!   ") + 20);
 
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm a");
         Date currentTime = new Date();
