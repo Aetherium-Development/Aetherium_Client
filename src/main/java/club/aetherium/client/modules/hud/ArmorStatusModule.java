@@ -3,6 +3,7 @@ package club.aetherium.client.modules.hud;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
 import club.aetherium.api.nanovg.NanoVGHelper;
+import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.EventRenderHud;
@@ -24,6 +25,10 @@ public class ArmorStatusModule extends Module {
     @Subscribe
     public void onEvent(EventRenderHud r2d) {
         if(!this.isEnabled())  return;
+
+        NanoVGWrapper.startFrame();
+        drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
+        NanoVGWrapper.endFrame();
 
         boolean itemStackIsNull = true;
 
@@ -51,8 +56,9 @@ public class ArmorStatusModule extends Module {
             ScaledResolution window = new ScaledResolution(mc);
             GlStateManager.scale(1.0 / window.getScaleFactor(), 1.0 / window.getScaleFactor(), 1.0);
             GlStateManager.scale(2F, 2F, 2F);
-            for (int i = 0; i < this.mc.thePlayer.inventory.armorInventory.length; i++)
-            {
+
+
+            for (int i = 0; i < this.mc.thePlayer.inventory.armorInventory.length; i++) {
                 ItemStack itemStack = this.mc.thePlayer.inventory.armorInventory[i];
 
                 if (itemStack != null)
@@ -66,8 +72,9 @@ public class ArmorStatusModule extends Module {
             GlStateManager.popMatrix();
             GlStateManager.color(1, 1, 1, 1);
             GlStateManager.enableAlpha();
-            NanoVGHelper.getInstance().drawRoundedGradient(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH(), 10, AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor1(), AetheriumClient.getInstance().getThemeManager().getAccentTheme().getColor2());
+
             offset = 3;
+            NanoVGWrapper.startFrame();
 
             for (int i = 0; i < this.mc.thePlayer.inventory.armorInventory.length; i++)
             {
@@ -77,12 +84,13 @@ public class ArmorStatusModule extends Module {
                 {
                     if (itemStack.isItemStackDamageable())
                     {
-                        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, (int) (((itemStack.getMaxDamage() - itemStack.getItemDamage()) / (float) itemStack.getMaxDamage()) * 100) + "%", getBoundedRectangle().getX() + (50), getBoundedRectangle().getY() + 20  + (offset * (30)), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, new Color(color, true));
+                        drawString((int) (((itemStack.getMaxDamage() - itemStack.getItemDamage()) / (float) itemStack.getMaxDamage()) * 100) + "%", getBoundedRectangle().getX() + (50), getBoundedRectangle().getY() + 20  + (offset * (30)), 25, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_TOP, new Color(color, true));
                     }
                 }
 
                 offset--;
             }
+            NanoVGWrapper.endFrame();
         }
     }
 }

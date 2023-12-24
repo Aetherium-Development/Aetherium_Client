@@ -22,11 +22,8 @@ import org.lwjgl.nanovg.NanoVG;
  */
 public class ModuleElement extends UIElement {
     private final Module parent;
-    private ResourceLocation icon;
-
     public ModuleElement(Module parent, float x, float y, float w) {
         this.parent = parent;
-        icon = new ResourceLocation("aetherium/icons/modules/" + parent.getName().toLowerCase().replaceAll(" ", "_") + "-52x52.png");
         this.x = (int)x;
         this.y = (int)y;
         setWidth((int)w).setHeight(70);
@@ -36,11 +33,17 @@ public class ModuleElement extends UIElement {
     public void renderElement(float mouseX, float mouseY) {
         NanoVGHelper.getInstance().drawRoundedRect(x, y, width, height, 10,
                 ColorUtil.editAlpha(AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getPrimary(), 255));
-        try {
-            NanoVGHelper.getInstance().drawImage(icon, x + 100, y + 50, 80, 80, 10);
-        } catch (Exception ignored) {
+
+        if(parent.isNoIcon()) {
             NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/icons/modules/plugin.png"), x + 100, y + 50, 80, 80, 10);
+        } else {
+            try {
+                NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/icons/modules/" + parent.getName().toLowerCase().replaceAll(" ", "_") + "-52x52.png"), x + 100, y + 50, 80, 80, 10);
+            } catch (Exception ignored) {
+                parent.setNoIcon(true);
+            }
         }
+
         NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, parent.getName(), x + width / 2, y + height - 90, 23, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_TOP, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
 
         BoundedRectangle boundedRectangle = new BoundedRectangle(x, y + height - 50, width, 50);

@@ -1,6 +1,7 @@
 package club.aetherium.api.particle;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
+import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
@@ -19,6 +20,7 @@ import java.util.List;
  *
  * @author refactoring
  */
+@Setter
 public class SnowfallParticles {
     private float WIDTH = Display.getWidth();
     private float HEIGHT = Display.getHeight();

@@ -16,6 +16,7 @@ import club.aetherium.client.ui.screen.altmanager.ScreenAltManager;
 import club.aetherium.client.ui.screen.modern.ScreenDemo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.ResourceLocation;
 import org.cef.CefApp;
 import org.cef.CefClient;
@@ -48,6 +49,14 @@ public class MainMenu extends UIScreen {
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
+        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
+            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "No accounts found", "Please create an account"));
+            Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
+        }
+
+        AetheriumClient.getInstance().getParticles().setWIDTH(Display.getWidth());
+        AetheriumClient.getInstance().getParticles().setHEIGHT(Display.getHeight());
+
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
 
         AetheriumClient.getInstance().getParticles().render();
@@ -57,7 +66,7 @@ public class MainMenu extends UIScreen {
         this.options.renderElement(mouseX, mouseY);
         this.close.renderElement(mouseX, mouseY);
         this.acc.renderElement(mouseX, mouseY);
-        this.aetheriumacc.renderElement(mouseX, mouseY);
+        //this.aetheriumacc.renderElement(mouseX, mouseY);
 
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth(), Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
@@ -71,10 +80,6 @@ public class MainMenu extends UIScreen {
 
     @Override
     public void initGui() {
-        if(AetheriumClient.getInstance() != null && AetheriumClient.getInstance().getAccountManager().getPrevious() == null) {
-            Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
-        }
-
         if(AetheriumClient.getInstance() != null && !AetheriumClient.getInstance().isHasSentNoServicesNotification() && AetheriumClient.getInstance().getConnection().isOpen()) {
             AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Failed to connect to services.", "Some features may not be available."));
             AetheriumClient.getInstance().setHasSentNoServicesNotification(true);

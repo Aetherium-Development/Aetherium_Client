@@ -59,7 +59,11 @@ public abstract class Module {
     public Minecraft mc = Minecraft.getMinecraft();
     private ScaledResolution resolution = new ScaledResolution(mc);
 
+    private boolean noIcon;
+
     public Module() {
+        setNoIcon(false);
+
         this.settings = Sets.newLinkedHashSet();
 //        if(hud) {
 //            this.addSetting(new SeperatorSetting("General Settings"));
