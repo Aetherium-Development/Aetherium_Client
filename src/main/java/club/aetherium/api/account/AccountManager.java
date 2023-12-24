@@ -39,6 +39,7 @@ public class AccountManager {
     public AccountManager() {
         this.accounts = new ArrayList<>();
         this.gson = new GsonBuilder().setPrettyPrinting().create();
+
         this.accountsFile = new File(new File(new File(System.getProperty("user.home"), ".aetherium"), "settings"), "accounts.json");
         this.load();
     }

@@ -26,10 +26,6 @@ public class ArmorStatusModule extends Module {
     public void onEvent(EventRenderHud r2d) {
         if(!this.isEnabled())  return;
 
-        NanoVGWrapper.startFrame();
-        drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
-        NanoVGWrapper.endFrame();
-
         boolean itemStackIsNull = true;
 
         for (int i = 0; i < this.mc.thePlayer.inventory.armorInventory.length; i++)
@@ -40,7 +36,12 @@ public class ArmorStatusModule extends Module {
             {
                 itemStackIsNull = false;
             }
+        }
 
+        if(this.mc.thePlayer.inventory.armorInventory.length > 0) {
+            NanoVGWrapper.startFrame();
+            drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
+            NanoVGWrapper.endFrame();
         }
 
         if (!(itemStackIsNull))
