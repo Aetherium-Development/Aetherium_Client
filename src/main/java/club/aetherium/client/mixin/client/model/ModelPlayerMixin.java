@@ -30,12 +30,12 @@ public class ModelPlayerMixin extends ModelBiped {
             wing.renderWing((AbstractClientPlayer) entityIn);
         }
 
-        if(entityIn instanceof EntityPlayer) {
-            for (Cosmetic handler : AetheriumClient.getInstance().getCosmeticsManager().getCosmetics()) {
-                if(handler.getType().equals(CosmeticType.BANDANNA)) {
-                    handler.render((EntityPlayer) entityIn, this.bipedHead);
-                }
-            }
-        }
+//        if(entityIn instanceof EntityPlayer) {
+//            for (Cosmetic handler : AetheriumClient.getInstance().getCosmeticsManager().getCosmetics()) {
+//                if(handler.getType().equals(CosmeticType.BANDANNA)) {
+//                    handler.render((EntityPlayer) entityIn, this.bipedHead);
+//                }
+//            }
+//        }
     }
 }
