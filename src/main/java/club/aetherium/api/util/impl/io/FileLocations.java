@@ -6,7 +6,7 @@ import java.io.File;
  * @author refactoring
  * @date 13-11-2023
  * @project aether
- */
+*/
 public class FileLocations {
     public static File parent = new File(System.getProperty("user.home"), ".aetherium");
     public static File settings = new File(parent, "settings");
