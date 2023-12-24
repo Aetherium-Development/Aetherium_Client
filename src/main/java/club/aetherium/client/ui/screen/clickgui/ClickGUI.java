@@ -12,6 +12,7 @@ import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.api.util.impl.render.shader.BlurShader;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.modules.player.MenuBlurModule;
 import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.screen.ScreenEditHud;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
@@ -76,7 +77,10 @@ public class ClickGUI extends UIScreen {
 
     @Override
     public void renderUI(long vg, float mouseX, float mouseY) {
-        BlurShader.renderBlur(blurAnimation.getValue());
+        if(AetheriumClient.getInstance().getModuleManager().getModule(MenuBlurModule.class).isEnabled()) {
+            BlurShader.renderBlur(blurAnimation.getValue());
+        }
+
         window = new Window(900, 500);
 
         int multiplier = 0;
