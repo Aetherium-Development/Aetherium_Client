@@ -28,7 +28,8 @@ public class Profile {
 
     public Profile(String name) {
         this.name = name;
-        file = new File(new File(System.getProperty("user.home"), "/AppData/Roaming/.aetherium/settings/profiles"), name + ".json");
+        file = new File(new File(new File(new File(System.getProperty("user.home"), "AppData"), "Roaming"), ".aetherium"), "settings/profiles/" + name + ".json");
+
         file.getParentFile().mkDirs();
     }
 
