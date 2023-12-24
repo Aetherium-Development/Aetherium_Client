@@ -8,7 +8,7 @@ import java.io.File;
  * @project aether
  */
 public class FileLocations {
-    public static File parent = new File(new File(new File(System.getProperty("user.home"), "Appdata"), "Roaming"), ".aetherium");
+    public static File parent = new File(System.getProperty("user.home"), ".aetherium");
     public static File settings = new File(parent, "settings");
     public static File cache = new File(settings, "cache");
 }
