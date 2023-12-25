@@ -83,7 +83,7 @@ public class CrackedLoginElement extends UIElement {
                 actualText = actualText.substring(0, caretPos) + GuiScreen.getClipboardString();
                 caretPos += GuiScreen.getClipboardString().length();
             } else {
-                char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
+                char[] validCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_".toCharArray();
 
                 char code = ' ';
 
