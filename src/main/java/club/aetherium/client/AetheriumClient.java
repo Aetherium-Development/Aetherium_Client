@@ -13,6 +13,7 @@ import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
+import club.aetherium.api.util.impl.discord.DiscordWebhook;
 import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.EventKeyDown;
@@ -38,6 +39,7 @@ import org.jetbrains.annotations.NotNull;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -190,7 +192,7 @@ import java.util.Date;
      */
     @Contract(pure = true)
     public static @NotNull String getVersion() {
-        return "2023.3a";
+        return "2023.3a Beta Release";
     }
 
     /**

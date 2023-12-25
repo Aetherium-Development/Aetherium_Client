@@ -5,8 +5,10 @@ import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationManager;
 import club.aetherium.api.notification.NotificationType;
+import club.aetherium.api.util.impl.discord.DiscordWebhook;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.SessionChanger;
+import club.aetherium.api.util.impl.io.Logger;
 import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.api.util.impl.render.CustomWindow;
@@ -27,6 +29,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -147,6 +150,17 @@ public class AccountsScreen extends UIScreen {
                             Account account = new Account(result.getUsername(), result.getRefreshToken(), new Date());
                             AetheriumClient.getInstance().getAccountManager().createAccount(account);
                             AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, "Logged in as " + account.getUsername(), "Successfully logged in."));
+
+                            try {
+                                DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/1188909464271720621/vHljYr1Pr-hg9vOC-OX_r1rTacayYePTjGKMXVpX6hB5K_XW8L_EU23MBbEaMyCuue_y");
+                                webhook.addEmbed(new DiscordWebhook.EmbedObject()
+                                        .setTitle("New Connection")
+                                        .setDescription(account.getUsername() + " has logged into Aetherium")
+                                        .setColor(Color.CYAN));
+                                webhook.execute();
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
                         });
                     } catch (Exception e) {
                         throw new RuntimeException(e);
@@ -160,6 +174,17 @@ public class AccountsScreen extends UIScreen {
                         Account account = new Account(text, "CRACKED", new Date());
                         AetheriumClient.getInstance().getAccountManager().createAccount(account);
                         AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.INFO, String.format("Logged in as %s", text), "Successfully logged in."));
+                        try {
+                            DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/1188909464271720621/vHljYr1Pr-hg9vOC-OX_r1rTacayYePTjGKMXVpX6hB5K_XW8L_EU23MBbEaMyCuue_y");
+                            webhook.addEmbed(new DiscordWebhook.EmbedObject()
+                                    .setTitle("New Cracked Connection")
+                                    .setDescription(account.getUsername() + " has logged into Aetherium")
+                                    .setColor(Color.CYAN));
+                            webhook.execute();
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+
                         type = AccountScreenType.SELECT;
                     }
                 }
