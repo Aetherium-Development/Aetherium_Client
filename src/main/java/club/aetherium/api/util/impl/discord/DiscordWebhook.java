@@ -13,8 +13,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Class used to execute Discord Webhooks with low effort
+ * @author zsld
+ * @date 26-12-2023
+ * @project Aetherium_Client
  */
+
 public class DiscordWebhook {
 
     private final String url;

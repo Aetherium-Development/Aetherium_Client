@@ -192,7 +192,7 @@ import java.util.Date;
      */
     @Contract(pure = true)
     public static @NotNull String getVersion() {
-        return "2023.3a Beta Release";
+        return "2023.4a Beta Release";
     }
 
     /**
