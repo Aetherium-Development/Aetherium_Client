@@ -1,5 +1,6 @@
 package club.aetherium.client.ui.screen;
 
+import club.aetherium.api.module.pos.BoundedRectangle;
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.notification.Notification;
 import club.aetherium.api.notification.NotificationType;
@@ -45,6 +46,7 @@ public class MainMenu extends UIScreen {
     private final BasicButton close = new BasicButton("x");
     private final BasicButton acc = new BasicButton("a");
     private final BasicButton aetheriumacc = new BasicButton("A");
+    private final BoundedRectangle rect = new BoundedRectangle(20, 20, 200, 200);
 
 
     @Override
@@ -71,6 +73,18 @@ public class MainMenu extends UIScreen {
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Aetherium Client v" + AetheriumClient.getVersion(), 5, Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_LEFT, Color.WHITE);
         NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, "Not affiliated with Mojang AB", Display.getWidth(), Display.getHeight() - 5, 15, NanoVG.NVG_ALIGN_BOTTOM | NanoVG.NVG_ALIGN_RIGHT, Color.WHITE); // What the fuck is this coords - zslddd
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/logo.png"), Display.getWidth() / 2 - 100, Display.getHeight() / 2 - 175 - 40, 200, 169, 0);
+
+        rect.setH(AetheriumClient.getInstance().getChangeLog().size() * 30);
+        final int[] i = {0};
+        NanoVGHelper.getInstance().drawRoundedRect(rect.getX(), rect.getY(), rect.getW(), rect.getH(), 10, new Color(0, 0, 0, 120));
+
+        AetheriumClient.getInstance().getChangeLog().forEach((changeLog) -> {
+            NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, changeLog, rect.getX() + 10, rect.getY() + 10 + (i[0] * 26), 24, NanoVGHelper.Alignment.LT, Color.WHITE);
+            if(rect.getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 24, changeLog) + 40) {
+                rect.setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.REGULAR, 24, changeLog) + 40);
+            }
+            i[0]++;
+        });
     }
 
     @Override

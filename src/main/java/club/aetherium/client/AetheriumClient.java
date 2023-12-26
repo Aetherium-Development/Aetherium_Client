@@ -65,6 +65,7 @@ import java.util.Date;
 
     // Other
     private DiscordIPC discordIPC;
+    private ArrayList<String> changeLog = new ArrayList<String>();
     @Setter private boolean hasSentNoServicesNotification = false;
 
     // Keybindings
@@ -112,6 +113,11 @@ import java.util.Date;
         this.cosmeticsManager = new club.aetherium.api.cosmetics.CosmeticsManager();
         this.cosmeticsManager.register(new CosmeticBandanna());
 
+
+        changeLog.add("Fixed Potion HUD");
+        changeLog.add("Fixed Armor Status");
+        changeLog.add("Added this thing");
+        changeLog.add("Fixed snow particles (kinda)");
 
         try {
             Logger.info("Connecting to Services");
