@@ -60,15 +60,10 @@ public class PotionHudModule extends Module {
             GlStateManager.pushMatrix();
             GlStateManager.scale(1f/getResolution().getScaleFactor(), 1f/getResolution().getScaleFactor(), 1f);
             GL11.glTranslatef(getBoundedRectangle().getX(), getBoundedRectangle().getY(), 0.0f);
-            GL11.glScalef(1.5f, 1.5f, 1.0f);
+            GL11.glScalef(2f, 2f, 2f);
             GL11.glTranslatef(-getBoundedRectangle().getX(), -getBoundedRectangle().getY(), 0.0f);
-            int l = 33;
 
-
-            if (collection.size() > 5)
-            {
-                l = 132 / (collection.size() - 1);
-            }
+            int l = 30;
 
             for (PotionEffect potioneffect : this.mc.thePlayer.getActivePotionEffects())
             {
@@ -96,9 +91,9 @@ public class PotionHudModule extends Module {
                     s1 = s1 + " " + I18n.format("enchantment.level.4", new Object[0]);
                 }
 
-                drawString(s1, getBoundedRectangle().getX() + offsetX, (getBoundedRectangle().getY() + i2) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
+                drawString(s1, getBoundedRectangle().getX() + offsetX + 20, (getBoundedRectangle().getY() + ((i2) * 2f)) - 27, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
                 String s = Potion.getDurationString(potioneffect);
-                drawString(s, getBoundedRectangle().getX() + offsetX, (getBoundedRectangle().getY() + i2 + 10) - offsetY, 24, NanoVGHelper.Alignment.LT, Color.WHITE);
+                drawString(s, getBoundedRectangle().getX() + offsetX + 20, (getBoundedRectangle().getY() + ((i2) * 2f) + 22) - 27, 20, NanoVGHelper.Alignment.LT, new Color(190, 190, 190));
                 i2 += l;
             }
             GlStateManager.popMatrix();

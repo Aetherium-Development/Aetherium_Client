@@ -59,11 +59,11 @@ public class PackDisplayModule extends Module {
 
         String mode = AetheriumClient.getInstance().getSettings().getModeSetting("Mods Design").getValue();
         if (mode.equals("Gradient")) {
-            if (getBoundedRectangle().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText() + 30)) {
+            if (getBoundedRectangle().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText() + 150)) {
                 getBoundedRectangle().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MEDIUM, 25, getText())  + 30 + 130);
             }
         } else if (mode.equals("Vanilla")) {
-            if (getBoundedRectangle().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 30)) {
+            if (getBoundedRectangle().getW() < NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText() + 150)) {
                 getBoundedRectangle().setW(NanoVGHelper.getInstance().getStringWidth(FontStorage.MC_REG, 25, getText())  + 30 + 130);
             }
         }
