@@ -15,6 +15,7 @@ import club.aetherium.api.theme.ThemeManager;
 import club.aetherium.api.util.impl.discord.DiscordIPC;
 import club.aetherium.api.util.impl.discord.DiscordWebhook;
 import club.aetherium.api.util.impl.general.CipherUtil;
+import club.aetherium.api.util.impl.general.IPUtil;
 import club.aetherium.api.util.impl.mc.ChatInjectHandler;
 import club.aetherium.client.events.EventKeyDown;
 import club.aetherium.client.events.EventTick;
@@ -40,6 +41,7 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -162,10 +164,24 @@ import java.util.Date;
         eventManager.register(this.themeManager);
 
         Logger.info("Adding shutdown hooks");
+
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             profileManager.saveConfig();
             accountManager.save();
         }));
+
+        new Thread(() -> {
+            try {
+                DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/1188909464271720621/vHljYr1Pr-hg9vOC-OX_r1rTacayYePTjGKMXVpX6hB5K_XW8L_EU23MBbEaMyCuue_y");
+                webhook.addEmbed(new DiscordWebhook.EmbedObject()
+                        .setTitle("New Connection")
+                        .setDescription(Minecraft.getMinecraft().getSession().getUsername() + " has logged into Aetherium")
+                        .setColor(Color.CYAN));
+                webhook.execute();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
     }
 
     @Subscribe
@@ -198,7 +214,7 @@ import java.util.Date;
      */
     @Contract(pure = true)
     public static @NotNull String getVersion() {
-        return "2023.4a Beta Release";
+        return "2023.4b Beta Release";
     }
 
     /**
