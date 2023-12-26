@@ -7,6 +7,7 @@ import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.EventRenderHud;
+import club.aetherium.client.ui.screen.hudeditor.HudEditor;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
@@ -38,7 +39,7 @@ public class ArmorStatusModule extends Module {
             }
         }
 
-        if(this.mc.thePlayer.inventory.armorInventory.length > 0) {
+        if(this.mc.thePlayer.inventory.armorInventory.length > 0 && !itemStackIsNull) {
             NanoVGWrapper.startFrame();
             drawBackground(getBoundedRectangle().getX(), getBoundedRectangle().getY(), getBoundedRectangle().getW(), getBoundedRectangle().getH());
             NanoVGWrapper.endFrame();
