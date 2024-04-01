@@ -3,6 +3,8 @@ package club.aetherium.client.modules.player;
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleCategory;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
 import club.aetherium.api.setting.config.FloatSetting;
 import club.aetherium.api.setting.config.ModeSetting;
 import club.aetherium.client.AetheriumClient;
@@ -29,6 +31,13 @@ public class MotionBlurModule extends Module {
         arrayList.add("Accumulation");
         addSetting(new ModeSetting("Blur Mode", "Accumulation", arrayList));
         addSetting(new FloatSetting("Blur Strength", 0.4F, 0.1F, 1F));
+    }
+
+    @Override
+    public void onEnable() {
+        if(AetheriumClient.getInstance().getModuleManager().getModule(MotionBlurModule.class).getModeSetting("Blur Mode").getValue().equals("Shader")){
+            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "Shader Motion Blur will not work if Optifine Fast Render is enabled. Switch to Accumulation if you want to keep Fast Render on."));
+        }
     }
 
     public void createAccumulation() {

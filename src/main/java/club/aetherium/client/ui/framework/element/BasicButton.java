@@ -40,8 +40,8 @@ public class BasicButton extends UIElement {
 
     @Override
     public void renderElement(float mouseX, float mouseY) {
-        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getSecondary());
-        NanoVGHelper.getInstance().drawString(FontStorage.REGULAR, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
+        NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, new Color(36, 39, 58));
+        NanoVGHelper.getInstance().drawString(FontStorage.SEMI_BOLD, this.text, this.x + this.width / 2, this.y + this.height / 2, 27, NanoVG.NVG_ALIGN_CENTER | NanoVG.NVG_ALIGN_MIDDLE, new Color(202, 211, 245));
         NanoVGHelper.getInstance().drawRoundedRect(this.x, this.y, this.width, this.height, 10, new Color(255, 255, 255, (int)simpleAnimation.getValue()));
 
         if(mouseInside(mouseX, mouseY)) {

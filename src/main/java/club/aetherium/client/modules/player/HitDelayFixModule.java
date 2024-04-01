@@ -31,7 +31,7 @@ public class HitDelayFixModule extends Module {
 
     @Override
     public void onEnable() {
-        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "This mod may be banned on a few servers."));
+        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "This mod may be bannable on servers."));
     }
 
     public void registerClick(boolean successful) {

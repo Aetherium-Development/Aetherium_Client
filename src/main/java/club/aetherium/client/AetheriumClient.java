@@ -116,10 +116,18 @@ import java.util.Date;
         this.cosmeticsManager.register(new CosmeticBandanna());
 
 
-        changeLog.add("Fixed Potion HUD");
-        changeLog.add("Fixed Armor Status");
-        changeLog.add("Added this thing");
-        changeLog.add("Fixed snow particles (kinda)");
+
+        // Changelog lmao, why is this here?!?!?
+        changeLog.add("Changelog for v2023.4c");
+        changeLog.add(" ");
+        changeLog.add("    Removed Christmas Decoration");
+        changeLog.add("    New Main Menu");
+        changeLog.add("    Fixed Launcher Issue (finally)");
+        changeLog.add("    Fixed Minimap Mod");
+        changeLog.add("    ALOT of Bug Fixes");
+
+
+
 
         try {
             Logger.info("Connecting to Services");
@@ -201,7 +209,7 @@ import java.util.Date;
      */
     @Contract(pure = true)
     public static @NotNull String getVersion() {
-        return "2023.4b Beta Release";
+        return "2023.4c";
     }
 
     /**

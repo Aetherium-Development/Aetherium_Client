@@ -2,6 +2,9 @@ package club.aetherium.client.modules.hud.minimap;
 
 import club.aetherium.api.module.Module;
 import club.aetherium.api.module.meta.ModuleMetadata;
+import club.aetherium.api.notification.Notification;
+import club.aetherium.api.notification.NotificationType;
+import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.mixin.client.IMinecraftMixin;
 import com.google.common.eventbus.Subscribe;
@@ -24,6 +27,7 @@ public class MinimapModule extends Module {
 
     @Override
     public void onEnable() {
+        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "Enabling Minimap with Optifine Fast Render will not work. Disable Fast Render to use this mod."));
         if(!loadedMinimap) {
             loadedMinimap = true;
 

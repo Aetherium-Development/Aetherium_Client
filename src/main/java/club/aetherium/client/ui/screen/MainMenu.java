@@ -44,8 +44,8 @@ public class MainMenu extends UIScreen {
     private final BasicButton multiplayer = new BasicButton("Multiplayer");
     private final BasicButton options = new BasicButton("Options");
     private final BasicButton close = new BasicButton("x");
-    private final BasicButton acc = new BasicButton("a");
-    private final BasicButton aetheriumacc = new BasicButton("A");
+    private final BasicButton acc = new BasicButton("Accounts");
+    // private final BasicButton aetheriumacc = new BasicButton("A");
     private final BoundedRectangle rect = new BoundedRectangle(20, 20, 200, 200);
 
 
@@ -56,12 +56,7 @@ public class MainMenu extends UIScreen {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
 
-        AetheriumClient.getInstance().getParticles().setWIDTH(Display.getWidth());
-        AetheriumClient.getInstance().getParticles().setHEIGHT(Display.getHeight());
-
         NanoVGHelper.getInstance().drawImage(new ResourceLocation("aetherium/images/bg.png"), 0, 0, Display.getWidth(), Display.getHeight(), 0);
-
-        AetheriumClient.getInstance().getParticles().render();
 
         this.singleplayer.renderElement(mouseX, mouseY);
         this.multiplayer.renderElement(mouseX, mouseY);
@@ -94,17 +89,14 @@ public class MainMenu extends UIScreen {
 
     @Override
     public void initGui() {
-        if(AetheriumClient.getInstance() != null && !AetheriumClient.getInstance().isHasSentNoServicesNotification() && AetheriumClient.getInstance().getConnection().isOpen()) {
-            AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Failed to connect to services.", "Some features may not be available."));
-            AetheriumClient.getInstance().setHasSentNoServicesNotification(true);
-        }
-
         this.singleplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 - 15).setWidth(400).setHeight(50);
         this.multiplayer.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 50).setWidth(400).setHeight(50);
-        this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
+        //this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
+        //this.acc.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 180).setWidth(400).setHeight(50);
+        this.acc.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 115).setWidth(400).setHeight(50);
+        this.options.setX(Display.getWidth() / 2 - 200).setY(Display.getHeight() / 2 + 180).setWidth(400).setHeight(50);
         this.close.setX(Display.getWidth() - 55).setY(5).setWidth(50).setHeight(50);
-        this.acc.setX(Display.getWidth() - 110).setY(5).setWidth(50).setHeight(50);
-        this.aetheriumacc.setX(Display.getWidth() - 165).setY(5).setWidth(50).setHeight(50);
+        //this.aetheriumacc.setX(Display.getWidth() - 165).setY(5).setWidth(50).setHeight(50);
     }
 
     @Override
@@ -124,9 +116,9 @@ public class MainMenu extends UIScreen {
         if(this.acc.mouseInside(mouseX, mouseY)) {
             Minecraft.getMinecraft().displayGuiScreen(new AccountsScreen());
         }
-        if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
-            Minecraft.getMinecraft().displayGuiScreen(new ScreenDemo());
-        }
+        //if(this.aetheriumacc.mouseInside(mouseX, mouseY)) {
+        //    Minecraft.getMinecraft().displayGuiScreen(new ScreenDemo());
+        //}
     }
 
     @Override

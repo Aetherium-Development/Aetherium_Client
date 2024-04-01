@@ -59,7 +59,7 @@ public class Notification extends UIElement {
             NanoVGHelper.getInstance().drawString(FontStorage.MEDIUM, detail, (getX() + 100), (getY() + getHeight() / 2) + 17, 20, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE , AetheriumClient.getInstance().getThemeManager().getPrimaryTheme().getForeground());
         });
 
-        if(timer.getElapsedTime() >= 2000) {
+        if(timer.getElapsedTime() >= 5000) { // why is this very short
             if(!isCreated()) {
                 setCreated(true);
                 animation2 = new Animate(1f, getWidth() + 30, 0, Easing.EASE_IN_OUT_CUBIC);

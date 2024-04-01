@@ -30,11 +30,9 @@ public class FreelookModule extends Module {
     private int previousPerspective;
     private boolean perspectiveToggled;
 
-
-    @Override
-    public void onEnable() {
-        AetheriumClient.getInstance().getNotificationManager().create(new Notification(NotificationType.WARNING, "Warning", "This mod may be banned on a few servers."));
-    }
+    // apparently the warning notification on this module is broken and would show up during boot up on the client
+    // it only happens on THIS specific fucking module, my brain cant comprehend this.
+    // i have no fucking idea why it does that, so i fucking removed it lmao
 
     @Override
     public void init() {
