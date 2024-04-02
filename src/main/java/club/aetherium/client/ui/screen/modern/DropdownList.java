@@ -6,11 +6,9 @@ import club.aetherium.client.ui.framework.modern.Component;
 import club.aetherium.client.ui.framework.modern.color.InterfaceColor;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
-import org.w3c.dom.Document;
 
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * @author refactoring

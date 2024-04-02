@@ -2,7 +2,6 @@ package club.aetherium.client.ui.screen.clickgui.page.screen.themes.elements;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.theme.AccentTheme;
-import club.aetherium.api.theme.PrimaryTheme;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 

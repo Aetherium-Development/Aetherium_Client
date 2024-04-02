@@ -1,7 +1,7 @@
 package club.aetherium.client.mixin.client.entity.player;
 
-import club.aetherium.client.events.EventPlayer;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.EventPlayer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import org.spongepowered.asm.mixin.Mixin;

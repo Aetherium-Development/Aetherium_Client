@@ -2,8 +2,8 @@ package club.aetherium.api.util.impl.render;
 
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.gui.*;
 
 import java.awt.*;
 

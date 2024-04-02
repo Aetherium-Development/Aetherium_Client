@@ -1,7 +1,6 @@
 package club.aetherium.api.util.culling;
 
 import com.logisticscraft.occlusionculling.DataProvider;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.util.BlockPos;

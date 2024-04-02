@@ -5,7 +5,6 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;
-import club.aetherium.client.ui.framework.component.abstraction.AbstractComponent;
 import club.aetherium.client.ui.framework.component.layout.GridBuilder;
 import club.aetherium.client.ui.screen.modmenu.category.CategoryEnum;
 import club.aetherium.client.ui.screen.modmenu.component.NavComponent;
@@ -13,8 +12,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.lwjgl.nanovg.NanoVG;
 
-import java.awt.*;
-import java.io.IOException;
 import java.util.ArrayList;
 
 /**

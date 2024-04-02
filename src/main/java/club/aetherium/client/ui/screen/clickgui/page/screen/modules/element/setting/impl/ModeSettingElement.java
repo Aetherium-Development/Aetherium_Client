@@ -6,7 +6,6 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
-import net.minecraft.client.settings.GameSettings;
 import org.lwjgl.nanovg.NanoVG;
 
 import java.awt.*;

@@ -1,12 +1,8 @@
 package club.aetherium.api.util.impl.render;
 
-import club.aetherium.client.AetheriumClient;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.Entity;
-import net.minecraft.util.ResourceLocation;
 
 /**
  * @author refactoring

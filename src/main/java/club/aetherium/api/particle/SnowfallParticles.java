@@ -2,13 +2,8 @@ package club.aetherium.api.particle;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import lombok.Setter;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.GlStateManager;
 import org.apache.commons.lang3.RandomUtils;
 import org.lwjgl.opengl.Display;
-import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
 import java.util.ArrayList;

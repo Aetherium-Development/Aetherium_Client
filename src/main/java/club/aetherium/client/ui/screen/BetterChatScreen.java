@@ -1,8 +1,8 @@
 package club.aetherium.client.ui.screen;
 
-import club.aetherium.client.events.EventPlayer;
 import club.aetherium.api.util.impl.math.MathUtil;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.EventPlayer;
 import club.aetherium.client.modules.hud.ChatModule;
 import com.google.common.collect.Lists;
 import net.minecraft.client.Minecraft;

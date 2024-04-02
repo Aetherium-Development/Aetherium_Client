@@ -1,13 +1,7 @@
 package club.aetherium.client.ui.screen;
 
-import java.awt.Color;
-
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.render.GLUtil;
-import club.aetherium.api.util.impl.render.RenderUtil;
-import club.aetherium.api.util.impl.render.shader.BlurShader;
-import club.aetherium.client.AetheriumClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
@@ -17,6 +11,8 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.GL11;
+
+import java.awt.*;
 
 public class ScreenSplash {
     private static float progress = 0;

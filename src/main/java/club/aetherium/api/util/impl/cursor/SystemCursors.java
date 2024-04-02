@@ -1,6 +1,7 @@
 package club.aetherium.api.util.impl.cursor;
 
-import org.apache.logging.log4j.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.lwjgl.LWJGLUtil;
 import org.lwjgl.input.Mouse;
 

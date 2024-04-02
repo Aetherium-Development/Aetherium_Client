@@ -1,8 +1,5 @@
 package club.aetherium.api.notification;
 
-import club.aetherium.api.util.impl.io.Logger;
-
-import java.util.ArrayList;
 import java.util.concurrent.LinkedBlockingQueue;
 
 /**

@@ -1,7 +1,7 @@
 package club.aetherium.client.mixin.client.network;
 
-import club.aetherium.client.events.EventPlayer;
 import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.events.EventPlayer;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.network.play.server.S19PacketEntityStatus;

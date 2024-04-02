@@ -1,17 +1,11 @@
 package club.aetherium.client.mixin.client.model;
 
-import club.aetherium.api.cosmetic.CosmeticsHandler;
-import club.aetherium.api.cosmetic.CosmeticsManager;
-import club.aetherium.api.cosmetics.Cosmetic;
-import club.aetherium.api.cosmetics.CosmeticType;
-import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.player.wings.ModelWing;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelPlayer;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

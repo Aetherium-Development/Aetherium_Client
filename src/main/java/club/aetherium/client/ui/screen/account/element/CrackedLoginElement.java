@@ -6,15 +6,12 @@ import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.nanovg.NanoVG;
 import ru.hogoshi.Animation;
 import ru.hogoshi.AnimationType;
 import ru.hogoshi.util.Easings;
-
-import java.awt.*;
 
 /**
  * @author refactoring

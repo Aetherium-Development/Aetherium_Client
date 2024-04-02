@@ -1,10 +1,10 @@
 package club.aetherium.client.mixin.client.renderer.entity;
 
-import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.modules.general.FreelookModule;
 import club.aetherium.api.util.culling.EntityCullingModBase;
 import club.aetherium.api.util.culling.access.Cullable;
 import club.aetherium.api.util.culling.access.EntityRendererInter;
+import club.aetherium.client.AetheriumClient;
+import club.aetherium.client.modules.general.FreelookModule;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
 import net.minecraft.block.state.IBlockState;

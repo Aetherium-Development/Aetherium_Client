@@ -2,10 +2,8 @@ package club.aetherium.client.ui.screen.clickgui.page;
 
 import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.client.ui.framework.UIScreen;
-import club.aetherium.client.ui.screen.clickgui.page.screen.cosmetics.CosmeticsScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.home.HomeScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.ModulesScreen;
-import club.aetherium.client.ui.screen.clickgui.page.screen.screenshots.ScreenshotsScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.settings.SettingsScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.themes.ThemesScreen;
 import lombok.Getter;

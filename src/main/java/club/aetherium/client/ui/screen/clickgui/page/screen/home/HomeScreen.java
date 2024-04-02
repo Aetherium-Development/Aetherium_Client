@@ -1,7 +1,5 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.home;
 
-import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIScreen;

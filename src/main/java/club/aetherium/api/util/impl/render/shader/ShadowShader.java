@@ -1,16 +1,15 @@
 package club.aetherium.api.util.impl.render.shader;
 
-import java.nio.FloatBuffer;
-
 import club.aetherium.api.util.impl.render.RenderUtil;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL13;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.shader.Framebuffer;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL13;
+
+import java.nio.FloatBuffer;
 
 import static org.lwjgl.opengl.GL20.glUniform1;
 

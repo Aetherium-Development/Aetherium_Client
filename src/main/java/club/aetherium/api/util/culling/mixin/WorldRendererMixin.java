@@ -1,17 +1,16 @@
 package club.aetherium.api.util.culling.mixin;
 
+import club.aetherium.api.util.culling.EntityCullingModBase;
+import club.aetherium.api.util.culling.access.Cullable;
 import club.aetherium.api.util.culling.access.EntityRendererInter;
+import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import club.aetherium.api.util.culling.EntityCullingModBase;
-import club.aetherium.api.util.culling.access.Cullable;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.Entity;
 
 @Mixin(RenderManager.class)
 public abstract class WorldRendererMixin {

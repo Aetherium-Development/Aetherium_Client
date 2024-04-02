@@ -2,8 +2,6 @@ package club.aetherium.api.nanovg.asset;
 
 import club.aetherium.api.nanovg.NanoVGWrapper;
 import club.aetherium.api.util.impl.io.IOUtil;
-import club.aetherium.api.util.impl.io.Logger;
-import club.aetherium.client.AetheriumClient;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.nanovg.NanoVGGL2;

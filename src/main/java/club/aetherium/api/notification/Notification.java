@@ -5,18 +5,12 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.math.TimerUtil;
 import club.aetherium.api.util.impl.render.animation.Animate;
 import club.aetherium.api.util.impl.render.animation.Easing;
-import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import lombok.Getter;
 import lombok.Setter;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
-import ru.hogoshi.Animation;
-import ru.hogoshi.AnimationType;
-import ru.hogoshi.util.Easings;
-
-import java.awt.*;
 
 /**
  * @author refactoring

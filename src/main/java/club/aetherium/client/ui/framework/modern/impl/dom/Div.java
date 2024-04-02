@@ -1,6 +1,5 @@
 package club.aetherium.client.ui.framework.modern.impl.dom;
 
-import club.aetherium.client.ui.framework.modern.Component;
 import club.aetherium.client.ui.framework.modern.impl.Container;
 import club.aetherium.client.ui.framework.modern.layout.Layout;
 import lombok.Getter;

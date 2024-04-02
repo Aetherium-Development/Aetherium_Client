@@ -1,7 +1,6 @@
 package club.aetherium.client.mixin.client.renderer.entity;
 
 import club.aetherium.client.AetheriumClient;
-import club.aetherium.client.modules.player.HitColorModule;
 import club.aetherium.client.modules.player.OldAnimationsModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.Render;

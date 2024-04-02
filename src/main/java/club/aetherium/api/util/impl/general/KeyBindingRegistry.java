@@ -3,7 +3,6 @@ package club.aetherium.api.util.impl.general;
 import club.aetherium.api.util.Utility;
 import net.legacyfabric.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 import net.minecraft.client.settings.KeyBinding;
-import org.apache.commons.lang3.ArrayUtils;
 
 /**
  * @author refactoring

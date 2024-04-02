@@ -1,9 +1,6 @@
 package club.aetherium.api.util.impl.general;
 
-import club.aetherium.api.theme.AccentTheme;
 import club.aetherium.api.util.Utility;
-import club.aetherium.api.util.impl.math.MathUtil;
-import club.aetherium.client.AetheriumClient;
 import net.minecraft.client.renderer.GlStateManager;
 
 import java.awt.*;

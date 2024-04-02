@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.function.LongConsumer;
 
 import static org.lwjgl.nanovg.NanoVG.*;
-import static org.lwjgl.nanovg.NanoVGGL2.*;
+import static org.lwjgl.nanovg.NanoVGGL2.nvgCreate;
 
 /**
  * Helper class for performing NanoVG functions

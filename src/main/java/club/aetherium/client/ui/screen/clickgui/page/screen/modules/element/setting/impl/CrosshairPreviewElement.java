@@ -1,14 +1,11 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.nanovg.NanoVGWrapper;
-import club.aetherium.api.setting.config.CellSetting;
 import club.aetherium.api.setting.config.CrosshairPreviewSetting;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
 import net.minecraft.util.ResourceLocation;
-import org.lwjgl.opengl.Display;
 
 import java.awt.*;
 

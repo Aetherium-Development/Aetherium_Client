@@ -5,7 +5,6 @@ import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.WeatherUtil;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.screen.clickgui.page.screen.home.widget.Widget;
-import lombok.AllArgsConstructor;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.nanovg.NanoVG;
 

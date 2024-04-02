@@ -1,9 +1,5 @@
 package club.aetherium.api.util.impl.general;
 
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-
 import club.aetherium.api.util.impl.mc.MSAuthResult;
 import club.aetherium.api.util.impl.mc.MicrosoftAuthUtil;
 import club.aetherium.client.mixin.client.IMinecraftMixin;
@@ -14,6 +10,10 @@ import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
 import fr.litarvan.openauth.microsoft.MicrosoftAuthenticator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Session;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 
 /**

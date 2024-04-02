@@ -1,10 +1,7 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.settings;
 
-import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
-import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.font.IconHelper;
 import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
@@ -12,7 +9,6 @@ import club.aetherium.client.ui.framework.UIScreen;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl.*;
 import org.lwjgl.input.Mouse;
-import org.lwjgl.nanovg.NanoVG;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;

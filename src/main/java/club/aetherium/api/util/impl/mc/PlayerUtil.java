@@ -8,8 +8,6 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
 
-import java.util.Iterator;
-
 /**
  * Utility to get information about the player.
  *

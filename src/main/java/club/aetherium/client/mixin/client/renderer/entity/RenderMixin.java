@@ -1,8 +1,6 @@
 package club.aetherium.client.mixin.client.renderer.entity;
 
 import club.aetherium.api.util.impl.render.TagRenderer;
-import club.aetherium.client.AetheriumClient;
-import de.labystudio.spotifyapi.SpotifyAPI;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.GlStateManager;
@@ -17,8 +15,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-
-import java.awt.*;
 
 /**
  * @author refactoring

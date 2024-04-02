@@ -8,12 +8,13 @@ import club.aetherium.client.modules.hud.*;
 import club.aetherium.client.modules.hud.crosshair.CrosshairModule;
 import club.aetherium.client.modules.hud.minimap.MinimapModule;
 import club.aetherium.client.modules.multiplayer.*;
-import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.player.MenuBlurModule;
+import club.aetherium.client.modules.player.*;
 import club.aetherium.client.modules.player.screenshots.ScreenshotsModule;
 import club.aetherium.client.modules.player.wings.WingsModule;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 

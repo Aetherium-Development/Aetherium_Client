@@ -1,14 +1,12 @@
 package club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.impl;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.setting.config.BooleanSetting;
 import club.aetherium.api.setting.config.KeybindSetting;
 import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.Window;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.screen.clickgui.page.screen.modules.element.setting.SettingElement;
-import net.minecraft.client.gui.GuiControls;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;

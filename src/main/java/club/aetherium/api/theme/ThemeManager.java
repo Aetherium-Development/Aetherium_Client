@@ -2,7 +2,6 @@ package club.aetherium.api.theme;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
 import java.util.HashMap;

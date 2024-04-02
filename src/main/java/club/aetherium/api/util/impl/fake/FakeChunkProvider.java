@@ -1,9 +1,6 @@
 package club.aetherium.api.util.impl.fake;
 
 
-
-import java.util.List;
-
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.IProgressUpdate;
@@ -11,6 +8,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase.SpawnListEntry;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
+
+import java.util.List;
 
 public class FakeChunkProvider implements IChunkProvider {
 

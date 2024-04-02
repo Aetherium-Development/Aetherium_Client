@@ -8,8 +8,6 @@ import club.aetherium.client.ui.framework.component.abstraction.AbstractComponen
 import club.aetherium.client.ui.screen.modmenu.ModMenu;
 import club.aetherium.client.ui.screen.modmenu.category.CategoryEnum;
 
-import java.io.IOException;
-
 /**
  * @author refactoring
  * @date 10-11-2023

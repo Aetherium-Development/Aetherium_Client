@@ -1,15 +1,15 @@
 package club.aetherium.api.cosmetic.loader;
 
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
-
 import lombok.Getter;
 import lombok.Setter;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector2f;
 import org.lwjgl.util.vector.Vector3f;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.lwjgl.opengl.GL11.GL_FLAT;
 import static org.lwjgl.opengl.GL11.GL_SMOOTH;

@@ -1,12 +1,13 @@
 package club.aetherium.api.util.impl.cursor;
 
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.lwjgl.LWJGLException;
+
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
-
-import org.apache.logging.log4j.*;
-import org.lwjgl.LWJGLException;
 
 final class X11SystemCursors {
 

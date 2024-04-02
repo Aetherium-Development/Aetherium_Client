@@ -2,11 +2,7 @@ package club.aetherium.client.ui.screen.clickgui.page.screen.cosmetics.element;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
-import club.aetherium.client.ui.screen.clickgui.page.Page;
-import club.aetherium.client.ui.screen.clickgui.page.screen.cosmetics.CosmeticsScreen;
-import org.lwjgl.nanovg.NanoVG;
 
 public class CategoryElement extends UIElement {
 

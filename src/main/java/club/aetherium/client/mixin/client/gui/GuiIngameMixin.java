@@ -1,26 +1,16 @@
 package club.aetherium.client.mixin.client.gui;
 
-import club.aetherium.api.util.impl.render.RenderUtil;
-import club.aetherium.api.util.impl.render.shader.BlurShader;
-import club.aetherium.api.util.impl.render.shader.ShadowShader;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.events.EventBlur;
 import club.aetherium.client.events.EventRenderHud;
 import club.aetherium.client.modules.player.NoPumpkinModule;
 import net.minecraft.client.gui.GuiIngame;
-import net.minecraft.client.shader.Framebuffer;
-import org.lwjgl.nanovg.NanoVG;
-import org.lwjgl.nanovg.NanoVGGL2;
-import org.lwjgl.nanovg.NanoVGGL3;
-import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import static org.lwjgl.opengl.GL11.*;
-import static org.lwjgl.opengl.GL30.*;
 
 /**
  * @author refactoring

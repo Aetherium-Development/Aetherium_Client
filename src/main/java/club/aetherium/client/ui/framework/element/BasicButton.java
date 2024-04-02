@@ -1,22 +1,12 @@
 package club.aetherium.client.ui.framework.element;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.platform.Platform;
 import club.aetherium.api.util.impl.cursor.SystemCursors;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.general.ColorUtil;
-import club.aetherium.api.util.impl.render.animation.Animate;
-import club.aetherium.api.util.impl.render.animation.Easing;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
-import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
-import lombok.AllArgsConstructor;
 import lombok.Setter;
-import me.surge.animation.ColourAnimation;
 import org.lwjgl.nanovg.NanoVG;
-import ru.hogoshi.Animation;
-import ru.hogoshi.AnimationType;
-import ru.hogoshi.util.Easings;
 
 import java.awt.*;
 

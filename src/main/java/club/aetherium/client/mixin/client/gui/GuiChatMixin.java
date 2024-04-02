@@ -1,8 +1,6 @@
 package club.aetherium.client.mixin.client.gui;
 
 import club.aetherium.api.util.impl.general.AutoCorrectEnabledInput;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;

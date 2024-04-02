@@ -2,7 +2,6 @@ package club.aetherium.client.ui.screen.aetheriumaccount;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
 import club.aetherium.api.util.impl.font.FontStorage;
-import club.aetherium.api.util.impl.general.CipherUtil;
 import club.aetherium.api.util.impl.render.CustomWindow;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
 import club.aetherium.client.AetheriumClient;
@@ -13,13 +12,11 @@ import club.aetherium.client.ui.screen.account.AccountScreenType;
 import club.aetherium.client.ui.screen.account.element.IconButtonElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.PasswordBoxElement;
 import club.aetherium.client.ui.screen.aetheriumaccount.element.TextBoxElement;
-import club.aetherium.socket.packet.impl.client.LoginPacket;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.opengl.Display;
 
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 

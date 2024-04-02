@@ -1,7 +1,6 @@
 package club.aetherium.client.ui.screen.clickgui.page.element;
 
 import club.aetherium.api.nanovg.NanoVGHelper;
-import club.aetherium.api.util.impl.font.FontStorage;
 import club.aetherium.api.util.impl.general.ColorUtil;
 import club.aetherium.api.util.impl.render.PositionUtil;
 import club.aetherium.api.util.impl.render.animation.SimpleAnimation;
@@ -9,7 +8,6 @@ import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.ui.framework.UIElement;
 import club.aetherium.client.ui.screen.clickgui.page.Page;
 import lombok.Getter;
-import org.lwjgl.nanovg.NanoVG;
 
 /**
  * @author refactoring

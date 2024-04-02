@@ -3,17 +3,14 @@ package club.aetherium.api.util.impl.render.shader;
 
 import club.aetherium.api.util.Utility;
 import club.aetherium.api.util.impl.io.IOUtil;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.ResourceLocation;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL20.*;
-import static org.lwjgl.opengl.GL20.GL_LINK_STATUS;
 
 public class ShaderUtil implements Utility {
     private final int programID;

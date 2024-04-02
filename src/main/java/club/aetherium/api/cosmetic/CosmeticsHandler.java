@@ -1,9 +1,6 @@
 package club.aetherium.api.cosmetic;
 
 
-import club.aetherium.api.cosmetic.impl.CosmeticBandana;
-import club.aetherium.api.cosmetic.impl.CosmeticBunnyEars;
-import club.aetherium.client.AetheriumClient;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;

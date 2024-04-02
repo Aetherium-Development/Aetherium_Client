@@ -1,11 +1,10 @@
 package club.aetherium.client.mixin.client.entity;
 
-import org.spongepowered.asm.mixin.Mixin;
-
 import club.aetherium.api.util.culling.EntityCullingModBase;
 import club.aetherium.api.util.culling.access.Cullable;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntity;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = { Entity.class, TileEntity.class })
 public class CullableMixin implements Cullable {

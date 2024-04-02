@@ -2,12 +2,10 @@ package club.aetherium.api.setting.aether;
 
 import club.aetherium.api.setting.Setting;
 import club.aetherium.api.setting.config.*;
-import com.google.common.collect.Sets;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashMap;
-import java.util.Set;
 
 /**
  * @author refactoring

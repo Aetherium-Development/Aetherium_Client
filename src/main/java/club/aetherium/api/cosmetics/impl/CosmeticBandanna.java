@@ -3,7 +3,6 @@ package club.aetherium.api.cosmetics.impl;
 import club.aetherium.api.cosmetics.Cosmetic;
 import club.aetherium.api.cosmetics.CosmeticType;
 import club.aetherium.client.AetheriumClient;
-import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
 

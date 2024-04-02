@@ -10,7 +10,6 @@ import club.aetherium.client.ui.screen.clickgui.page.screen.themes.elements.Prim
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * @author refactoring

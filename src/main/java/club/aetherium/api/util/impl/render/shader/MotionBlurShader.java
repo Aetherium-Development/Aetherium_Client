@@ -1,19 +1,18 @@
 package club.aetherium.api.util.impl.render.shader;
 
-import java.io.IOException;
-
 import club.aetherium.api.util.Utility;
 import club.aetherium.client.AetheriumClient;
 import club.aetherium.client.mixin.client.shader.IShaderGroupMixin;
 import club.aetherium.client.modules.player.MotionBlurModule;
-import lombok.Getter;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import com.google.gson.JsonSyntaxException;
+import lombok.Getter;
 import net.minecraft.client.shader.ShaderGroup;
 import net.minecraft.client.shader.ShaderUniform;
 import net.minecraft.util.ResourceLocation;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.IOException;
 
 public class MotionBlurShader implements Utility {
 

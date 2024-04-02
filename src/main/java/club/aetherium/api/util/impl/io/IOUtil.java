@@ -3,7 +3,6 @@ package club.aetherium.api.util.impl.io;
 import club.aetherium.api.util.Utility;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.BufferUtils;
-import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 
 import javax.imageio.ImageIO;
